@@ -1,6 +1,6 @@
 # Hosting deployment plan
 
-Status, 29 Nov 2026: the inert release pair from `7336731` was deployed to `marra-aad9c`: reader https://marra-aad9c.web.app and companion https://marra-aad9c-explain.web.app. The live walk passed 9/9; see [HOSTED-JUDGE-REPORT.md](HOSTED-JUDGE-REPORT.md). The signed APK link remains pending. The commands below document the procedure and require fresh approval for another deployment.
+Status, 29 Nov 2026: the inert release pair from public commit `71257d4` was redeployed Hosting-only to `marra-aad9c` at about 15:45 UTC: reader https://marra-aad9c.web.app and companion https://marra-aad9c-explain.web.app. Three unallowlisted runs of the unchanged live walk failed at `desk`, 5/9 each, with HTTP 403; with a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build. The override was removed. The earlier `7336731` 9/9 is historical. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without the allowlist. This pass does not establish a real judge's browser score. See [the current hosted record](HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026). Rules, Remote Config and App Check enforcement were not touched. The signed APK passed its audit checks and P4 chain; its link remains pending. The commands below document the procedure and require fresh approval for another deployment.
 
 ## Register the two origins
 
@@ -86,7 +86,7 @@ Acceptance is all nine steps passing with zero diagnostic counts, including CSP,
 
 The live walk stays signed out and uses invented built-in data and fresh local browser storage. It may perform the Enterprise exchange needed by the configured SDK, with genuine preflight and response validation. A local pass does not establish live App Check attestation, third-party challenge-frame compatibility, a production Firestore server read, B2 cloud inference or P5. A provider request the monitor cannot safely authorize fails the walk; preserve that result and investigate instead of suppressing the counter.
 
-The reader link in [JUDGE-RUN](JUDGE-RUN.md) is filled from the 29 Nov live pass. Fill its signed APK marker only with an artifact that passes its own signing and device checks.
+The reader link in [JUDGE-RUN](JUDGE-RUN.md) serves `71257d4`; its three unallowlisted `desk` failures (5/9, HTTP 403), unchanged 9/9 walk with a temporary, disclosed IP allowlist, and historical `7336731` 9/9 are recorded separately. The signed APK passed its audit checks and completed P4 with stated limits. Its download link remains pending.
 
 ## Rollback and emergency disable
 

@@ -2,6 +2,10 @@
 
 Marra reads bank and mobile-money SMS alerts aloud for people who cannot read them.
 
+Money alerts only today. The teach-once mechanism is not bank-specific; each new kind needs its own phrases and device gate. Health messages are refused by design; the plan is a private, unshared, tap-to-hear lane.
+
+To hear an alert the reader does nothing. A helper sets the phone up once.
+
 A phone with Gemini Nano learns the shape of an alert on the device, from the owner's own messages, and shares only a fixed wording with blanks. Once a second, separate Google account confirms the same shape, any phone, including a cheap one with no model, can read matching alerts with deterministic matching and 0 model calls. The alert text and its values never leave the phone.
 
 Entry for Google's #BuildHybridAI hackathon. Teaching uses on-device Gemini Nano through Firebase AI Logic with `ONLY_ON_DEVICE`; everyday reading uses no model. Firebase cloud services share confirmed templates. The cloud model path was built and live-tested with 0 leaks, but its failed accuracy gate keeps it off. Separate build-time voice tools use cloud Firebase AI Logic, as recorded below. Licence: [Apache-2.0](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md). [Privacy policy](web/public/privacy-policy.html).
@@ -9,10 +13,10 @@ Entry for Google's #BuildHybridAI hackathon. Teaching uses on-device Gemini Nano
 | For judges | Link |
 | --- | --- |
 | Hosted reader and teaching desk | **https://marra-aad9c.web.app** |
-| Signed Android APK (`sideloadRelease`) | **[PENDING: signed APK link and SHA-256]** |
+| Signed Android APK (`sideloadRelease`) | **[PENDING: signed APK link] (SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`)** |
 | Demo film | **[PENDING: film link]** |
 
-The live walk was measured on the 29 Nov deployment; redeploying this public tree with its added anti-framing headers and a fresh walk is pending [PENDING: redeploy and re-walk from the public commit].
+The reader and inert companion from public commit `71257d4` were redeployed on 29 Nov 2026 at about 15:45 UTC. Three unallowlisted runs of the unchanged live walk failed at `desk`: 5/9 steps passed, then the Enterprise token exchange returned HTTP 403. With a temporary, disclosed IP allowlist, the unchanged walk passed 9/9 on the same build at 18:40:38 to 18:41:10 UTC; the override was removed at 18:41:13 UTC. The earlier `7336731` 9/9 is historical. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without the allowlist at about 16:05 UTC. The allowlisted pass verifies this build's full walk, not the score a real judge's browser receives. See [the hosted report](docs/HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026).
 
 All alert data in this repository, the tests and the film is invented (for example Kopa Bank, Vezqari, Qelvorie).
 
@@ -22,8 +26,8 @@ This lists only what works in the judged build today. The full walk, with what e
 
 1. **Web, any Chrome.** Open **https://marra-aad9c.web.app**. The first screen is a guided first step. Choose the offline practice alert: the deterministic reader reads it aloud, with no model in the reading path.
 2. **Web, on-device Firebase AI Logic.** On a Chrome build and device that support the built-in model, enable **Gemma 4 for Built-in AI** in `chrome://flags`, restart Chrome, then open **https://marra-aad9c.web.app/teacher**. Download the model if prompted. Under **Read one**, paste `Kopa Bank debit NGN 8400 to Qelvorie balance NGN 24000 end` and choose **Analyze**. This invented alert exercises field copy on the device. Inspect the observed `ON_DEVICE` source and the outbound byte ledger. It does not publish a template or establish a sender.
-3. **Android.** Install **[PENDING: signed APK link and SHA-256]** outside Play (why: see [Why the judge APK is `sideloadRelease`](#why-the-judge-apk-is-sideloadrelease)). Open Setup, then Practice, to hear the same practice alert on the phone. Teaching needs a phone where Gemini Nano reports available.
-4. **What is switched off, on purpose.** The cloud "explain an unknown alert" step stays closed because its live cloud test leaked nothing (0 name, 0 number tokens) but scored 0/25 on accuracy, below the 20/25 gate. (The on-device reading gate passed on 29 Nov 2026 and its model manifest is seeded; a full propose, confirm and reveal on the judged project is not yet shown.) Both are explained in the [hybrid ledger](#hybrid-ledger-what-works-without-each-half). An unknown alert shows only its local marker preview.
+3. **Android.** Install **[PENDING: signed APK link]** (SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`) outside Play (why: see [Why the judge APK is `sideloadRelease`](#why-the-judge-apk-is-sideloadrelease)). In Setup, enable **Allow speech and alerts** and **Open notification access**; notification access must be on. Check both again after replacing an earlier APK. On a fresh install, **Only after unlock** is off: Marra speaks on arrival, including while locked. The speaker button replays. Open Practice to hear the practice alert. Teaching needs a phone where Gemini Nano reports available.
+4. **What is switched off, on purpose.** The cloud "explain an unknown alert" step stays closed because its live cloud test leaked nothing (0 name, 0 number tokens) but scored 0/25 on accuracy, below the 20/25 gate. (The on-device reading gate passed on 29 Nov 2026; the signed APK then completed proposal, blind confirmation and reveal on the judged project using two owner-held accounts on one Pixel.) Both are explained in the [hybrid ledger](#hybrid-ledger-what-works-without-each-half). An unknown alert shows only its local marker preview.
 
 No account, password or test credential is needed for practice, private field copy or the local marker preview. Sharing a template requires Google sign-in.
 
@@ -50,7 +54,7 @@ Money movements are often confirmed by an SMS alert. For someone who cannot read
 | Job | Mode | Without Gemini Nano | Without the cloud |
 | --- | --- | --- | --- |
 | Teach a new template | `ONLY_ON_DEVICE` | Refused. The status check runs before any model is created (tested with a mocked SDK; zero requests not yet confirmed on the cheap phone). | Preparation runs on the device. Sharing the hash, the second-account confirmation and the contributions switch (Remote Config) need a connection. |
-| Propose a reading (Android) | `ONLY_ON_DEVICE`, two fresh sessions | Refused: reading actions need STABLE Nano measured as available. | Generation runs on the device. The model manifest, the proposal, the blind confirmation and the reveal are Firestore reads and writes, so they need a connection. The gate passed on 29 Nov 2026 and the model manifest is seeded on both projects. A full propose, confirm and reveal on the judged project is not yet shown. |
+| Propose a reading (Android) | `ONLY_ON_DEVICE`, two fresh sessions | Refused: reading actions need STABLE Nano measured as available. | Generation runs on the device. The model manifest, the proposal, the blind confirmation and the reveal are Firestore reads and writes, so they need a connection. The gate passed on 29 Nov 2026 and the model manifest is seeded on both projects. Proposal, blind confirmation and reveal completed on 29 Nov using two owner-held accounts on one Pixel; see [P4](#p4-cheap-phone-offline-29-nov-2026). |
 | Read a confirmed alert | No model | Works. This is the point: a cheap phone reads with 0 model calls. A template is installed for reading only with a confirmed reading, so a newly taught template reaches readers only after its reading is confirmed. | Works offline from the cached library, using a local voice or downloaded public recordings. If neither exists, playback stops. |
 | Offline practice alert | No model | Works. | Works. A built-in fictional alert, used for the judge quick start. |
 | Single-alert field copy (a web desk check; on Android it runs only inside teaching) | `ONLY_ON_DEVICE` | Refused. | Works. |
@@ -68,7 +72,7 @@ In one line each: **with no Nano**, a phone still reads every confirmed alert an
 
 ## Languages
 
-- **Spoken output is English only.** The reader speaks English phrases, and in English it says amounts as words (`SPEAK_AMOUNT_WORDS = true` on Android and web). Hearing those amounts on a real phone has not been tested yet.
+- **Spoken output is English only.** The reader speaks English phrases, and in English it says amounts as words (`SPEAK_AMOUNT_WORDS = true` on Android and web). The owner heard an English amount on the Redmi in the 29 Nov offline real-SMS chain; native pronunciation review remains unverified.
 - **French scope.** French alerts are taught and matched on the device, and the interface has French text. Spoken French awaits native review: non-English speech needs a reviewed phrasebook from the library, and none has been published, because unreviewed spoken amounts could tell someone the wrong figure. The new French interface text also still needs a native speaker's review.
 
 ## Measured results
@@ -120,11 +124,18 @@ Build binding for those 28 Nov runs: the receipts record the fixture SHA-256 `FC
 
 Earlier runs on 28 Nov are described in [android/READING-GATE.md](android/READING-GATE.md): one of them showed the model choosing the wrong fee treatment, which is why code now decides it.
 
-### P4: cheap phone, offline (partial)
+### P4: cheap phone, offline (29 Nov 2026)
 
-**25 Nov 2026, sideload debug APK `01C71F23…` on the Redmi.** With Wi-Fi and mobile data off and no active network, the owner read the privacy notice and heard the built-in practice amount of 8,400 spoken. The 24,000 balance stayed silent. Still unverified: a real SMS with sender proof, library recovery after an offline reboot, production App Check, native pronunciation and the device's model-call count. [Device gates](android/DEVICE-GATES.md)
+**The teaching-to-real-SMS chain completed on `marra-aad9c` with the signed `sideloadRelease` APK, SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`, installed on both phones.** On the Pixel 10 Pro XL, STABLE Nano (`ON_DEVICE`, `nano-v4-full`) prepared four labelled synthetic `kopa-credit` test notifications. Its 28 copied values stayed on the phone; the skeleton showed no name, digit, amount, account or reference. Two owner-held Google accounts on that Pixel matched hash `D471ABB14FB912CDFEC737FC21987138896DCCABF38D6AF4C8DD734177A1FCE4`, completed typing vote 2 of 2, proposal, blind reading confirmation and reveal, and both cast accepted sender ballots. Each write followed the owner's tap on **What leaves this phone**.
 
-The "0 model calls" claim is a property of the reader's design and its tests: the reader has no model dependency. It has not yet been counted on a device.
+The Redmi (22101316UG), with no Nano, saved the public library. A real SMS carrying synthetic sample 2 showed **Sender not checked** before the owner paired the originating number locally as **Kopa Bank** with the confirmed credit reading. At 17:01 UTC, with Wi-Fi and mobile data off, no active network and the screen locked, a second real SMS (sample 3, NGN 62,300.00 credit) arrived. Marra spoke the amount received and counterparty on arrival, withholding balance, account and reference under the [lock summary](android/app/src/main/kotlin/xyz/marra/device/DeviceReader.kt). No model ran on the Redmi. The "0 model calls" claim is a property of the reader's design and its tests; it has not yet been counted on a device.
+
+Teaching used test notifications, not bank messages. Both Google accounts belong to the owner and ran on one Pixel. The SMS came from the owner's own second phone and its number was paired by hand. The owner observed the locked read; recording that segment failed, and screen recordings carry no audio. This completes the P4 teaching-to-real-SMS chain on real hardware; it does not show a real bank's sender or two independent people. Offline reboot recovery, production Android App Check and native pronunciation remain unverified. [Full device record](android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026).
+
+### Known issues
+
+- **Sign in with Google** keeps that label after successful sign-in, so users cannot see they are signed in. This is not fixed in this APK.
+- After this signed APK replaced an earlier build, the Redmi had lost notification access and Marra's notifications were off. The owner re-enabled both from Setup.
 
 ### P0b: historical benchmark (21 Nov 2026)
 
@@ -156,7 +167,7 @@ The owner's machine held the private P1 sources, so the private-source checks ra
 
 Google Play restricts the `RECEIVE_SMS` permission to default SMS handlers and a short list of approved exceptions ([Play policy on SMS and Call Log permissions](https://support.google.com/googleplay/android-developer/answer/10208820)). The `production` flavour, meant for Play, leaves SMS out and reads alerts through notification access or sharing, which cannot prove who sent a message. Only the `sideload` (and local `emulator`) flavours request `RECEIVE_SMS`, so a real SMS keeps its originating address and the reader can warn when an alert does not come from the usual sender. The judge APK is therefore the signed `sideloadRelease`, installed outside Play. ([Android build guide](android/BUILD.md))
 
-The release build installs the Play Integrity App Check provider ([release provider](android/app/src/release/kotlin/xyz/marra/android/data/AppCheckProvider.kt)), and the App Check debug library is a debug-only dependency ([build file](android/app/build.gradle.kts)). Its signed SHA-256 and the commit it was built from are `[PENDING: signed APK link and SHA-256]`. No signed build of the current branch exists yet, so no earlier hash is quoted here.
+The release build installs the Play Integrity App Check provider ([release provider](android/app/src/release/kotlin/xyz/marra/android/data/AppCheckProvider.kt)), and the App Check debug library is a debug-only dependency ([build file](android/app/build.gradle.kts)). The signed `sideloadRelease` APK is `[PENDING: signed APK link]`, SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`, signing certificate SHA-256 starting `995ee9e1`. It passed the APK checks in the 29 Nov static release audit and was installed on both phones for P4. This does not prove production Android App Check.
 
 ## Related work
 

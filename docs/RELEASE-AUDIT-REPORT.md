@@ -2,7 +2,11 @@
 
 Run of 28 Nov 2026 on emulator demo builds, superseded for the hosted pair: these artifacts do **not** qualify for an all-pass release certificate. There were 34 checks passing, 2 failing and 2 blocked. The reader was an emulator-configured demo and the sideload APK was unsigned. No signing sidecar was written. No deployment, device action or real Firebase request was performed in that run.
 
-## Hosted pair, 29 Nov 2026
+## Public commit and signed APK, 29 Nov 2026
+
+The static audit of the reader and inert companion dists from `71257d4` plus the signed `sideloadRelease` APK gave **37 pass and 1 blocked**. `web.enterprise-provider` remains blocked by design. All APK checks passed; APK SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`. The current deployment's three unallowlisted provided-URL walks failed at `desk`, 5/9 each, with an HTTP 403 Enterprise exchange. With a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build; the override was removed. The earlier `7336731` 9/9 remains historical. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without the allowlist. The controlled comparison strongly supports headless reCAPTCHA score rejection, but does not establish a real judge's browser score. See [the current hosted record](HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026) for hashes, times and proof limits. No all-pass certificate is claimed.
+
+## Earlier hosted pair, 29 Nov 2026 (`7336731`, historical)
 
 The static audit of the deployed reader and inert companion built from `7336731` gave **37 pass and 1 blocked**, `web.enterprise-provider`, by design. A static scan cannot prove the asynchronous provider exchange. The [live hosted walk](HOSTED-JUDGE-REPORT.md#first-live-hosted-walk-29-nov-2026) passed 9/9 with one successful reader-origin Enterprise exchange and its served-build hash matched the audited dist. This does not certify a signed Android APK or the full P5 device flow. The 28 Nov artifact table below remains historical evidence.
 

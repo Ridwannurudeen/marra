@@ -1,8 +1,8 @@
 # Hosted judge report
 
-Current status, 29 Nov 2026: the reader and inert companion from `7336731` are deployed. The live walk passed 9/9, including one successful reader-origin Enterprise exchange; the static audit gave 37 pass and one blocked provider-proof row. B2 ran and failed 0/25, with 0 leaks, so cloud explanation remains off. The signed judge APK and full P5 flow remain pending. Earlier checkpoints below record their status at the time.
+Current status, 29 Nov 2026: the reader and inert companion from public commit `71257d4` are deployed. Three unallowlisted runs of the unchanged provided-URL walk failed at `desk`, with 5/9 steps passed and an HTTP 403 Enterprise exchange. With a temporary, disclosed IP allowlist, the unchanged walk passed 9/9 on the same build; the override was removed. The earlier `7336731` 9/9 is historical. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without the allowlist. The allowlisted pass does not establish a real judge's browser score. Static audit: 37 pass, 1 blocked by design, including passed signed APK checks. B2 failed 0/25 with 0 leaks, so cloud explanation remains off. P4 completed with the limits in [the device record](../android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026); the APK download link and full P5 remain pending.
 
-The live walk was measured on the 29 Nov deployment; redeploying this public tree with its added anti-framing headers and a fresh walk is pending [PENDING: redeploy and re-walk from the public commit].
+The current deployment is recorded in [Public commit redeploy](#public-commit-redeploy-29-nov-2026) and [Allowlisted walk](#allowlisted-walk-29-nov-2026). The `7336731` 9/9 result below belongs only to that earlier deployment.
 
 All three Hosting checkpoints are implemented and committed locally. At the time of these checkpoints, no site was deployed and no real Firebase project was contacted. Public reader and signed APK links were pending owner release checks.
 
@@ -44,7 +44,7 @@ Canonical result: external `hosted-judge-root-final-combined.json`, completed 20
 
 Served service-worker SHA-256: `71c1a9ce647b7d73e5cfa43999498e292f13c421bb1139c7416d5e6b3bbfd2f9`. Companion HTML SHA-256: `cf66e555b5cbce3e7cd9a675c5a34b42cfe1358e347197ae7c05c16fe06ca7b9`. These supersede the earlier lever 1 run and identify the observed served bytes, not a signed release archive. Emulators exited successfully and released their ports.
 
-Later web or shared-engine source changes require another combined build and judge run before publication. At this 28 Nov checkpoint, owner-origin Enterprise attestation, signed APK/device checks, B2 inference and P5 were separate and unverified. The 29 Nov live walk below resolves reader Enterprise attestation; B2 ran and failed 0/25 with 0 leaks. The signed judge APK and P5 remain pending.
+Later web or shared-engine source changes require another combined build and judge run before publication. At this 28 Nov checkpoint, owner-origin Enterprise attestation, signed APK/device checks, B2 inference and P5 were separate and unverified. The 29 Nov live walk below resolves reader Enterprise attestation; B2 ran and failed 0/25 with 0 leaks. The signed APK later passed the 29 Nov static audit and P4 chain; its download link and full P5 remain pending.
 
 Hardest review point: preserve redirect, CORS and frame-origin boundaries while keeping every diagnostic failure visible; never label a passing demo as production attestation.
 
@@ -151,3 +151,47 @@ No app or hosting-policy change was needed. The monitor was corrected and went t
 - **Companion binding:** `companionHtmlSha256` is `cf66e555b5cbce3e7cd9a675c5a34b42cfe1358e347197ae7c05c16fe06ca7b9`.
 - **Private report:** held privately; SHA-256 `b7718092abb59a1fcc20be2de6070346affef38c2c9d701a8690acf3bd00552d`.
 - **Audit:** the static release audit of the same dists gave 37 pass, plus `web.enterprise-provider` blocked by design. This walk is its positive proof.
+
+## Public commit redeploy: 29 Nov 2026
+
+At about 15:45 UTC, Hosting only (`hosting:reader,hosting:unknown`, project `marra-aad9c`) was redeployed from public commit `71257d4`, with the same public production configuration as the previous deployment. `MARRA_UNKNOWN_B2_SHA256` was unset, so the companion stayed inert. Firestore Rules, Remote Config and App Check enforcement were not touched. Enforcement remains off.
+
+- **Served reader `/sw.js` SHA-256:** `2e840582f36633303d17b98bb39ebb70dc30c9381bce6af1fd020ab98c4a4422`.
+- **Served companion HTML SHA-256:** `cf66e555b5cbce3e7cd9a675c5a34b42cfe1358e347197ae7c05c16fe06ca7b9`.
+- **Framing:** both the reader and inert companion serve CSP `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+- **Static release audit:** the same dists and signed sideload APK gave **37 pass, 1 blocked**. `web.enterprise-provider` remains blocked by design because static inspection cannot prove an asynchronous exchange. The APK checks passed; APK SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`.
+
+The unchanged provided-URL `npm run test:judge` walk ran three times without an IP allowlist:
+
+| Start, UTC | Result | Passed steps | Failure |
+| --- | --- | --- | --- |
+| 15:47 | **Fail, 5/9** | hosting, cold-start, service-worker, offline-practice, offline-reload | `desk`: HTTP 403 Enterprise exchange; 0 exchanges, 2 App Check errors |
+| About 15:52 | **Fail, 5/9** | hosting, cold-start, service-worker, offline-practice, offline-reload | `desk`: HTTP 403 Enterprise exchange; 0 exchanges, 2 App Check errors |
+| 16:56 | **Fail, 5/9** | hosting, cold-start, service-worker, offline-practice, offline-reload | `desk`: HTTP 403 Enterprise exchange; 0 exchanges, 2 App Check errors |
+
+Every run stopped with **"No successful App Check Enterprise token exchange from the reader within 30 s"**. Remaining steps were not run. These are the current deployment's three unallowlisted failures; the later allowlisted pass is recorded separately below. The earlier `7336731` 9/9 pass does not apply to this deployment.
+
+The App Check registration was checked read-only and was unchanged: only `marra-aad9c.web.app` is allowed on the reader's site key, with minimum score 0.5. The reader source differs from `7336731` by one comment line only.
+
+At about 16:05 UTC, the same deployed build (`index-BK7zC0jE.js`) completed the reader's Enterprise token exchange with **HTTP 200** in ordinary signed-in desktop Chrome after its cached App Check token was cleared. This proves that the deployed reader exchanged in that browser; it does not turn any automated walk into a pass or prove enforcement.
+
+The later controlled walk below strongly supports reCAPTCHA score rejection as the cause of the three unallowlisted failures: the same build and unchanged test passed when only the IP override differed. Per-request scores are not exposed. All three failed walks remain failures.
+
+## Allowlisted walk: 29 Nov 2026
+
+All times below are UTC. The walk runs installed Chrome headless, as configured in `web/playwright.judge.config.ts`; the observed user agent reports `HeadlessChrome` and `navigator.webdriver` is true. The reader's App Check reCAPTCHA Enterprise minimum score is 0.5; lower scores are rejected.
+
+The owner approved a temporary reCAPTCHA Enterprise IP override on the reader's site key, limited to the walk machine's single public IPv4 address. Google's documented IP allowlist, override type `ALLOW`, gives valid tokens from that IP a score of 0.9. The address is withheld. This was the only changed condition: no test, app configuration, threshold or build change was made.
+
+| Event | Time, UTC | Evidence |
+| --- | --- | --- |
+| Add override | 18:35:16 | Temporary `ALLOW` override for the single walk-machine IPv4 address on the reader's site key |
+| Start unchanged provided-URL walk | 18:40:38 | Same test against the deployed `71257d4` reader and inert companion |
+| Complete walk | 18:41:10 | **Pass, 9/9**; one reader-initiated Enterprise exchange with a 2xx response; all 18 diagnostic counters zero |
+| Remove override | 18:41:13 | The key's override list was confirmed empty after removal |
+
+The passing report recorded served `buildSha256` **`2e840582f36633303d17b98bb39ebb70dc30c9381bce6af1fd020ab98c4a4422`**, matching the deployed `71257d4` reader's `/sw.js` above.
+
+This full walk verifies the `71257d4` deployment's code, served headers, offline voice and Enterprise exchange path under the disclosed override. With the same build and test and only that override differing, the result strongly supports reCAPTCHA score rejection of unallowlisted headless Chrome as the cause of the three earlier HTTP 403 failures. Those runs remain **failures, 5/9 at `desk`**, as recorded above; the `7336731` 9/9 remains historical.
+
+The allowlist supplies the score for valid tokens from that IP; it does not show the score a real judge's browser receives or prove App Check enforcement, Android provider operation or full P5. Ordinary signed-in desktop Chrome completed an HTTP 200 exchange without it at about 16:05 UTC. The override has been removed, so the allowlisted pass does not promise another unallowlisted automated pass. App Check enforcement remains off.

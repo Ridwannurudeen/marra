@@ -26,7 +26,7 @@ French are selectable; every non-English string needs a native check.
 Arabic-script content uses the system face and automatic direction. Amounts
 remain left to right.
 
-Status, 29 Nov 2026: the reader and inert companion from `7336731` are deployed on the judged project, and the signed-out hosted walk passed 9/9 with a reader-origin Enterprise exchange. Rules are deployed. Actual web teaching, full P5, Android production App Check and native-speaker review remain separate checks. Cloud explanation stays off after B2 failed 0/25 with 0 leaks.
+Status, 29 Nov 2026: the reader and inert companion from `71257d4` are deployed on the judged project. Three unallowlisted signed-out hosted walks failed at `desk`, 5/9 each, with an HTTP 403 Enterprise exchange; with a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build. The override was removed. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without it. The `7336731` 9/9 is historical. The allowlisted pass does not establish a real judge's browser score. [Walk record](../docs/HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026). Rules are deployed. Actual web teaching, full P5, Android production App Check and native-speaker review remain separate checks. Cloud explanation stays off after B2 failed 0/25 with 0 leaks.
 
 ## Evidence on Hand
 
@@ -56,8 +56,12 @@ The owner selected Counterfoil and explicitly authorized this local pass,
 including the listed removals for individual review in `REMOVALS.md`.
 `DESIGN.md` records the resulting tokens. No further identity choice is pending.
 Native-speaker/P3 checks, QR device tests, actual web teaching and full P5 remain
-release gates. The Redmi has partial offline-practice evidence, not a completed
-real-SMS gate. Reader Enterprise exchange and deployed Rules are recorded in the
+release gates. The signed APK completed the P4 real-SMS chain on 29 Nov with
+synthetic teaching notifications, two owner-held accounts on one Pixel and an
+owner number paired by hand on the Redmi. Locked offline speech was observed by
+the owner; its screen recording failed and screen recordings carry no audio.
+This does not show a real bank sender or two independent people. Offline reboot
+remains unverified. [P4 record](../android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026). Reader Enterprise exchange and deployed Rules are recorded in the
 [hosted report](../docs/HOSTED-JUDGE-REPORT.md) and [Rules results](../firebase/RESULTS.md).
 Balance mismatch is Android-listener-only. Practice and paste provenance are
 specified in the [engine guide](../engine/README.md#synthetic-practice-and-pasted-message-speech).

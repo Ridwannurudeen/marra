@@ -8,11 +8,26 @@ The lifted extraction run and sealed blind set supersede the 25 Nov scores below
 | --- | --- |
 | Pixel teaching | Passed 5/6 on clean `96f7ef6`; receipt `FFF1DF38…BB72`; sixth set refused during typing, with its prepared-output privacy result unmeasured. |
 | Pixel reading | Passed 29 Nov: 130/130 readings and 20/20 probes `ON_DEVICE`; receipt SHA-256 `B18A95ABE662E9D3EC356710EF4073124FDB46EFC46F6CCD6E0B468327F89D6B`. Model manifest seeded on both projects. |
-| Hosted reader | Live walk passed 9/9 with one reader-origin Enterprise exchange. This does not establish App Check enforcement or the full P5 device flow. |
+| Hosted reader | Current `71257d4`: three unallowlisted runs of the unchanged live walk failed at `desk`, 5/9 each, HTTP 403; with a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build. The override was removed. Ordinary signed-in desktop Chrome exchanged with HTTP 200 without it. Earlier `7336731`: 9/9 with one reader-origin Enterprise exchange, historical. The allowlisted pass does not establish a real judge's browser score, enforcement or full P5. [Walk record](../docs/HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026). |
 | Cloud explanation | Off. B2 failed 0/25 correct kinds with 0 leaked name or number tokens. The cloud probes below describe future gates, not actions available in this build. |
-| P4 and P5 | P4 remains partial; real SMS is `[PENDING: P4 real SMS]`. Signed judge APK and full P5 remain pending. |
+| P4 and P5 | P4 teaching-to-real-SMS chain completed on 29 Nov with the signed APK, synthetic teaching notifications, two owner-held accounts on one Pixel and an owner number paired locally on the Redmi. Locked offline speech was owner-observed. Offline reboot, production Android App Check and full P5 remain unverified; APK download link pending. |
 
-Current Console App Check enforcement for AI Logic and Firestore has not been verified. The historical M7 decision allows Firestore enforcement to remain off if the cheap-phone production read fails; a successful Enterprise token exchange alone does not prove enforcement. Enforcement on the judged project: `[PENDING: App Check enforcement on judged project]`.
+App Check enforcement remains off and was not changed by the 29 Nov Hosting-only redeploy. The historical M7 decision allows Firestore enforcement to remain off if the cheap-phone production read fails; a successful Enterprise token exchange alone does not prove enforcement.
+
+## P4 teaching-to-real-SMS chain: 29 Nov 2026
+
+**Completed on real hardware against `marra-aad9c`.** Both phones had the signed `sideloadRelease` APK, SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`, signing certificate SHA-256 starting `995ee9e1`. This entry supersedes the 25 Nov partial practice result for the teaching-to-real-SMS chain. It does not pass every separate hardware check listed below.
+
+1. **Source and preparation.** On the Pixel 10 Pro XL, Gemini Nano STABLE reported AVAILABLE (`ON_DEVICE`, `nano-v4-full`). Four labelled test notifications were posted through `adb cmd notification post`, with source `app:com.android.shell` explicitly ticked in Setup. They carried the four synthetic `kopa-credit` samples from [teaching-gate-cases.json](app/src/androidTest/assets/teaching-gate-cases.json). They were not bank messages. Nano prepared the alerts on the phone; 28 copied values stayed local. The prepared skeleton showed no name, digit, amount, account or reference.
+2. **Two-account teaching and reading.** Account A started hash commitment `D471ABB14FB912CDFEC737FC21987138896DCCABF38D6AF4C8DD734177A1FCE4`. Account B prepared independently, got the same hash and joined (`teacherCount` 2). Both accounts belong to the owner and ran on that same Pixel. Typing reached vote 2 of 2. A proposed a reading; B confirmed blind and revealed it. The app reported **Reading confirmed**. Both accounts cast sender ballots and saw **Sender ballot accepted**. Each write showed **What leaves this phone** and was sent by the owner's tap.
+3. **Library and local pairing.** The Redmi (22101316UG), with no Gemini Nano, synced the public library and reported **Library saved for offline reading**. A real SMS carrying sample 2, sent from the owner's own second phone, arrived and showed **Sender not checked**, as expected before pairing. The owner paired that originating number on the Redmi as **Kopa Bank**, using the confirmed credit reading, and saw **Sender paired on this phone**. Full numbers are paired only on that phone.
+4. **Locked offline arrival.** With Wi-Fi and mobile data off, Android reported no active network. The screen was locked. At **17:01 UTC**, a second real SMS from the same number arrived, carrying sample 3 (NGN 62,300.00 credit). Marra spoke on arrival: the amount received and counterparty, nothing else. Balance, account and reference were withheld on the locked phone by design, through `lockSlip` in [DeviceReader.kt](app/src/main/kotlin/xyz/marra/device/DeviceReader.kt). No model ran on the Redmi.
+
+**Evidence limits.** Teaching used test notifications, not bank messages. Both Google accounts belong to the owner and ran on one Pixel. The SMS came from the owner's own second phone and its number was paired by hand. The owner observed the locked read; recording that segment failed, and screen recordings carry no audio. This completes the P4 teaching-to-real-SMS chain on real hardware; it does not show a real bank's sender or two independent people. Library recovery after an offline reboot, production Android App Check, native pronunciation and the remaining hardware probes below remain unverified.
+
+**Setup observed.** After the signed APK replaced an earlier build, the Redmi had lost notification access and Marra's notifications were off. The owner re-enabled them from Setup using **Allow speech and alerts** and **Open notification access**. Notification access must be on. A fresh install has **Only after unlock** off, so Marra speaks on arrival even while locked; the speaker button replays.
+
+**Known issue.** **Sign in with Google** keeps that label after successful sign-in, so users cannot see they are signed in. This is not fixed in this APK.
 
 ## Status on 25 November 2026
 
@@ -20,7 +35,7 @@ Current Console App Check enforcement for AI Logic and Firestore has not been ve
 | --- | --- |
 | P1, Pixel extraction | **Failed.** STABLE scored 121/121 synthetic alerts on APK `62276878…` at 17:53 UTC. English reached 74.88% and French 81.55%. All eight languages missed the fixed 90% threshold. PREVIEW was unavailable. [Aggregate results](P1-2026-11-25-62276878-SUMMARY.json) |
 | Pixel teaching | **Passed 5/6 sets** on earlier APK `37A54D2C…`. Five prepared templates passed the fixture privacy check. The sixth set was refused before that check. All eight French account masks matched exactly. [Teaching results](TEACHING-GATE.md) |
-| P4, Redmi offline reader | **Partial.** The owner read the privacy notice and heard the built-in practice alert offline on sideload debug APK `01C71F23…`. A real SMS with verified sender provenance, library recovery after an offline reboot and production App Check remain unverified. |
+| P4, Redmi offline reader | **Partial at this checkpoint.** The owner read the privacy notice and heard the built-in practice alert offline on sideload debug APK `01C71F23…`. Real SMS, offline reboot and production App Check were unverified on 25 Nov. The 29 Nov chain above supersedes the real-SMS status; reboot and production App Check remain unverified. |
 | P5, production judge path | **Pending.** The release-signed Android app and a clean browser without Nano must complete the flow against the judged project with live production App Check. [Companion operation guide](../web/UNKNOWN-COMPANION.md) |
 
 On the Redmi, the owner heard the practice amount of 8,400 and confirmed the 24,000 balance stayed silent. An ADB check immediately afterward showed Wi-Fi and mobile data off and no active default network. Model-call counts and native pronunciation remain unmeasured.
@@ -63,7 +78,7 @@ $GatePackage = 'xyz.marra.android'
 & $GateAdb -s $GateSerial shell am start -a android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS
 ```
 
-Grant notification access manually. If Android blocks it, record the exact restricted-settings step and enable it manually in App info only with the owner's approval. Grant notifications, microphone and camera through the app's permission flow when their probes need them. The `sideload` and `emulator` manifests request `RECEIVE_SMS`; grant it only for the corresponding receiver gate. Never manufacture an SMS broadcast through adb to claim protected originating-address evidence.
+Grant notification access manually; it must be on for the judge steps. Check **Allow speech and alerts** and **Open notification access** in Setup after replacing an APK, since access and notifications may need re-enabling. If Android blocks it, record the exact restricted-settings step and enable it manually in App info only with the owner's approval. Grant notifications, microphone and camera through the app's permission flow when their probes need them. The `sideload` and `emulator` manifests request `RECEIVE_SMS`; grant it only for the corresponding receiver gate. Never manufacture an SMS broadcast through adb to claim protected originating-address evidence.
 
 ## P1 — Pixel
 
