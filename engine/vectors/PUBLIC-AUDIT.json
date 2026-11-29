@@ -1,0 +1,5354 @@
+{
+  "family": "PUBLIC-AUDIT",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "PUBLIC-AUDIT",
+      "spec": "docs/SPEC-template.md#3-versioned-public-words-and-frame-partitioning",
+      "description": "Deterministic public EN/FR vocabulary, punctuation and complete verified institution runs; privacy checks remain mandatory.",
+      "cases": [
+        {
+          "name": "both-passes-miss-copied-value-veto",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public debit ",
+              " holder Ada end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "veto-comma-holder",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public Ada, ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "veto-unicode-punctuation-folded-holder",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public «ADA» ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "veto-supplementary-punctuation-holder",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public 𐄀Ada𐄀 ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "veto-punctuated-multiword-holder",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Dear «Neruli Vosken,» Public debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "NERULI VOSKEN"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "veto-keeps-internal-punctuation",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public Ada's ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "veto-keeps-symbols",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public $Ada ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Ada"
+              }
+            ],
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "veto-refuses-partly-retained-name-span",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public ",
+              " Le end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Thi Le"
+              }
+            ],
+            "profile": "NONE",
+            "sample": {
+              "text": "Public Thi Le end",
+              "retainedTokenIndices": [
+                0,
+                2,
+                3
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "english-labels",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Acct",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 4
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "A/C",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 13
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Account",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 27
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Amt",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 33
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "Amount",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 46
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "text": "Bal",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 53
+                  }
+                ]
+              },
+              {
+                "id": 6,
+                "text": "Balance",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 6,
+                    "start": 60,
+                    "end": 67
+                  }
+                ]
+              },
+              {
+                "id": 7,
+                "text": "Avail",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 7,
+                    "start": 70,
+                    "end": 75
+                  }
+                ]
+              },
+              {
+                "id": 8,
+                "text": "Available",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 8,
+                    "start": 80,
+                    "end": 89
+                  }
+                ]
+              },
+              {
+                "id": 9,
+                "text": "Date",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 9,
+                    "start": 90,
+                    "end": 94
+                  }
+                ]
+              },
+              {
+                "id": 10,
+                "text": "Time",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 10,
+                    "start": 100,
+                    "end": 104
+                  }
+                ]
+              },
+              {
+                "id": 11,
+                "text": "Ref",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 11,
+                    "start": 110,
+                    "end": 113
+                  }
+                ]
+              },
+              {
+                "id": 12,
+                "text": "Reference",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 12,
+                    "start": 120,
+                    "end": 129
+                  }
+                ]
+              },
+              {
+                "id": 13,
+                "text": "Desc",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 13,
+                    "start": 130,
+                    "end": 134
+                  }
+                ]
+              },
+              {
+                "id": 14,
+                "text": "Narration",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 14,
+                    "start": 140,
+                    "end": 149
+                  }
+                ]
+              },
+              {
+                "id": 15,
+                "text": "Txn",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 15,
+                    "start": 150,
+                    "end": 153
+                  }
+                ]
+              },
+              {
+                "id": 16,
+                "text": "Transaction",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 16,
+                    "start": 160,
+                    "end": 171
+                  }
+                ]
+              },
+              {
+                "id": 17,
+                "text": "DR",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 17,
+                    "start": 170,
+                    "end": 172
+                  }
+                ]
+              },
+              {
+                "id": 18,
+                "text": "CR",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 18,
+                    "start": 180,
+                    "end": 182
+                  }
+                ]
+              },
+              {
+                "id": 19,
+                "text": "Debit",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 19,
+                    "start": 190,
+                    "end": 195
+                  }
+                ]
+              },
+              {
+                "id": 20,
+                "text": "Credit",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 20,
+                    "start": 200,
+                    "end": 206
+                  }
+                ]
+              },
+              {
+                "id": 21,
+                "text": "Debited",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 21,
+                    "start": 210,
+                    "end": 217
+                  }
+                ]
+              },
+              {
+                "id": 22,
+                "text": "Credited",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 22,
+                    "start": 220,
+                    "end": 228
+                  }
+                ]
+              },
+              {
+                "id": 23,
+                "text": "Alert",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 23,
+                    "start": 230,
+                    "end": 235
+                  }
+                ]
+              },
+              {
+                "id": 24,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 24,
+                    "start": 240,
+                    "end": 244
+                  }
+                ]
+              },
+              {
+                "id": 25,
+                "text": "Your",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 25,
+                    "start": 250,
+                    "end": 254
+                  }
+                ]
+              },
+              {
+                "id": 26,
+                "text": "has",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 26,
+                    "start": 260,
+                    "end": 263
+                  }
+                ]
+              },
+              {
+                "id": 27,
+                "text": "been",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 27,
+                    "start": 270,
+                    "end": 274
+                  }
+                ]
+              },
+              {
+                "id": 28,
+                "text": "with",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 28,
+                    "start": 280,
+                    "end": 284
+                  }
+                ]
+              },
+              {
+                "id": 29,
+                "text": "on",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 29,
+                    "start": 290,
+                    "end": 292
+                  }
+                ]
+              },
+              {
+                "id": 30,
+                "text": "to",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 30,
+                    "start": 300,
+                    "end": 302
+                  }
+                ]
+              },
+              {
+                "id": 31,
+                "text": "from",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 31,
+                    "start": 310,
+                    "end": 314
+                  }
+                ]
+              },
+              {
+                "id": 32,
+                "text": "of",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 32,
+                    "start": 320,
+                    "end": 322
+                  }
+                ]
+              },
+              {
+                "id": 33,
+                "text": "the",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 33,
+                    "start": 330,
+                    "end": 333
+                  }
+                ]
+              },
+              {
+                "id": 34,
+                "text": "at",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 34,
+                    "start": 340,
+                    "end": 342
+                  }
+                ]
+              },
+              {
+                "id": 35,
+                "text": "by",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 35,
+                    "start": 350,
+                    "end": 352
+                  }
+                ]
+              },
+              {
+                "id": 36,
+                "text": "for",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 36,
+                    "start": 360,
+                    "end": 363
+                  }
+                ]
+              },
+              {
+                "id": 37,
+                "text": "TRF",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 37,
+                    "start": 370,
+                    "end": 373
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "french-labels",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Compte",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 6
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Cpte",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Montant",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 27
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Solde",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 35
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "Disponible",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 50
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "text": "Débit",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 55
+                  }
+                ]
+              },
+              {
+                "id": 6,
+                "text": "Crédit",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 6,
+                    "start": 60,
+                    "end": 66
+                  }
+                ]
+              },
+              {
+                "id": 7,
+                "text": "Débité",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 7,
+                    "start": 70,
+                    "end": 76
+                  }
+                ]
+              },
+              {
+                "id": 8,
+                "text": "Crédité",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 8,
+                    "start": 80,
+                    "end": 87
+                  }
+                ]
+              },
+              {
+                "id": 9,
+                "text": "Réf",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 9,
+                    "start": 90,
+                    "end": 93
+                  }
+                ]
+              },
+              {
+                "id": 10,
+                "text": "Référence",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 10,
+                    "start": 100,
+                    "end": 109
+                  }
+                ]
+              },
+              {
+                "id": 11,
+                "text": "Libellé",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 11,
+                    "start": 110,
+                    "end": 117
+                  }
+                ]
+              },
+              {
+                "id": 12,
+                "text": "Opération",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 12,
+                    "start": 120,
+                    "end": 129
+                  }
+                ]
+              },
+              {
+                "id": 13,
+                "text": "Votre",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 13,
+                    "start": 130,
+                    "end": 135
+                  }
+                ]
+              },
+              {
+                "id": 14,
+                "text": "a",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 14,
+                    "start": 140,
+                    "end": 141
+                  }
+                ]
+              },
+              {
+                "id": 15,
+                "text": "été",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 15,
+                    "start": 150,
+                    "end": 153
+                  }
+                ]
+              },
+              {
+                "id": 16,
+                "text": "le",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 16,
+                    "start": 160,
+                    "end": 162
+                  }
+                ]
+              },
+              {
+                "id": 17,
+                "text": "la",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 17,
+                    "start": 170,
+                    "end": 172
+                  }
+                ]
+              },
+              {
+                "id": 18,
+                "text": "de",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 18,
+                    "start": 180,
+                    "end": 182
+                  }
+                ]
+              },
+              {
+                "id": 19,
+                "text": "du",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 19,
+                    "start": 190,
+                    "end": 192
+                  }
+                ]
+              },
+              {
+                "id": 20,
+                "text": "au",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 20,
+                    "start": 200,
+                    "end": 202
+                  }
+                ]
+              },
+              {
+                "id": 21,
+                "text": "par",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 21,
+                    "start": 210,
+                    "end": 213
+                  }
+                ]
+              },
+              {
+                "id": 22,
+                "text": "sur",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 22,
+                    "start": 220,
+                    "end": 223
+                  }
+                ]
+              },
+              {
+                "id": 23,
+                "text": "Banque",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 23,
+                    "start": 230,
+                    "end": 236
+                  }
+                ]
+              },
+              {
+                "id": 24,
+                "text": "Émetteur",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 24,
+                    "start": 240,
+                    "end": 248
+                  }
+                ]
+              },
+              {
+                "id": 25,
+                "text": "comptable",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 25,
+                    "start": 250,
+                    "end": 259
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "folded-case-canonical-diacritics",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "RÉFÉRENCE",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 9
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Référence",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 21
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "COMPTE:",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 27
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "(Amount)",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 38
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "«Solde»",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 47
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "text": "A/C:",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 54
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "holder-town-unknown",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Neruli",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 6
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Vosken,",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 17
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Taluvin",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 27
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Néravelle.",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 40
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "mystery",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 47
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "name": "pure-punctuation-separators",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "|",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 1
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "---",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 13
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": ":",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 21
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": ";",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 31
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "/",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 41
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "text": "—",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 51
+                  }
+                ]
+              },
+              {
+                "id": 6,
+                "text": "𐄀",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 6,
+                    "start": 60,
+                    "end": 61
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "public-word-does-not-approve-inner-content",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Account/Neruli",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 14
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank.Neruli",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 21
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "$Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 25
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "SuperBank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 39
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "Banking",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 47
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "name": "numeric-literals-never-public",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "A7",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 2
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "123",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 13
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "XX**12",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 26
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "name": "institution-unverified",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "institution-full-folded-run",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "VEZQARI",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "institution-prefix-only",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "institution-substring",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vez",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 3
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "SuperVezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 22
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Vezqari,",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 28
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "name": "institution-wrong-order",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Kigali",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 6
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "of",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 12
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 24
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Bank of Kigali"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "institution-extra-word",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 4
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "main",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "of",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 22
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Kigali",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 36
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Bank of Kigali"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "name": "institution-capture-gap",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 24
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "institution-capture-gap-in-one-sample",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 24
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "institution-adjacent-in-every-sample",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 37
+                  },
+                  {
+                    "sampleIndex": 2,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 17
+                  },
+                  {
+                    "sampleIndex": 3,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 57
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 44
+                  },
+                  {
+                    "sampleIndex": 2,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 24
+                  },
+                  {
+                    "sampleIndex": 3,
+                    "tokenIndex": 6,
+                    "start": 60,
+                    "end": 64
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "institution-single-word",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Qelvorie",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 8
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Qelvorie"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "institution-accent-case-nfc",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "BANQUE",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 6
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "QÉLVORIE",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 18
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Banque Qélvorie"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "institution-word-elsewhere-not-approved",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 4
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "of",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 12
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Kigali",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 26
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "KIGALI",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 36
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "branch",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 46
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Bank of Kigali"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              3
+            ]
+          }
+        },
+        {
+          "name": "unknown-constants-are-always-blanked",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Account debit 10 holder Neruli branch Taluvin mystery end",
+              "Account debit 20 holder Neruli branch Taluvin mystery end",
+              "Account debit 30 holder Neruli branch Taluvin mystery end",
+              "Account debit 40 holder Neruli branch Taluvin mystery end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Account debit ",
+              " holder ",
+              " branch ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "full-institution-retained",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Vezqari Bank debit 10 balance end",
+              "Vezqari Bank debit 20 balance end",
+              "Vezqari Bank debit 30 balance end",
+              "Vezqari Bank debit 40 balance end"
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Vezqari Bank debit ",
+              " balance end"
+            ]
+          }
+        },
+        {
+          "name": "institution-cannot-bridge-numeric-capture",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Vezqari 10 Bank debit 100 end",
+              "Vezqari 20 Bank debit 100 end",
+              "Vezqari 30 Bank debit 100 end",
+              "Vezqari 40 Bank debit 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "",
+              " Bank debit ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "folded-duplicate-veto-still-refuses",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Bank of Kigali debit 10 at KIGALI branch end",
+              "Bank of Kigali debit 20 at KIGALI branch end",
+              "Bank of Kigali debit 30 at KIGALI branch end",
+              "Bank of Kigali debit 40 at KIGALI branch end"
+            ],
+            "verifiedInstitutionNames": [
+              "Bank of Kigali"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "audit"
+          }
+        },
+        {
+          "name": "unknown-discriminator-compound-refuses",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Bank Dr/Neruli 10 end",
+              "Bank Dr/Neruli 20 end",
+              "Bank Dr/Neruli 30 end",
+              "Bank Dr/Neruli 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-flagged"
+          }
+        },
+        {
+          "name": "otp-policy-still-refuses",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Account code 10 end",
+              "Account code 20 end",
+              "Account code 30 end",
+              "Account code 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "otp"
+          }
+        },
+        {
+          "name": "insufficient-public-anchors-refused",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Neruli debit 10 Taluvin",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli debit 20 Taluvin",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli debit 30 Taluvin",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli debit 40 Taluvin",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NONE",
+              "slots": [
+                "other",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "anchor-minimum"
+          }
+        },
+        {
+          "name": "empty-public-anchors-refused",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Neruli Taluvin 10 Qelvorie",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli Taluvin 20 Qelvorie",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli Taluvin 30 Qelvorie",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              },
+              {
+                "text": "Neruli Taluvin 40 Qelvorie",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {}
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "direction"
+          }
+        },
+        {
+          "name": "public-word-holder-still-hits-copied-value-veto",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Account Bank debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Bank",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Account Bank debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Bank",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Account Bank debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Bank",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Account Bank debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Bank",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "exact-folded-public-words",
+          "operation": "publicWords",
+          "input": {},
+          "expected": [
+            "a",
+            "a/c",
+            "account",
+            "acct",
+            "agence",
+            "alert",
+            "amount",
+            "amt",
+            "annulation",
+            "annulé",
+            "annulée",
+            "at",
+            "au",
+            "avail",
+            "available",
+            "bal",
+            "balance",
+            "bank",
+            "banque",
+            "been",
+            "bonjour",
+            "branch",
+            "brl",
+            "by",
+            "code",
+            "comptable",
+            "compte",
+            "cpte",
+            "cr",
+            "credit",
+            "credited",
+            "crédit",
+            "crédité",
+            "créditée",
+            "date",
+            "de",
+            "dear",
+            "debit",
+            "debited",
+            "declined",
+            "desc",
+            "description",
+            "disponible",
+            "dr",
+            "du",
+            "débit",
+            "débité",
+            "débitée",
+            "electricity",
+            "emetteur",
+            "end",
+            "envoyé",
+            "ete",
+            "eur",
+            "failed",
+            "fee",
+            "fees",
+            "fin",
+            "for",
+            "frais",
+            "from",
+            "gbp",
+            "ghs",
+            "has",
+            "holder",
+            "idr",
+            "inr",
+            "jeton",
+            "kes",
+            "la",
+            "le",
+            "ledger",
+            "libelle",
+            "libellé",
+            "mad",
+            "montant",
+            "narration",
+            "never",
+            "ngn",
+            "non",
+            "not",
+            "notice",
+            "of",
+            "on",
+            "operation",
+            "opération",
+            "otp",
+            "overdue",
+            "paid",
+            "par",
+            "pas",
+            "passcode",
+            "password",
+            "pending",
+            "pin",
+            "posted",
+            "public",
+            "received",
+            "ref",
+            "reference",
+            "refund",
+            "refunded",
+            "refusé",
+            "refusée",
+            "rejeté",
+            "rejetée",
+            "remboursement",
+            "remboursé",
+            "remboursée",
+            "repayment",
+            "reversal",
+            "reversed",
+            "reverted",
+            "reçu",
+            "reçue",
+            "réf",
+            "référence",
+            "sar",
+            "sent",
+            "solde",
+            "sur",
+            "the",
+            "time",
+            "to",
+            "total",
+            "transaction",
+            "transfer",
+            "trf",
+            "txn",
+            "tzs",
+            "unsuccessful",
+            "usd",
+            "verification",
+            "virement",
+            "votre",
+            "voucher",
+            "with",
+            "xof",
+            "your",
+            "zmw",
+            "échec",
+            "échoué",
+            "échouée",
+            "échéance",
+            "émetteur",
+            "été"
+          ]
+        },
+        {
+          "name": "phrase-fragments-and-non-en-fr-single-words-blanked",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Dana",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 4
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "An",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 12
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Biya",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 24
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Kalmar",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 36
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "ki",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 42
+                  }
+                ]
+              },
+              {
+                "id": 5,
+                "text": "sau",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 5,
+                    "start": 50,
+                    "end": 53
+                  }
+                ]
+              },
+              {
+                "id": 6,
+                "text": "ya",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 6,
+                    "start": 60,
+                    "end": 62
+                  }
+                ]
+              },
+              {
+                "id": 7,
+                "text": "mayar",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 7,
+                    "start": 70,
+                    "end": 75
+                  }
+                ]
+              },
+              {
+                "id": 8,
+                "text": "namba",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 8,
+                    "start": 80,
+                    "end": 85
+                  }
+                ]
+              },
+              {
+                "id": 9,
+                "text": "mot",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 9,
+                    "start": 90,
+                    "end": 93
+                  }
+                ]
+              },
+              {
+                "id": 10,
+                "text": "passe",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 10,
+                    "start": 100,
+                    "end": 105
+                  }
+                ]
+              },
+              {
+                "id": 11,
+                "text": "gaza",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 11,
+                    "start": 110,
+                    "end": 114
+                  }
+                ]
+              },
+              {
+                "id": 12,
+                "text": "kasa",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 12,
+                    "start": 120,
+                    "end": 124
+                  }
+                ]
+              },
+              {
+                "id": 13,
+                "text": "aika",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 13,
+                    "start": 130,
+                    "end": 134
+                  }
+                ]
+              },
+              {
+                "id": 14,
+                "text": "umetuma",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 14,
+                    "start": 140,
+                    "end": 147
+                  }
+                ]
+              },
+              {
+                "id": 15,
+                "text": "umepokea",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 15,
+                    "start": 150,
+                    "end": 158
+                  }
+                ]
+              },
+              {
+                "id": 16,
+                "text": "senha",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 16,
+                    "start": 160,
+                    "end": 165
+                  }
+                ]
+              },
+              {
+                "id": 17,
+                "text": "kode",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 17,
+                    "start": 170,
+                    "end": 174
+                  }
+                ]
+              },
+              {
+                "id": 18,
+                "text": "sirri",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 18,
+                    "start": 180,
+                    "end": 185
+                  }
+                ]
+              },
+              {
+                "id": 19,
+                "text": "estorno",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 19,
+                    "start": 190,
+                    "end": 197
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        },
+        {
+          "name": "name-dana-blanked",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Dear Dana Mensah, account debit 10 end",
+              "Dear Dana Mensah, account debit 20 end",
+              "Dear Dana Mensah, account debit 30 end",
+              "Dear Dana Mensah, account debit 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Dear ",
+              " account debit ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "name-an-blanked",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Dear An Mensah, account debit 10 end",
+              "Dear An Mensah, account debit 20 end",
+              "Dear An Mensah, account debit 30 end",
+              "Dear An Mensah, account debit 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Dear ",
+              " account debit ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "name-kalmar-blanked",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Dear Kalmar Mensah, account debit 10 end",
+              "Dear Kalmar Mensah, account debit 20 end",
+              "Dear Kalmar Mensah, account debit 30 end",
+              "Dear Kalmar Mensah, account debit 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Dear ",
+              " account debit ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "unlisted-discriminator-biya-refused",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank Biya 10 end",
+              "Public bank Biya 20 end",
+              "Public bank Biya 30 end",
+              "Public bank Biya 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-flagged"
+          }
+        },
+        {
+          "name": "unlisted-discriminator-gaza-refused",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank gaza 10 end",
+              "Public bank gaza 20 end",
+              "Public bank gaza 30 end",
+              "Public bank gaza 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-flagged"
+          }
+        },
+        {
+          "name": "unlisted-discriminator-kasa-refused",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank kasa 10 end",
+              "Public bank kasa 20 end",
+              "Public bank kasa 30 end",
+              "Public bank kasa 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-flagged"
+          }
+        },
+        {
+          "name": "unlisted-discriminator-aika-refused",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank aika 10 end",
+              "Public bank aika 20 end",
+              "Public bank aika 30 end",
+              "Public bank aika 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-flagged"
+          }
+        },
+        {
+          "name": "whole-phrase-pengembalian-dana-retained",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank pengembalian dana 10 end",
+              "Public bank pengembalian dana 20 end",
+              "Public bank pengembalian dana 30 end",
+              "Public bank pengembalian dana 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank pengembalian dana ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "whole-phrase-an-mayar-retained",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank an mayar 10 end",
+              "Public bank an mayar 20 end",
+              "Public bank an mayar 30 end",
+              "Public bank an mayar 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank an mayar ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "whole-phrase-an-ki-retained",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank an ki 10 end",
+              "Public bank an ki 20 end",
+              "Public bank an ki 30 end",
+              "Public bank an ki 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank an ki ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "whole-otp-phrase-only",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "mot",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 3
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "de",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 12
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "passe",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 25
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        },
+        {
+          "name": "phrase-cannot-bridge-capture",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "mot",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 3
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "de",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 22
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "passe",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 35
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "name": "phrase-must-be-contiguous-in-every-sample",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "mot",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 3
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 3
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "de",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 12
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 2,
+                    "start": 10,
+                    "end": 12
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "passe",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 25
+                  },
+                  {
+                    "sampleIndex": 1,
+                    "tokenIndex": 3,
+                    "start": 20,
+                    "end": 25
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "name": "unicode-separators-normalize-before-token-audit",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank debit 10　end",
+              "Public bank debit 20　end",
+              "Public bank debit 30　end",
+              "Public bank debit 40　end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank debit ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "partly-retained-name-Thi-Le,",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Thi Le, debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le, debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le, debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le, debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-name-Marie-Le-Gall",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Marie Le Gall",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Marie Le Gall",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Marie Le Gall",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Marie Le Gall",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-name-J.-A.-Moreau",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted J. A. Moreau debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "J. A. Moreau",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "J.",
+                      "Moreau"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted J. A. Moreau debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "J. A. Moreau",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "J.",
+                      "Moreau"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted J. A. Moreau debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "J. A. Moreau",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "J.",
+                      "Moreau"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted J. A. Moreau debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "J. A. Moreau",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "J.",
+                      "Moreau"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-personal-counterparty",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Marie Le Gall",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Marie Le Gall",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Marie Le Gall",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Marie Le Gall",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-personal-branch",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Marie Le Gall",
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Marie Le Gall",
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Marie Le Gall",
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Marie Le Gall",
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-personal-account",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": "Marie Le Gall",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": "Marie Le Gall",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": "Marie Le Gall",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": "Marie Le Gall",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-personal-reference",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": "Marie Le Gall",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": "Marie Le Gall",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": "Marie Le Gall",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": "Marie Le Gall",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "partly-retained-personal-other",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Marie Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall",
+                      "Marie Le Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall",
+                      "Marie Le Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall",
+                      "Marie Le Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Marie Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Marie",
+                      "Gall",
+                      "Marie Le Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "recased-nfc-personal-span",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Maríe Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "MARÍE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Maríe",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Maríe Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "MARÍE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Maríe",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Maríe Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "MARÍE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Maríe",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Maríe Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "MARÍE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Maríe",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "supplementary-before-personal-span",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted 𐐀 Thi Le debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "𐐀 Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 𐐀 Thi Le debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "𐐀 Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 𐐀 Thi Le debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "𐐀 Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 𐐀 Thi Le debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "𐐀 Thi"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "personal-span-repeated-at-retained-position",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Thi Le debit 10 balance 100 end Thi Le",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi",
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le debit 20 balance 100 end Thi Le",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi",
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le debit 30 balance 100 end Thi Le",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi",
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Thi Le debit 40 balance 100 end Thi Le",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi",
+                      "Thi"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "amount",
+                "balance",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "blanked-name-does-not-overlap-unrelated-public-label",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Thi Le debit 10 balance 100 le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Neruli Vosken debit 20 balance 100 le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Neruli Vosken",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Aro Ten debit 30 balance 100 le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Aro Ten",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Sali Rim debit 40 balance 100 le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Sali Rim",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "holderName",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "anchors": [
+              "Public bank posted ",
+              " debit ",
+              " balance ",
+              " le end"
+            ]
+          }
+        },
+        {
+          "name": "partly-retained-personal-phone",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted 123 ( 456 ) debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": "123 ( 456 )",
+                    "branch": null,
+                    "other": [
+                      "123",
+                      "456"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 123 ( 456 ) debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": "123 ( 456 )",
+                    "branch": null,
+                    "other": [
+                      "123",
+                      "456"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 123 ( 456 ) debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": "123 ( 456 )",
+                    "branch": null,
+                    "other": [
+                      "123",
+                      "456"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted 123 ( 456 ) debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": "123 ( 456 )",
+                    "branch": null,
+                    "other": [
+                      "123",
+                      "456"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "copied-personal-surface-starts-inside-token",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Holder:Thi Le, debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Holder:Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Holder:Thi Le, debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Holder:Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Holder:Thi Le, debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Holder:Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Holder:Thi Le, debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Holder:Thi"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "fold-expansion-before-retained-personal-token",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Straße Le Gall debit 10 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "STRASSE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Straße",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Straße Le Gall debit 20 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "STRASSE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Straße",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Straße Le Gall debit 30 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "STRASSE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Straße",
+                      "Gall"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Straße Le Gall debit 40 balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "STRASSE LE GALL",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Straße",
+                      "Gall"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "other",
+                "amount",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "all-personal-spans-checked-after-blanked-first-occurrence",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank posted Thi Le debit 10 balance 100 notice Thi Le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Thi Le",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Neruli Vosken debit 20 balance 100 notice Thi Le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "20",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Neruli Vosken",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Aro Ten debit 30 balance 100 notice Thi Le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "30",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Aro Ten",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted Sali Rim debit 40 balance 100 notice Thi Le end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "40",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": "Sali Rim",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Thi"
+                    ]
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "holderName",
+                "amount",
+                "balance",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        }
+      ]
+    }
+  ]
+}

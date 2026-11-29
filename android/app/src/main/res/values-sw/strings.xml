@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retired_template">Uaminifu umeondolewa; Admin au akidi ya wachangiaji lazima iurudishe.</string>
+    <string name="admin_retirement_warning">Alama ya Admin ya kuondoa uaminifu inazuia mchango huu. Mwombe Admin arejeshe uaminifu.</string>
+    <string name="library_refresh_incomplete">Usasishaji wa maktaba haujakamilika; muda wa usawazishaji wa mwisho uliofaulu umehifadhiwa.</string>
+    <string name="reader_setup">Sanidi</string>
+    <string name="reader_practice">Mazoezi</string>
+    <string name="reader_proof">Uthibitisho</string>
+    <string name="reader_ready">Tayari kusikiliza</string>
+    <string name="reader_secret">Msimbo wa siri</string>
+    <string name="reader_suspended">Usomaji umesitishwa</string>
+    <string name="reader_no_voice">Hakuna sauti ya kutumia bila intaneti</string>
+    <string name="reader_check">Kagua arifa hii</string>
+    <string name="reader_sender_unchecked">Mtumaji hajathibitishwa</string>
+    <string name="reader_credit">Pesa zimeingia</string>
+    <string name="reader_debit">Pesa zimetoka</string>
+    <string name="reader_fee">Ada imetozwa</string>
+    <string name="reader_failed">Malipo yameshindwa</string>
+    <string name="reader_reversal">Muamala umeripotiwa kubatilishwa</string>
+    <string name="reader_private">Ujumbe binafsi</string>
+    <string name="reader_empty">Msaidizi anaweza kusanidi simu hii.</string>
+    <string name="reader_unknown_warning">Huu haukutoka kwa mtumaji wa kawaida.</string>
+    <string name="reader_balance_warning">Salio halilingani na ujumbe uliotangulia.</string>
+    <string name="reader_overlap_warning">Kuna tafsiri zaidi ya moja. Omba msaada.</string>
+    <string name="reader_conflict_warning">Tafsiri za ujumbe wa mtumaji huyu zinatofautiana. Omba msaada.</string>
+    <string name="reader_replay">Sikiliza tena</string>
+    <string name="setup_scan_or_paste">Changanua au bandika msimbo wa usanidi</string>
+    <string name="setup_try_practice">Jaribu arifa ya mazoezi</string>
+    <string name="setup_code_label">Msimbo au kiungo cha usanidi</string>
+    <string name="setup_use_code">Tumia msimbo</string>
+    <string name="setup_scan_camera">Changanua kwa kamera</string>
+    <string name="setup_point_camera">Elekeza kamera kwenye msimbo wa QR wa usanidi.</string>
+    <string name="setup_cancel">Ghairi</string>
+    <string name="setup_invalid_paste">Msimbo wa usanidi si sahihi. Nakili msimbo au kiungo kizima kisha ujaribu tena.</string>
+    <string name="setup_invalid_qr">Msimbo huu wa QR si msimbo halali wa usanidi wa Marra.</string>
+    <string name="setup_camera_permission">Ruhusu kamera ichanganue au bandika msimbo wa usanidi.</string>
+    <string name="setup_camera_failed">Kamera haikuweza kusoma msimbo wa QR wa usanidi.</string>
+    <string name="setup_camera_unavailable">Kamera haipatikani. Bandika msimbo wa usanidi.</string>
+    <string name="clear_local_data">Futa data za simu</string>
+    <string name="clear_local_data_question">Futa data za simu?</string>
+    <string name="clear_local_data_detail">Arifa zilizohifadhiwa, mipangilio ya watumaji, mapendeleo, maktaba ya nje ya mtandao na sauti zilizohifadhiwa zitaondolewa kwenye simu hii.</string>
+    <string name="clear_data_confirm">Futa data</string>
+</resources>

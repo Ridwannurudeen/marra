@@ -1,0 +1,227 @@
+{
+  "version": "MARRA-CAPTURES-A",
+  "generatedAt": "2026-11-22T01:28:16.741244+00:00",
+  "buildEntry": "assets/index-DdpQ8Efi.js",
+  "stylesheets": [
+    "assets/index-BaX4IimI.css"
+  ],
+  "current": [
+    {
+      "file": "font-gate-360.png",
+      "width": 360,
+      "height": 640,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Shipped self-hosted font specimen.",
+      "sha256": "46c8e096f9f5f7e789c8cfe338fd2ad0e92bdb7e86cf1ab3d0ca24f9864ef2cc"
+    },
+    {
+      "file": "library-360.png",
+      "width": 360,
+      "height": 1376,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "699de8bcebf0b163312c0489b6079fd269110fcfd8eeeb2d1d94cc191e1b44c6"
+    },
+    {
+      "file": "practice-360.png",
+      "width": 360,
+      "height": 1132,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "3e4e44429125c12e349628747b01e300407809fb9186086639b4b161b1aeb667"
+    },
+    {
+      "file": "practice-created-360.png",
+      "width": 360,
+      "height": 1851,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "6085211e76047cab6686ddba9a0b62c026a0a5ce040ebfc0a644fc2ace296db1"
+    },
+    {
+      "file": "proof-360.png",
+      "width": 360,
+      "height": 2448,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "7112e52c10b5b47827a246d9668a02bd5f487e5d95be1e7362bcf17925f96452"
+    },
+    {
+      "file": "qr-360.png",
+      "width": 360,
+      "height": 697,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "69971d583ed2bea54ed5eafb9a57db0dfcffbd6ea97b78dd6ed41bc8fbf14c44"
+    },
+    {
+      "file": "reader-360.png",
+      "width": 360,
+      "height": 640,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "bd0c6542065727272a090cb1b2bcd09796aaf839daaf67837aee8da4d350e073"
+    },
+    {
+      "file": "reader-input-360.png",
+      "width": 360,
+      "height": 640,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "7df4aa173249491a0f2c9aa1f79aa631813e44c59a7605350df4d7fc38dd987f"
+    },
+    {
+      "file": "setup-360.png",
+      "width": 360,
+      "height": 1956,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "ad999b127da256ecc44e3afed574a05af25bdc790f78fe7d9372d8eea95bc803"
+    },
+    {
+      "file": "setup-preview-360.png",
+      "width": 360,
+      "height": 640,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "b841a0d8d59e79b083a267dc29039584519645a1111914c850a47445c85a5b00"
+    },
+    {
+      "file": "teacher-360.png",
+      "width": 360,
+      "height": 1146,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Production-build local route; invented practice/emulator data and synthetic local-voice fixtures where applicable; not production trust or live voice evidence.",
+      "sha256": "31534bccab12a24cc34ffdbbf849c920b5bae96f0e4d900332d7623be37d120c"
+    },
+    {
+      "file": "teacher-private-360.png",
+      "width": 360,
+      "height": 2669,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Emulator/browser UI with visibly labelled deterministic native-model fixture; no live Nano hardware claim.",
+      "sha256": "95f8ee866b2a3521ea719d6edd26be4a1995710e78055e7058e7e60095a090f4"
+    },
+    {
+      "file": "teacher-ready-360.png",
+      "width": 360,
+      "height": 2076,
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "evidence": "Emulator/browser UI with visibly labelled deterministic native-model fixture; no live Nano hardware claim.",
+      "sha256": "b371fede33b30ede7c196ea4e648073cefeff4037993e71fe34bc719f67963b0"
+    }
+  ],
+  "before": [
+    {
+      "file": "before/library-360.png",
+      "width": 360,
+      "height": 1274,
+      "sha256": "0d927e41d2545741e5cd3010fd1d1eca414f9cf48c7e3741cdb69852183f838e"
+    },
+    {
+      "file": "before/practice-360.png",
+      "width": 360,
+      "height": 1075,
+      "sha256": "3fb4b6d706c41075d3ba01acf6d945e4af546cf8238d3a127ec647c04d1df59f"
+    },
+    {
+      "file": "before/practice-created-360.png",
+      "width": 360,
+      "height": 1692,
+      "sha256": "27da91fdacfa80445c319dd247c34293ffb6d9caf06291f7aacc71a16d7c88b2"
+    },
+    {
+      "file": "before/proof-360.png",
+      "width": 360,
+      "height": 3117,
+      "sha256": "674fefd406813973c47a94e67895ceba3ad520324624d6919ef1085a5946348a"
+    },
+    {
+      "file": "before/qr-360.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "5a2653ff53fef0a8ad9e4da36573f369e6b5773de444f9d2dd7739f6f5c0f96b"
+    },
+    {
+      "file": "before/reader-360.png",
+      "width": 360,
+      "height": 919,
+      "sha256": "999920bc7266e1cd7147a2c153a0bec559552ed3163301cdf85a50061020d361"
+    },
+    {
+      "file": "before/reader-input-360.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "ec37158569693a21b622a7f6b50d292af760d0fabdb2f40525787ac40ebd6048"
+    },
+    {
+      "file": "before/setup-360.png",
+      "width": 360,
+      "height": 1708,
+      "sha256": "4c9ff14eb48ae288ece8dd49621d0e373886cea28e45991f1a55c265f4757174"
+    },
+    {
+      "file": "before/setup-preview-360.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "65bd868f26f86f26dc70fd4b4a860c28dc04097cdf8d97a8f8846d9d0bcc06bd"
+    },
+    {
+      "file": "before/teacher-360.png",
+      "width": 360,
+      "height": 942,
+      "sha256": "d93c77b9a93d3151d4938c843466bc43441804a5dac9f699638ebfaab65897ef"
+    },
+    {
+      "file": "before/teacher-private-360.png",
+      "width": 360,
+      "height": 1710,
+      "sha256": "172ce9fc7c17936daadd0b007e74245379a745ad8e17cd1bed08d0c8d4bbf289"
+    },
+    {
+      "file": "before/teacher-ready-360.png",
+      "width": 360,
+      "height": 1250,
+      "sha256": "866e31e5fcb089824a53b8f3b7d07f4fed1cb5c5d5bbd1422ebf208998bd0b30"
+    }
+  ]
+}

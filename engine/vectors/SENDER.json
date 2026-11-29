@@ -1,0 +1,356 @@
+{
+  "family": "SENDER",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "SENDER-GRAMMAR",
+      "spec": "docs/SPEC-firestore.md#5",
+      "description": "Concrete minimum/maximum/one-over and invalid public sender grammar members",
+      "cases": [
+        {
+          "name": "app-minimum",
+          "operation": "sender",
+          "input": {
+            "key": "app:a.b"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "app-maximum",
+          "operation": "sender",
+          "input": {
+            "key": "app:a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "app-one-over",
+          "operation": "sender",
+          "input": {
+            "key": "app:a.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-one-component",
+          "operation": "sender",
+          "input": {
+            "key": "app:abc"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-empty-component",
+          "operation": "sender",
+          "input": {
+            "key": "app:a..b"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-uppercase",
+          "operation": "sender",
+          "input": {
+            "key": "app:A.b"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-digit-start",
+          "operation": "sender",
+          "input": {
+            "key": "app:a.1b"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-underscore-start",
+          "operation": "sender",
+          "input": {
+            "key": "app:a._b"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "app-internal-underscore",
+          "operation": "sender",
+          "input": {
+            "key": "app:a.b_c2"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "app-six-digits",
+          "operation": "sender",
+          "input": {
+            "key": "app:a1.b2.c3.d4.e5.f6"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "app-seven-digits",
+          "operation": "sender",
+          "input": {
+            "key": "app:a1.b2.c3.d4.e5.f6.g7"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-minimum",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:AB"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "sms-id-too-short",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:A"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-maximum",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:AAAAAAAAAAAAAAAA"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "sms-id-one-over",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:AAAAAAAAAAAAAAAAA"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-numeric-only",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:12345"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-lowercase",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:Kite"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-lookalike",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:K\u0130TE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-lookalike-digit",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:KITE\u0661"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-six-digits",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:A1B2C3D4E5F6"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "sms-id-seven-digits",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:A1B2C3D4E5F6G7"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-space",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:KI TE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-id-hyphen",
+          "operation": "sender",
+          "input": {
+            "key": "sms-id:KI-TE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-code-minimum",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:123"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "sms-code-too-short",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:12"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-code-maximum",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:123456"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "sms-code-one-over",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:1234567"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-code-plus",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:+123"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "sms-code-lookalike",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:1\u06623"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "plain-phone",
+          "operation": "sender",
+          "input": {
+            "key": "+2348012345678"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "masked-number",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:12**"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "suffix-not-a-form",
+          "operation": "sender",
+          "input": {
+            "key": "sms-code:45678 extra"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        }
+      ]
+    }
+  ]
+}

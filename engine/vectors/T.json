@@ -1,0 +1,448 @@
+{
+  "family": "T",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "T01",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Explicit money-profile grouping and right fractional padding",
+      "cases": [
+        {
+          "name": "NGN",
+          "operation": "money",
+          "input": {
+            "text": "12,500.5",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250050",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "EUR-normalize-narrow-space",
+          "operation": "normalize",
+          "input": {
+            "text": "1\u202f234,50"
+          },
+          "expected": "1 234,50"
+        },
+        {
+          "name": "EUR",
+          "operation": "money",
+          "input": {
+            "text": "1 234,50",
+            "profile": "EUR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "123450",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "INR",
+          "operation": "money",
+          "input": {
+            "text": "1,23,456.00",
+            "profile": "INR_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "12345600",
+            "currency": "INR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Invalid grouping, wrong separators, exponent and excess precision reject",
+      "cases": [
+        {
+          "name": "1,23.45",
+          "operation": "money",
+          "input": {
+            "text": "1,23.45",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "1.234,56",
+          "operation": "money",
+          "input": {
+            "text": "1.234,56",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "1e3",
+          "operation": "money",
+          "input": {
+            "text": "1e3",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "1.234",
+          "operation": "money",
+          "input": {
+            "text": "1.234",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Uniform Nd decimal blocks map exactly; mixed blocks reject",
+      "cases": [
+        {
+          "name": "\u0661\u0662.\u0665",
+          "operation": "money",
+          "input": {
+            "text": "\u0661\u0662.\u0665",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "\u0967\u0968.\u096b",
+          "operation": "money",
+          "input": {
+            "text": "\u0967\u0968.\u096b",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "\ud835\udfd9\ud835\udfda.\ud835\udfdd",
+          "operation": "money",
+          "input": {
+            "text": "\ud835\udfd9\ud835\udfda.\ud835\udfdd",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "1\u0662.50",
+          "operation": "money",
+          "input": {
+            "text": "1\u0662.50",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "\u0661\u0968.\u0665",
+          "operation": "money",
+          "input": {
+            "text": "\u0661\u0968.\u0665",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "\ud835\udfd9\ud835\udfd0.\ud835\udfdd",
+          "operation": "money",
+          "input": {
+            "text": "\ud835\udfd9\ud835\udfd0.\ud835\udfdd",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Time ranges and repeated semantic slots validate exactly",
+      "cases": [
+        {
+          "name": "time-valid",
+          "operation": "time",
+          "input": {
+            "text": "23:59:59"
+          },
+          "expected": {
+            "ok": true,
+            "value": "23:59:59"
+          }
+        },
+        {
+          "name": "hour-invalid",
+          "operation": "time",
+          "input": {
+            "text": "24:00"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "minute-invalid",
+          "operation": "time",
+          "input": {
+            "text": "12:60"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "duplicate-money-equal",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "10.00"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": null,
+              "balance": null,
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            }
+          }
+        },
+        {
+          "name": "duplicate-money-unequal",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "11"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Only signed balance fields permit minus; negative zero is canonical zero",
+      "cases": [
+        {
+          "name": "amount-negative",
+          "operation": "money",
+          "input": {
+            "text": "-1",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "balance-negative",
+          "operation": "money",
+          "input": {
+            "text": "-1",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "-100",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "balance-negative-zero",
+          "operation": "money",
+          "input": {
+            "text": "-0",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "0",
+            "currency": "NGN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OTHER-LIST",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Other keeps an ordered list with every blank occurrence",
+      "cases": [
+        {
+          "name": "two-other-values",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "first value",
+              "second value"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "other",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": null,
+              "currency": null,
+              "direction": "none",
+              "counterparty": null,
+              "balance": null,
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": [
+                "first value",
+                "second value"
+              ]
+            }
+          }
+        },
+        {
+          "name": "one-other-value",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "first value"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": null,
+              "currency": null,
+              "direction": "none",
+              "counterparty": null,
+              "balance": null,
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": [
+                "first value"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

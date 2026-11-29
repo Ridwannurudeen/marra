@@ -1,0 +1,8 @@
+/.api-inspect/
+/evidence/
+/local.properties
+**/build/
+/.gradle/
+/.kotlin/
+/*.log
+google-services.json

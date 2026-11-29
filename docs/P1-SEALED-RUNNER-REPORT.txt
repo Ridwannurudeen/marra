@@ -1,0 +1,137 @@
+P1 sealed-set runner — change report
+====================================
+
+Commit
+------
+The sealed-runner code and test fixtures are in:
+
+  2cfdcde83f036d717e7d89f0e16ae748e8a4b20d  (branch phase-a2)
+    "P1 sealed runner: casesFile gate override and P1_REPLAY_CASES replay override"
+
+This report is committed separately (a docs-only change).
+
+Files changed (commit 2cfdcde)
+------------------------------
+  android/app/src/androidTest/kotlin/xyz/marra/p1/P1GateTest.kt     (modified)
+  android/app/src/test/kotlin/xyz/marra/p1/P1ReplayTest.kt          (modified)
+  android/app/src/test/kotlin/xyz/marra/p1/P1ReplayOverrideTest.kt  (new)
+  android/app/src/test/resources/p1-alt-6-cases.json                (new, test resource)
+  android/app/src/test/resources/p1-alt-6-receipt.json              (new, test resource)
+
+The two test resources are a 6-case fixture (t1:kopa:1/3/4, t1:azur:1/2/4) cut from the
+121-case androidTest asset p1-cases.json, and a matching 6-case receipt subset cut from
+the original P1 receipt held privately by the owner. They live under src/test/resources,
+NOT under the shipped androidTest assets, and are used only by P1ReplayOverrideTest. Nothing
+in the sealed evidence held privately by the owner was opened, listed or read.
+
+
+1. Gate override (P1GateTest.extractionGate)
+---------------------------------------------
+New optional instrumentation argument `casesFile` (absolute path on the device, e.g.
+/data/local/tmp/p1-alt-cases.json).
+
+  set    -> load the fixture from that file instead of the p1-cases.json asset.
+             Validation replaces the `assertEquals(121, cases.size)`:
+               - synthetic == true
+               - a non-empty `cases` array
+               - a non-empty `sources` array
+               - every case id is unique (assertEq(cases.size, distinct ids))
+             The receipt records fixture "<file name>", fixtureSha256 (sha256 of the file
+             bytes) and fixtureOverride: true (appended keys). Receipt filename prefix is
+             `p1-alt-…` so it can never be mistaken for a 121-case receipt.
+  absent -> exactly as today: asset load, assertEquals(121), identical receipt bytes
+             (json.encodeToString(record) unchanged) and `p1-<release>-<stamp>.json`
+             filename. No `fixture`/`fixtureOverride` keys are added, so the default
+             receipt shape is byte-identical.
+
+Only the extractionGate test is affected. negativeGate is untouched.
+
+
+2. Replay override (P1ReplayTest)
+---------------------------------
+New optional fixture selector: system property `p1.replay.cases` (forwarded by the Gradle
+test configuration) or the env var `P1_REPLAY_CASES`, pointing at a host file.
+
+  set    -> load that fixture instead of the bundled p1-cases.json; expected case count is
+             taken from the receipt and the fixture, which must match (assertEq, no fixed
+             121); score with the unchanged P1Scoring; skip the historical 25 Nov
+             receipt-equality assertion; write the same per-case/per-field report format.
+             The language list is taken from the receipt's `languages` keys instead of the
+             hard-coded 8 languages. P1_REPLAY_STRICT_PROMPT still applies (the drift
+             assertion is outside the override branch).
+  absent -> exactly as today: 121 assertion, 25 Nov receipt-equality assertion, 8-language
+             report.
+
+The replay logic was extracted into `P1ReplayTest.runReplay(...)` (a companion, suspend
+function) so both the frozen test and the override test call the same code path; the
+default `replayReproducesFrozenGate()` test is unchanged in behaviour.
+
+
+Device command (override mode)
+------------------------------
+Build and install the production debug app and androidTest APKs, then:
+
+  adb push sealed-cases.json /data/local/tmp/p1-alt-cases.json
+  adb -s <serial> shell am instrument -w -r -e deviceSerial <serial> \
+      -e casesFile /data/local/tmp/p1-alt-cases.json \
+      -e class xyz.marra.p1.P1GateTest#extractionGate \
+      xyz.marra.android.test/androidx.test.runner.AndroidJUnitRunner
+
+The receipt lands in the device's external files dir under p1/p1-alt-stable-<stamp>.json
+and p1-alt-preview-<stamp>.json. Delete /data/local/tmp/p1-alt-cases.json afterwards.
+
+Host replay command (override mode)
+-----------------------------------
+From android/ (JDK 21, ANDROID_HOME set), with a host copy of the sealed fixture and the
+sealed receipt produced by the gate above:
+
+  P1_REPLAY_RECEIPT=<sealed receipt> \
+  P1_REPLAY_CASES=<sealed-cases.json> \
+  P1_REPLAY_STRICT_PROMPT=1 \
+  P1_REPLAY_REPORT=<out-of-repo path> \
+  ./gradlew :app:testProductionDebugUnitTest --tests xyz.marra.p1.P1ReplayTest \
+      --dependency-verification=strict
+
+`P1_REPLAY_CASES` may alternatively be passed as `-Dp1.replay.cases=<path>`.
+
+
+Tests
+-----
+Build/JDK: JDK 21 (jdk-21.0.13.1+2), ANDROID_HOME=<Android SDK home>.
+Run via `gradlew.bat :app:testProductionDebugUnitTest :app:assembleProductionDebugAndroidTest
+--dependency-verification=strict` -> BUILD SUCCESSFUL.
+
+Unit suite (testProductionDebugUnitTest): 566 tests, 0 failures, 0 errors, 1 skipped.
+  The single skip is P1ReplayTest.replayReproducesFrozenGate in the no-receipt run (its
+  normal Assume skip).
+  P1ReplayOverrideTest: 2 tests, 0 failures:
+    - replayOverrideScoresSyntheticFixture  -> en 24/24, fr 20/21, allMatched=true
+    - replayOverrideRejectsCountMismatch    -> fixture/receipt count mismatch is asserted
+
+androidTest APK (assembleProductionDebugAndroidTest) built successfully:
+    app/build/outputs/apk/androidTest/production/debug/app-production-debug-androidTest.apk
+    sha256 77eefad6e3986cd1ccad8d2b1b4d6a7a2d94b140671f913a1ce31c48cce59c4f
+Device/emulator tests were NOT run (no adb/device in this component).
+
+
+Default mode is unchanged (proof)
+---------------------------------
+The override is strictly additive; the default branches are byte-identical to the prior
+code (same asset load, same 121 assertion, same json.encodeToString(record), same filename).
+The frozen replay still runs against the live tree at HEAD and reproduces the current
+numbers:
+
+    fr  187/206   (matching the checkpoint requirement)
+    en  370/422   (the earlier checkpoint recorded 365; English has advanced to 370 because the concurrent
+                  lever-4 engine work — engine/kotlin/.../TypedSpans.kt,
+                  engine/vectors/P1-LIFT.json, engine/ts/src/typed-spans.ts — is
+                  uncommitted in the tree, and the replay is, by design, run against the
+                  current tree. French, which lever 4 does not target, is unchanged.)
+
+The other languages at HEAD: sw 99/173, ha 52/88, pt 64/85, hi 11/86, id 62/84, ar 52/90.
+As expected, the default replay's 25 Nov receipt-equality assertion fails (that is its one
+approved failure after the lift), and anyPromptDrift=false with strict mode on.
+
+The override host command was exercised end-to-end with the 6-case fixture/receipt and
+P1_REPLAY_STRICT_PROMPT=1; it completed green and the report shows fixture=p1-alt-6-cases.json,
+6 cases, en 24/24, fr 20/21, allCasesMatched=true, anyPromptDrift=false.

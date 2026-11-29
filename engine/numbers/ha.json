@@ -1,0 +1,273 @@
+{
+  "version": "NUMBERS-A",
+  "language": "ha",
+  "units": [
+    "sifiri",
+    "ɗaya",
+    "biyu",
+    "uku",
+    "huɗu",
+    "biyar",
+    "shida",
+    "bakwai",
+    "takwas",
+    "tara"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "casa'in",
+      "join": " da "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "tamanin",
+      "join": " da "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "saba'in",
+      "join": " da "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "sittin",
+      "join": " da "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "hamsin",
+      "join": " da "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "arba'in",
+      "join": " da "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "talatin",
+      "join": " da "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "ashirin",
+      "join": " da "
+    },
+    {
+      "value": 10,
+      "base": 10,
+      "words": "goma",
+      "join": " sha "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "biliyan",
+      "plural": "biliyan",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " da kuma ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "miliyan",
+      "plural": "miliyan",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " da kuma ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "dubu",
+      "plural": "dubu",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " da kuma ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "ɗari",
+      "plural": "ɗari",
+      "order": "scale-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " da ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " da ",
+    "order": "currency-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira",
+        "naira"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    },
+    "KES": {
+      "major": [
+        "sulen Kenya",
+        "sulen Kenya"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "sulen Tanzaniya",
+        "sulen Tanzaniya"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "INR": {
+      "major": [
+        "rupee",
+        "rupee"
+      ],
+      "minor": [
+        "paisa",
+        "paisa"
+      ]
+    },
+    "USD": {
+      "major": [
+        "dalar Amurka",
+        "dalar Amurka"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "yuro",
+        "yuro"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "fam",
+        "fam"
+      ],
+      "minor": [
+        "peni",
+        "peni"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "kwacha",
+        "kwacha"
+      ],
+      "minor": [
+        "ngwee",
+        "ngwee"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "sefa",
+        "sefa"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "metical na ƙasar Mozambique",
+        "Metical na ƙasar Mozambique"
+      ],
+      "minor": [
+        "centavo",
+        "centavo"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "Rupiah na ƙasar Indonesia",
+        "Rupiah na ƙasar Indonesia"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "Riyal ɗin Saudiyya",
+        "Riyal ɗin Saudiyya"
+      ],
+      "minor": [
+        "halala",
+        "halala"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "Sidi na Ghana",
+        "Sidi na Ghana"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewa"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "No independent ICU spellout exists for ha. University of Wisconsin Hausa counting establishes sha teens and da composites; Hausa grammar describes descending terms and da. Hooked letters follow modern orthography. At thousand/million/billion boundaries use da kuma (and also), the reinforced nominal coordinator documented by Abdoulaye (2004, pp174-175, examples 14a-d); keep da inside sub-thousand coefficients. This careful additive reading makes 20,001 dubu ashirin da kuma ɗaya distinct from 21,000 dubu ashirin da ɗaya even without punctuation. A comma-only boundary and reversing the attested scale-first order were rejected. Applying the coordinator systematically to number groups is a deliberate disambiguating style, not a claim of native approval. The existing ɗari versus dubu ɗaya forms are unchanged. Million/billion spellings and all joined amounts remain provisional. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://wisc.pb.unizin.org/lctlresources/chapter/counting/",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1b/A_grammar_of_the_Hausa_language_%28IA_grammarofhausala00migeiala%29.pdf",
+      "https://doi.org/10.1075/tsl.58.10abd",
+      "https://www.researchgate.net/publication/300848608_7_Comitative_coordinating_and_inclusory_constructions_in_Hausa",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/ha.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html",
+      "https://www.boz.zm/currency/overview",
+      "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3158",
+      "https://www.bot.go.tz/Currency?lang=en",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ]
+  }
+}

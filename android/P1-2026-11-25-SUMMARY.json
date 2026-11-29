@@ -1,0 +1,229 @@
+{
+  "synthetic": true,
+  "scope": "Current-build extraction accuracy; separate from the teaching/privacy gate. Historical frozen P1 FAIL remains unchanged.",
+  "measuredApkSha256": "B929022150A291FFF10B57D1FA180D347F923190B155A1288148F110DE930B8D",
+  "fixtureSha256": "B29787F52F28387F7C8CD7FC5324EFDBEA39CA8A6D6F302D3D53BB0E6AA11EBA",
+  "fixedMinimumPerLanguagePercent": 90,
+  "scoring": "Original truth-present slots, each language separately; refused/invalid cases receive zero credit; no French pooling or relabelling.",
+  "modes": [
+    {
+      "mode": "PREVIEW",
+      "startedAt": "2026-11-25T12:39:36.160088Z",
+      "finishedAt": "2026-11-25T12:39:36.165406Z",
+      "outcome": "blocked",
+      "blockedReason": "checkStatus=UNAVAILABLE (0)",
+      "pass": null,
+      "plannedCases": 121,
+      "completedCases": 0,
+      "acceptedCases": 0,
+      "refusedCases": 0,
+      "generationCalls": 0,
+      "sdkFailures": 0,
+      "sdkErrorCodes": {},
+      "actualModels": [],
+      "inferenceSources": {},
+      "allAcceptedOnDevice": true,
+      "allScoredCasesForeground": true,
+      "interruptions": 0,
+      "interruptedAttempts": 0,
+      "latencyMs": {
+        "population": "Scored attempts only: all generation calls including errors and retries; interruptedAttempts excluded; nearest rank",
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "languages": {
+        "en": {
+          "plannedCases": 44,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 422,
+          "accuracy": null,
+          "pass": null
+        },
+        "fr": {
+          "plannedCases": 21,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 206,
+          "accuracy": null,
+          "pass": null
+        },
+        "sw": {
+          "plannedCases": 16,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 173,
+          "accuracy": null,
+          "pass": null
+        },
+        "ha": {
+          "plannedCases": 8,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 88,
+          "accuracy": null,
+          "pass": null
+        },
+        "pt": {
+          "plannedCases": 8,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 85,
+          "accuracy": null,
+          "pass": null
+        },
+        "hi": {
+          "plannedCases": 8,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 86,
+          "accuracy": null,
+          "pass": null
+        },
+        "id": {
+          "plannedCases": 8,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 84,
+          "accuracy": null,
+          "pass": null
+        },
+        "ar": {
+          "plannedCases": 8,
+          "completedCases": 0,
+          "acceptedCases": 0,
+          "correct": null,
+          "total": 90,
+          "accuracy": null,
+          "pass": null
+        }
+      },
+      "rawArtifact": {
+        "name": "p1-preview-20261125T121147Z.json",
+        "bytes": 7278,
+        "sha256": "26043A1C84547EAE8FD13DA5C43B0441713604296342E480C59D458B0E1BFD07"
+      }
+    },
+    {
+      "mode": "STABLE",
+      "startedAt": "2026-11-25T12:11:48.829775Z",
+      "finishedAt": "2026-11-25T12:39:36.099052Z",
+      "outcome": "completed",
+      "blockedReason": null,
+      "pass": false,
+      "plannedCases": 121,
+      "completedCases": 121,
+      "acceptedCases": 89,
+      "refusedCases": 32,
+      "generationCalls": 215,
+      "sdkFailures": 3,
+      "sdkErrorCodes": {
+        "11": 3
+      },
+      "actualModels": [
+        "nano-v4-full"
+      ],
+      "inferenceSources": {
+        "ON_DEVICE": 212,
+        "unresolved": 3
+      },
+      "allAcceptedOnDevice": true,
+      "allScoredCasesForeground": true,
+      "interruptions": 0,
+      "interruptedAttempts": 0,
+      "latencyMs": {
+        "population": "Scored attempts only: all generation calls including errors and retries; interruptedAttempts excluded; nearest rank",
+        "count": 215,
+        "p50": 4617.677426,
+        "p95": 6183.188781
+      },
+      "languages": {
+        "en": {
+          "plannedCases": 44,
+          "completedCases": 44,
+          "acceptedCases": 37,
+          "correct": 316,
+          "total": 422,
+          "accuracy": 74.88151658767772,
+          "pass": false
+        },
+        "fr": {
+          "plannedCases": 21,
+          "completedCases": 21,
+          "acceptedCases": 19,
+          "correct": 168,
+          "total": 206,
+          "accuracy": 81.55339805825243,
+          "pass": false
+        },
+        "sw": {
+          "plannedCases": 16,
+          "completedCases": 16,
+          "acceptedCases": 11,
+          "correct": 89,
+          "total": 173,
+          "accuracy": 51.445086705202314,
+          "pass": false
+        },
+        "ha": {
+          "plannedCases": 8,
+          "completedCases": 8,
+          "acceptedCases": 2,
+          "correct": 16,
+          "total": 88,
+          "accuracy": 18.181818181818183,
+          "pass": false
+        },
+        "pt": {
+          "plannedCases": 8,
+          "completedCases": 8,
+          "acceptedCases": 7,
+          "correct": 61,
+          "total": 85,
+          "accuracy": 71.76470588235294,
+          "pass": false
+        },
+        "hi": {
+          "plannedCases": 8,
+          "completedCases": 8,
+          "acceptedCases": 1,
+          "correct": 10,
+          "total": 86,
+          "accuracy": 11.627906976744185,
+          "pass": false
+        },
+        "id": {
+          "plannedCases": 8,
+          "completedCases": 8,
+          "acceptedCases": 7,
+          "correct": 57,
+          "total": 84,
+          "accuracy": 67.85714285714286,
+          "pass": false
+        },
+        "ar": {
+          "plannedCases": 8,
+          "completedCases": 8,
+          "acceptedCases": 5,
+          "correct": 51,
+          "total": 90,
+          "accuracy": 56.666666666666664,
+          "pass": false
+        }
+      },
+      "rawArtifact": {
+        "name": "p1-stable-20261125T121147Z.json",
+        "bytes": 846460,
+        "sha256": "ABF72E3B8725179E2BE9CA9F0549CD28E9BBB0C0D6A19DC3D021570A31EDCB62"
+      }
+    }
+  ]
+}

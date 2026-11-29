@@ -1,0 +1,297 @@
+{
+  "version": "NUMBERS-A",
+  "language": "ny",
+  "units": [
+    "ziro",
+    "imodzi",
+    "ziwiri",
+    "zitatu",
+    "zinayi",
+    "zisanu",
+    "zisanu ndi imodzi",
+    "zisanu ndi ziwiri",
+    "zisanu ndi zitatu",
+    "zisanu ndi zinayi"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "makumi asanu ndi anayi",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "makumi asanu ndi atatu",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "makumi asanu ndi awiri",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "makumi asanu ndi limodzi",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "makumi asanu",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "makumi anayi",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "makumi atatu",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "makumi awiri",
+      "join": " ndi mphambu "
+    },
+    {
+      "value": 10,
+      "base": 10,
+      "words": "khumi",
+      "join": " ndi mphambu "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "biliyoni",
+      "plural": "mabiliyoni",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " kudza ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "imodzi"
+      }
+    },
+    {
+      "value": 1000000,
+      "singular": "miliyoni",
+      "plural": "mamiliyoni",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " kudza ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "imodzi"
+      }
+    },
+    {
+      "value": 1000,
+      "singular": "chikwi",
+      "plural": "zikwi",
+      "order": "scale-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " kudza ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "chimodzi",
+        "2": "ziwiri",
+        "3": "zitatu",
+        "4": "zinayi",
+        "5": "zisanu",
+        "6": "zisanu ndi chimodzi",
+        "7": "zisanu ndi ziwiri",
+        "8": "zisanu ndi zitatu",
+        "9": "zisanu ndi zinayi"
+      }
+    },
+    {
+      "value": 100,
+      "singular": "zana",
+      "plural": "mazana",
+      "order": "scale-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ndi ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "limodzi",
+        "2": "awiri",
+        "3": "atatu",
+        "4": "anayi",
+        "5": "asanu",
+        "6": "asanu ndi limodzi",
+        "7": "asanu ndi awiri",
+        "8": "asanu ndi atatu",
+        "9": "asanu ndi anayi"
+      }
+    }
+  ],
+  "amount": {
+    "join": " ndi ",
+    "order": "currency-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira",
+        "naira"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    },
+    "KES": {
+      "major": [
+        "shilingi ya Kenya",
+        "shilingi ya Kenya"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "shilingi ya Tanzania",
+        "shilingi ya Tanzania"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "INR": {
+      "major": [
+        "rupiya",
+        "rupiya"
+      ],
+      "minor": [
+        "paisa",
+        "paisa"
+      ]
+    },
+    "USD": {
+      "major": [
+        "dola",
+        "dola"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "yuro",
+        "yuro"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "paundi",
+        "paundi"
+      ],
+      "minor": [
+        "peni",
+        "peni"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "kwacha",
+        "kwacha"
+      ],
+      "minor": [
+        "ngwee",
+        "ngwee"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "falanga CFA",
+        "falanga CFA"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "metical",
+        "metical"
+      ],
+      "minor": [
+        "centavo",
+        "centavo"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "rupiah",
+        "rupiah"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "riyal",
+        "riyal"
+      ],
+      "minor": [
+        "halala",
+        "halala"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "cedi",
+        "cedi"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewa"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "No independent ICU spellout exists for ny. Peace Corps Learning Chichewa Book 2 p295 supplies class-10 mphambu residual counts, class-6 makumi concord and sixty/70/80/90. This formal counting grammar distinguishes 51 from 60; casual ndi-only forms can collide. At thousand/million/billion boundaries use the additive numeral linker kudza, documented in Gerdes (2008), section 2.6, pp58-59, reproducing Elementos da Gramática Cinyanja (1964), pp56-58. Restrict kudza to these boundaries: sub-thousand coefficients keep their existing ndi and ndi mphambu forms, so a high-group remainder cannot be swallowed into a coefficient after punctuation is removed. A comma-only ndi boundary and reversing the attested scale-first order were rejected. Extending this linker to million/billion loanwords is provisional. Hundreds/thousands retain their existing noun concord; the class-6/class-10 and imodzi/chimodzi review questions are not resolved by this fix. Foreign currency words and joined amounts need native validation; this is not a production language approval. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://eric.ed.gov/?id=ED206158",
+      "https://fsi-languages.yojik.eu/languages/PeaceCorps/Chichewa/ED206158.pdf",
+      "https://www.academia.edu/166077866/A_Numeração_em_Moçambique_Contribuição_para_uma_reflexão_sobre_cultura_língua_e_educação_matemática",
+      "https://www.cambridge.org/core/journals/language/article/abs/e-numerals/2094DD0B735770FDE6180CF356308BE8",
+      "https://www.boz.zm/currency/overview",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ]
+  }
+}

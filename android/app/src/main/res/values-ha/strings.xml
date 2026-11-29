@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retired_template">An janye amincewa; sai Admin ko isassun masu tabbatarwa sun sake amincewa.</string>
+    <string name="admin_retirement_warning">Alamar janye amincewa ta Admin ta hana wannan shiga. Ka nemi Admin ya dawo da amincewa.</string>
+    <string name="library_refresh_incomplete">Sabunta ɗakin karatu bai cika ba; an riƙe lokacin daidaitawar ƙarshe da ta yi nasara.</string>
+    <string name="reader_setup">Saita waya</string>
+    <string name="reader_practice">Gwaji</string>
+    <string name="reader_proof">Shaida</string>
+    <string name="reader_ready">A shirye don sauraro</string>
+    <string name="reader_secret">Lambar sirri</string>
+    <string name="reader_suspended">An dakatar da karatu</string>
+    <string name="reader_no_voice">Babu murya ba tare da intanet ba</string>
+    <string name="reader_check">Duba wannan saƙon</string>
+    <string name="reader_sender_unchecked">Ba a tabbatar da mai aikawa ba</string>
+    <string name="reader_credit">Kuɗi sun shigo</string>
+    <string name="reader_debit">Kuɗi sun fita</string>
+    <string name="reader_fee">An caje kuɗin hidima</string>
+    <string name="reader_failed">Biyan kuɗi ya gaza</string>
+    <string name="reader_reversal">An ba da rahoton mayar da kuɗi</string>
+    <string name="reader_private">Saƙon sirri</string>
+    <string name="reader_empty">Mai taimako zai iya saita wannan wayar.</string>
+    <string name="reader_unknown_warning">Wannan bai fito daga mai aikawa da aka saba ba.</string>
+    <string name="reader_balance_warning">Ragowar kuɗin bai dace da saƙon da ya gabata ba.</string>
+    <string name="reader_overlap_warning">Akwai fassara fiye da ɗaya. Nemi taimako.</string>
+    <string name="reader_conflict_warning">Fassarorin saƙon wannan mai aikawa sun bambanta. Nemi taimako.</string>
+    <string name="reader_replay">Sake saurara</string>
+    <string name="setup_scan_or_paste">Duba ko manna lambar saitawa</string>
+    <string name="setup_try_practice">Gwada saƙon gwaji</string>
+    <string name="setup_code_label">Lambar saitawa ko mahaɗi</string>
+    <string name="setup_use_code">Yi amfani da lambar</string>
+    <string name="setup_scan_camera">Duba da kyamara</string>
+    <string name="setup_point_camera">Nuna wa kyamara lambar QR ta saitawa.</string>
+    <string name="setup_cancel">Soke</string>
+    <string name="setup_invalid_paste">Lambar saitawa ba daidai ba ce. Kwafi cikakkiyar lambar ko mahaɗin ka sake gwadawa.</string>
+    <string name="setup_invalid_qr">Wannan QR ba ingantacciyar lambar saitawar Marra ba ce.</string>
+    <string name="setup_camera_permission">Ba kyamara izini ko manna lambar saitawa.</string>
+    <string name="setup_camera_failed">Kyamara ta kasa karanta lambar QR ta saitawa.</string>
+    <string name="setup_camera_unavailable">Babu kyamara a yanzu. Manna lambar saitawa.</string>
+    <string name="clear_local_data">Goge bayanan waya</string>
+    <string name="clear_local_data_question">A goge bayanan waya?</string>
+    <string name="clear_local_data_detail">Wannan zai goge saƙonnin da aka ajiye, alaƙar masu aikawa, zaɓuɓɓuka, ɗakin karatu na wajen layi, da sautukan da aka ajiye a wannan wayar.</string>
+    <string name="clear_data_confirm">Goge bayanai</string>
+</resources>

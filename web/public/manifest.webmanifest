@@ -1,0 +1,18 @@
+{
+  "id": "/reader",
+  "name": "Marra",
+  "short_name": "Marra",
+  "start_url": "/reader",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#121a2f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

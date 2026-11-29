@@ -1,0 +1,3064 @@
+{
+  "family": "P",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "P01",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Source warnings precede results; a text match alone cannot verify money",
+      "cases": [
+        {
+          "name": "known-listener",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false
+          },
+          "expected": {
+            "senderFirst": true,
+            "money": true,
+            "balance": false,
+            "code": false
+          }
+        },
+        {
+          "name": "unknown",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": false,
+            "verified": false,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "source": "unknown"
+          },
+          "expected": {
+            "sourceWarningFirst": true,
+            "money": false,
+            "balance": false,
+            "code": false
+          }
+        },
+        {
+          "name": "redacted",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": false,
+            "verified": false,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "source": "redacted"
+          },
+          "expected": {
+            "sourceWarningFirst": true,
+            "money": false,
+            "balance": false,
+            "code": false
+          }
+        },
+        {
+          "name": "paste",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": false,
+            "verified": false,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "source": "paste"
+          },
+          "expected": {
+            "sourceWarningFirst": true,
+            "money": false,
+            "balance": false,
+            "code": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Personal/full-number senders remain local-only",
+      "cases": [
+        {
+          "name": "seven-digits",
+          "operation": "source",
+          "input": {
+            "intake": "sms-receiver",
+            "originatingAddress": "1234567",
+            "originProof": true,
+            "notificationTitle": "Kite Bank",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": null,
+            "status": "local-only",
+            "public": false
+          }
+        },
+        {
+          "name": "personal-phone",
+          "operation": "source",
+          "input": {
+            "intake": "sms-receiver",
+            "originatingAddress": "+2348012345678",
+            "originProof": true,
+            "notificationTitle": "Kite Bank",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": null,
+            "status": "local-only",
+            "public": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "A reference label or playback route never permits OTP-code disclosure",
+      "cases": [
+        {
+          "name": "arrival",
+          "operation": "otpPolicy",
+          "input": {
+            "text": "Your code is 123456",
+            "reference": "123456",
+            "otpSignal": true,
+            "senderKnown": true,
+            "sender": "Kite Bank",
+            "action": "arrival"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        },
+        {
+          "name": "replay",
+          "operation": "otpPolicy",
+          "input": {
+            "text": "Your code is 123456",
+            "reference": "123456",
+            "otpSignal": true,
+            "senderKnown": true,
+            "sender": "Kite Bank",
+            "action": "replay"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        },
+        {
+          "name": "at-ear",
+          "operation": "otpPolicy",
+          "input": {
+            "text": "Your code is 123456",
+            "reference": "123456",
+            "otpSignal": true,
+            "senderKnown": true,
+            "sender": "Kite Bank",
+            "action": "at-ear"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        },
+        {
+          "name": "accessibility-tts",
+          "operation": "otpPolicy",
+          "input": {
+            "text": "Your code is 123456",
+            "reference": "123456",
+            "otpSignal": true,
+            "senderKnown": true,
+            "sender": "Kite Bank",
+            "action": "accessibility-tts"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "An explicitly extracted additional fee is subtracted exactly once",
+      "cases": [
+        {
+          "name": "follows",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "additional",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "8900",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "follows",
+            "expected": "8900",
+            "baseline": "8900"
+          }
+        },
+        {
+          "name": "warning",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "additional",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "8800",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "warning",
+            "expected": "8900",
+            "baseline": "8800",
+            "warning": "The balance does not follow from the previous alert."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Baseline/reset/drop evidence blocks unsupported comparisons and duplicate playback",
+      "cases": [
+        {
+          "name": "first-event",
+          "operation": "balance",
+          "input": {
+            "previous": null,
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "different-account",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-B",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "missing-account-cannot-borrow",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": null,
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": null
+          }
+        },
+        {
+          "name": "different-currency",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "USD",
+              "profile": "USD_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "coverage-gap",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit",
+              "coverageGap": true
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "out-of-order",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit",
+              "outOfOrder": true
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "failed",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "failed",
+              "effect": "none",
+              "feeMode": "none",
+              "amount": null,
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "10000"
+          }
+        },
+        {
+          "name": "uncertain-reversal",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "reversal",
+              "effect": "none",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "10000"
+          }
+        },
+        {
+          "name": "uncertain-fee",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "unknown",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        },
+        {
+          "name": "uncertain-fee-reanchors",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "unknown",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "8900",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            },
+            "subsequent": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "500",
+              "fee": null,
+              "balance": "8400",
+              "knownSource": true,
+              "receivedAt": 120000,
+              "message": "synthetic-after-unknown-fee"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "8900",
+            "subsequent": {
+              "comparison": "follows",
+              "expected": "8400",
+              "baseline": "8400"
+            }
+          }
+        },
+        {
+          "name": "pending",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit",
+              "pending": true
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "10000"
+          }
+        },
+        {
+          "name": "missing-amount",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": null,
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "10000"
+          }
+        },
+        {
+          "name": "missing-balance",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": null,
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "10000"
+          }
+        },
+        {
+          "name": "unmatched-source",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": false,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            },
+            "subsequent": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 120000,
+              "message": "synthetic-known-after-suppressed-event"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": null,
+            "subsequent": {
+              "comparison": "follows",
+              "expected": "9000",
+              "baseline": "9000"
+            }
+          }
+        },
+        {
+          "name": "duplicate-no-replay-or-update",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-baseline"
+            },
+            "subsequent": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 120000,
+              "message": "synthetic-known-after-suppressed-event"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": null,
+            "replay": false,
+            "subsequent": {
+              "comparison": "follows",
+              "expected": "9000",
+              "baseline": "9000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Balance needs a deliberate private action; personal names need offline voices",
+      "cases": [
+        {
+          "name": "general-replay",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "replay",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false
+          },
+          "expected": {
+            "balance": false
+          }
+        },
+        {
+          "name": "balance-tap",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "balance-tap",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false
+          },
+          "expected": {
+            "balance": true
+          }
+        },
+        {
+          "name": "verified-at-ear",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "at-ear",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "atEarVerified": true
+          },
+          "expected": {
+            "balance": true
+          }
+        },
+        {
+          "name": "unverified-at-ear",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "at-ear",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "atEarVerified": false
+          },
+          "expected": {
+            "balance": false
+          }
+        },
+        {
+          "name": "online-only-name-voice",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false
+          },
+          "expected": {
+            "name": "fixed"
+          }
+        },
+        {
+          "name": "offline-name-voice",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": true
+          },
+          "expected": {
+            "name": "offline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Unknown shapes emit number/case categories and cannot confuse marker literals",
+      "cases": [
+        {
+          "name": "A7",
+          "operation": "shape",
+          "input": {
+            "text": "A7",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "\u00b2",
+          "operation": "shape",
+          "input": {
+            "text": "\u00b2",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "\u2460",
+          "operation": "shape",
+          "input": {
+            "text": "\u2460",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "\u216b",
+          "operation": "shape",
+          "input": {
+            "text": "\u216b",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "\u00bd",
+          "operation": "shape",
+          "input": {
+            "text": "\u00bd",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "2",
+          "operation": "shape",
+          "input": {
+            "text": "2",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "item\u00b2",
+          "operation": "shape",
+          "input": {
+            "text": "item\u00b2",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{NUM}"
+        },
+        {
+          "name": "ADA",
+          "operation": "shape",
+          "input": {
+            "text": "ADA",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{CAPS}"
+        },
+        {
+          "name": "Ada",
+          "operation": "shape",
+          "input": {
+            "text": "Ada",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "{NUM}",
+          "operation": "shape",
+          "input": {
+            "text": "{NUM}",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "{CAPS}",
+          "operation": "shape",
+          "input": {
+            "text": "{CAPS}",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "{WORD}",
+          "operation": "shape",
+          "input": {
+            "text": "{WORD}",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Consent controls calls and device/cloud branches receive identical shape bytes",
+      "cases": [
+        {
+          "name": "cancel",
+          "operation": "inference",
+          "input": {
+            "job": "unknown-shape",
+            "shape": "{CAPS} {WORD} {NUM}",
+            "consent": false,
+            "resultSource": "ON_DEVICE"
+          },
+          "expected": {
+            "calls": 0,
+            "payloadHex": null,
+            "trusted": false
+          }
+        },
+        {
+          "name": "device",
+          "operation": "inference",
+          "input": {
+            "job": "unknown-shape",
+            "shape": "{CAPS} {WORD} {NUM}",
+            "consent": true,
+            "resultSource": "ON_DEVICE"
+          },
+          "expected": {
+            "calls": 1,
+            "payloadHex": "7B434150537D207B574F52447D207B4E554D7D",
+            "trusted": false
+          }
+        },
+        {
+          "name": "cloud",
+          "operation": "inference",
+          "input": {
+            "job": "unknown-shape",
+            "shape": "{CAPS} {WORD} {NUM}",
+            "consent": true,
+            "resultSource": "IN_CLOUD"
+          },
+          "expected": {
+            "calls": 1,
+            "payloadHex": "7B434150537D207B574F52447D207B4E554D7D",
+            "trusted": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Unavailable model evidence suppresses teach inputs and requests",
+      "cases": [
+        {
+          "name": "web-no-language-model",
+          "operation": "inference",
+          "input": {
+            "job": "teach",
+            "platform": "web",
+            "languageModelPresent": false,
+            "availability": "unavailable",
+            "intake": "paste"
+          },
+          "expected": {
+            "calls": 0,
+            "acceptsInput": false,
+            "throws": false
+          }
+        },
+        {
+          "name": "android-unavailable",
+          "operation": "inference",
+          "input": {
+            "job": "teach",
+            "platform": "android",
+            "availability": "unsupported",
+            "mode": "ONLY_ON_DEVICE"
+          },
+          "expected": {
+            "calls": 0,
+            "acceptsInput": false,
+            "throws": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Every slot/audit/failure canary is scanned at measured synthetic outbound boundaries",
+      "cases": [
+        {
+          "name": "amount",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryAmountQxz"
+            ],
+            "local": {
+              "amount": "CanaryAmountQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "currency",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryCurrencyQxz"
+            ],
+            "local": {
+              "currency": "CanaryCurrencyQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "counterparty",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryCounterpartyQxz"
+            ],
+            "local": {
+              "counterparty": "CanaryCounterpartyQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "balance",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryBalanceQxz"
+            ],
+            "local": {
+              "balance": "CanaryBalanceQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "date",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryDateQxz"
+            ],
+            "local": {
+              "date": "CanaryDateQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "reference",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryReferenceQxz"
+            ],
+            "local": {
+              "reference": "CanaryReferenceQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "account",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryAccountQxz"
+            ],
+            "local": {
+              "account": "CanaryAccountQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "holderName",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryHoldernameQxz"
+            ],
+            "local": {
+              "holderName": "CanaryHoldernameQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "time",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryTimeQxz"
+            ],
+            "local": {
+              "time": "CanaryTimeQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "fee",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryFeeQxz"
+            ],
+            "local": {
+              "fee": "CanaryFeeQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "availableBalance",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryAvailablebalanceQxz"
+            ],
+            "local": {
+              "availableBalance": "CanaryAvailablebalanceQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryPhoneQxz"
+            ],
+            "local": {
+              "phone": "CanaryPhoneQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "branch",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryBranchQxz"
+            ],
+            "local": {
+              "branch": "CanaryBranchQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "other",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryOtherQxz"
+            ],
+            "local": {
+              "other": "CanaryOtherQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "audit",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryAuditQxz"
+            ],
+            "local": {
+              "audit": "CanaryAuditQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "failure",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryFailureQxz"
+            ],
+            "local": {
+              "failure": "CanaryFailureQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "phoneDigits",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "2348019998888"
+            ],
+            "local": {
+              "phoneDigits": "2348019998888"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "amountDigits",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "987654321"
+            ],
+            "local": {
+              "amountDigits": "987654321"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "leaks": [],
+            "bytes": {
+              "sdk": 24,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        },
+        {
+          "name": "deliberate-leak-control",
+          "operation": "privacy",
+          "input": {
+            "canaries": [
+              "CanaryAuditQxz"
+            ],
+            "local": {
+              "audit": "CanaryAuditQxz"
+            },
+            "payloads": {
+              "sdk": [
+                {
+                  "shape": "{CAPS} {NUM}",
+                  "raw": "CanaryAuditQxz"
+                }
+              ],
+              "firestore": [
+                {
+                  "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+                }
+              ],
+              "audio": [
+                {
+                  "phrase": "money-left"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "leaks": [
+              "CanaryAuditQxz"
+            ],
+            "bytes": {
+              "sdk": 47,
+              "firestore": 75,
+              "audio": 23
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "A public-word homonym without validated literal proof is still categorized",
+      "cases": [
+        {
+          "name": "counterparty-bank",
+          "operation": "shape",
+          "input": {
+            "text": "bank",
+            "personalSlot": "counterparty",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "counterparty-BANK",
+          "operation": "shape",
+          "input": {
+            "text": "BANK",
+            "personalSlot": "counterparty",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{CAPS}"
+        },
+        {
+          "name": "counterparty-amount",
+          "operation": "shape",
+          "input": {
+            "text": "amount",
+            "personalSlot": "counterparty",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "holderName-bank",
+          "operation": "shape",
+          "input": {
+            "text": "bank",
+            "personalSlot": "holderName",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        },
+        {
+          "name": "holderName-BANK",
+          "operation": "shape",
+          "input": {
+            "text": "BANK",
+            "personalSlot": "holderName",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{CAPS}"
+        },
+        {
+          "name": "holderName-amount",
+          "operation": "shape",
+          "input": {
+            "text": "amount",
+            "personalSlot": "holderName",
+            "validatedLiteralOccurrences": []
+          },
+          "expected": "{WORD}"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Category-only OTP and money shapes cannot authorize numeric speech",
+      "cases": [
+        {
+          "name": "otp",
+          "operation": "unknownSpeech",
+          "input": {
+            "shape": "{WORD} {WORD} {NUM}",
+            "guessedKind": "credit",
+            "independentNonOtpEvidence": false,
+            "originalKind": "otp"
+          },
+          "expected": {
+            "numericBlankSpeech": false,
+            "verified": false,
+            "privateDisplay": true,
+            "genericExplanation": true
+          }
+        },
+        {
+          "name": "money",
+          "operation": "unknownSpeech",
+          "input": {
+            "shape": "{WORD} {WORD} {NUM}",
+            "guessedKind": "credit",
+            "independentNonOtpEvidence": false,
+            "originalKind": "credit"
+          },
+          "expected": {
+            "numericBlankSpeech": false,
+            "verified": false,
+            "privateDisplay": true,
+            "genericExplanation": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Exact confirmed digest and source semantics govern selection, tariff and arithmetic",
+      "cases": [
+        {
+          "name": "different-currency",
+          "operation": "readingSelection",
+          "input": {
+            "plan": {
+              "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none"
+            },
+            "confirmedReadings": [
+              {
+                "digest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "none"
+              }
+            ],
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "binding"
+          }
+        },
+        {
+          "name": "different-fee-semantics",
+          "operation": "readingSelection",
+          "input": {
+            "plan": {
+              "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none"
+            },
+            "confirmedReadings": [
+              {
+                "digest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "additional"
+              }
+            ],
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "binding"
+          }
+        },
+        {
+          "name": "select-exact-not-first",
+          "operation": "readingSelection",
+          "input": {
+            "plan": {
+              "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none"
+            },
+            "confirmedReadings": [
+              {
+                "digest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "none",
+                "steps": [
+                  {
+                    "phrase": "money-left",
+                    "slot": "amount"
+                  },
+                  {
+                    "phrase": "tariff-note",
+                    "slot": "none"
+                  }
+                ]
+              },
+              {
+                "digest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "none"
+              }
+            ],
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          },
+          "expected": {
+            "ok": true,
+            "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2"
+          }
+        },
+        {
+          "name": "taken-down-no-substitute",
+          "operation": "readingSelection",
+          "input": {
+            "plan": {
+              "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none"
+            },
+            "confirmedReadings": [
+              {
+                "digest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "none"
+              }
+            ],
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "binding"
+          }
+        },
+        {
+          "name": "other-institution-tariff",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "tariffId": "synthetic-kite-tariff",
+            "tariffSenderKeys": [
+              "app:com.other.bank"
+            ],
+            "senderKey": "app:com.kite.bank"
+          },
+          "expected": {
+            "tariffNote": false
+          }
+        },
+        {
+          "name": "no-cross-source-arithmetic",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.other.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "none",
+            "expected": null,
+            "baseline": "9000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Fixed and OS-resolved messaging/dialer packages cannot become bank bindings",
+      "cases": [
+        {
+          "name": "com.google.android.apps.messaging",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.google.android.apps.messaging"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.android.mms",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.android.mms"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.samsung.android.messaging",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.samsung.android.messaging"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.android.messaging",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.android.messaging"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.google.android.dialer",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.google.android.dialer"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.android.dialer",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.android.dialer"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "com.samsung.android.dialer",
+          "operation": "sender",
+          "input": {
+            "key": "app:com.samsung.android.dialer"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender"
+          }
+        },
+        {
+          "name": "os-default-sms",
+          "operation": "source",
+          "input": {
+            "intake": "app-listener",
+            "package": "com.synthetic.relay",
+            "osPackageRole": "sms",
+            "notificationTitle": "Kite Bank"
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        },
+        {
+          "name": "os-default-dialer",
+          "operation": "source",
+          "input": {
+            "intake": "app-listener",
+            "package": "com.synthetic.relay",
+            "osPackageRole": "dialer",
+            "notificationTitle": "Kite Bank"
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Notification/contact title is not originating-address evidence",
+      "cases": [
+        {
+          "name": "title-ADA",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": null,
+            "originProof": false,
+            "notificationTitle": "ADA",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Eligible public identities derive only from proved origin or genuine app metadata",
+      "cases": [
+        {
+          "name": "sms-receiver-KITE",
+          "operation": "source",
+          "input": {
+            "intake": "sms-receiver",
+            "originatingAddress": "KITE",
+            "originProof": true,
+            "notificationTitle": "Synthetic contact",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": "sms-id:KITE",
+            "status": "public",
+            "public": true
+          }
+        },
+        {
+          "name": "sms-receiver-12345",
+          "operation": "source",
+          "input": {
+            "intake": "sms-receiver",
+            "originatingAddress": "12345",
+            "originProof": true,
+            "notificationTitle": "Synthetic contact",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": "sms-code:12345",
+            "status": "public",
+            "public": true
+          }
+        },
+        {
+          "name": "sms-listener-KITE",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": "KITE",
+            "originProof": true,
+            "notificationTitle": "Synthetic contact",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": "sms-id:KITE",
+            "status": "public",
+            "public": true
+          }
+        },
+        {
+          "name": "sms-listener-12345",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": "12345",
+            "originProof": true,
+            "notificationTitle": "Synthetic contact",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": "sms-code:12345",
+            "status": "public",
+            "public": true
+          }
+        },
+        {
+          "name": "bank-app",
+          "operation": "source",
+          "input": {
+            "intake": "app-listener",
+            "package": "com.kite.bank",
+            "osPackageRole": "bank",
+            "notificationTitle": "Synthetic title"
+          },
+          "expected": {
+            "key": "app:com.kite.bank",
+            "status": "public",
+            "public": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Unproven/missing/redacted metadata remains unknown; personal origins remain local",
+      "cases": [
+        {
+          "name": "unproven-listener-field",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": "KITE",
+            "originProof": false,
+            "notificationTitle": "KITE",
+            "package": "com.google.android.apps.messaging"
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        },
+        {
+          "name": "personal-origin",
+          "operation": "source",
+          "input": {
+            "intake": "sms-receiver",
+            "originatingAddress": "+2348012345678",
+            "originProof": true
+          },
+          "expected": {
+            "key": null,
+            "status": "local-only",
+            "public": false
+          }
+        },
+        {
+          "name": "missing-origin",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": null,
+            "originProof": false
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        },
+        {
+          "name": "redacted-origin",
+          "operation": "source",
+          "input": {
+            "intake": "sms-listener",
+            "originatingAddress": null,
+            "originProof": false,
+            "originRedacted": true
+          },
+          "expected": {
+            "key": null,
+            "status": "unknown",
+            "public": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Credit additional-fee extraction/arithmetic/speech omit arrival balance",
+      "cases": [
+        {
+          "name": "captures",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank credit ",
+              " fee ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank credit 10 fee 1 balance 109 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "fee",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "10",
+              "1",
+              "109"
+            ]
+          }
+        },
+        {
+          "name": "typed",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "1",
+              "109"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "fee",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "currency": "NGN",
+              "direction": "credit",
+              "counterparty": null,
+              "balance": "10900",
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": "100",
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            }
+          }
+        },
+        {
+          "name": "follows",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "additional",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "10900",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "follows",
+            "expected": "10900",
+            "baseline": "10900"
+          }
+        },
+        {
+          "name": "warning",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "additional",
+              "amount": "1000",
+              "fee": "100",
+              "balance": "11000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit"
+            }
+          },
+          "expected": {
+            "comparison": "warning",
+            "expected": "10900",
+            "baseline": "11000",
+            "warning": "The balance does not follow from the previous alert."
+          }
+        },
+        {
+          "name": "arrival",
+          "operation": "speech",
+          "input": {
+            "kind": "credit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10900",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "fee": "100",
+            "feeMode": "additional"
+          },
+          "expected": {
+            "senderFirst": true,
+            "money": true,
+            "fee": true,
+            "balance": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Posted and available balances remain separate; available has no arithmetic claim",
+      "cases": [
+        {
+          "name": "captures",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " balance ",
+              " available ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 balance 90 available 70 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "balance",
+                "availableBalance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "10",
+              "90",
+              "70"
+            ]
+          }
+        },
+        {
+          "name": "typed",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "90",
+              "70"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "balance",
+                "availableBalance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": null,
+              "balance": "9000",
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": "7000",
+              "phone": null,
+              "branch": null,
+              "other": null
+            }
+          }
+        },
+        {
+          "name": "posted-only",
+          "operation": "balance",
+          "input": {
+            "previous": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "credit",
+              "effect": "credit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "10000",
+              "knownSource": true,
+              "receivedAt": 0,
+              "message": "synthetic-baseline",
+              "availableBalance": "8000"
+            },
+            "event": {
+              "sender": "app:com.kite.bank",
+              "account": "ACCT-A",
+              "currency": "NGN",
+              "profile": "NGN_DOT",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "amount": "1000",
+              "fee": null,
+              "balance": "9000",
+              "knownSource": true,
+              "receivedAt": 60000,
+              "message": "synthetic-debit",
+              "availableBalance": "7000"
+            }
+          },
+          "expected": {
+            "comparison": "follows",
+            "expected": "9000",
+            "baseline": "9000",
+            "availableComparison": "none"
+          }
+        },
+        {
+          "name": "arrival",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "verified": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "9000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "availableBalance": "7000",
+            "feeMode": "none"
+          },
+          "expected": {
+            "balance": false,
+            "availableBalance": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Synthetic versioned OTP-redaction evidence never permits code recovery or disclosure",
+      "cases": [
+        {
+          "name": "android15-redacted",
+          "operation": "otpPolicy",
+          "input": {
+            "platform": "android",
+            "apiLevel": 35,
+            "listenerTrusted": false,
+            "redacted": true,
+            "text": null,
+            "otpSignal": true,
+            "action": "arrival"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        },
+        {
+          "name": "android14-visible",
+          "operation": "otpPolicy",
+          "input": {
+            "platform": "android",
+            "apiLevel": 34,
+            "listenerTrusted": false,
+            "redacted": false,
+            "text": "Your code is 123456",
+            "otpSignal": true,
+            "action": "arrival"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "secret-code",
+            "text": "Secret code. Tell no one."
+          }
+        },
+        {
+          "name": "redacted-no-signal",
+          "operation": "otpPolicy",
+          "input": {
+            "platform": "android",
+            "apiLevel": 35,
+            "listenerTrusted": false,
+            "redacted": true,
+            "text": null,
+            "otpSignal": false,
+            "action": "arrival"
+          },
+          "expected": {
+            "teaching": false,
+            "hash": false,
+            "commit": false,
+            "cacheValue": false,
+            "cloudValue": false,
+            "audioValue": false,
+            "phraseId": "private-message",
+            "text": null
+          }
+        }
+      ]
+    }
+  ]
+}

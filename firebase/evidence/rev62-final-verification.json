@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 2,
+  "status": "Finding 3 source (29 Nov 2026): pre-follow-up full suite 1,998/1,998 passed, exit 0; follow-up targeted run 1,168/1,168 passed, exit 0; current full suite has 1,999 tests and has not been run in full",
+  "previousStatus": "Composite verification complete: current-source measurement suite exit 1 with sole historical-index pin failure; unchanged post-promotion source-pin guard exit 0",
+  "verificationKind": "Pre-follow-up clean full-suite exit-0 run on sourceHash (finding3Verification), followed by targeted exit-0 verification (finding3FollowUpVerification); nested sections below remain prior-source evidence",
+  "previousVerificationKind": "Composite measurement plus separate unchanged artifact guard; NOT a clean full-suite exit-0 certificate",
+  "sourceHash": "6472DF661A13573C90EBE4B519524DDF0DFB229C01139AC939267EBF653D2822",
+  "previousSourceHash": "114582451DE9230DEDD7AA1E56EC57DD5D22D2657AB77719BAB92FC8E8E8CB12",
+  "sourceBytes": 57934,
+  "previousSourceBytes": 57880,
+  "priorSourceScope": "fullSuite, inputIntegrity, budgets, semantic, canaries, differential, runtime, rawArchive, postIndexHashPinVerification, historicalEvidence and artifacts were measured on previousSourceHash and do not certify sourceHash",
+  "finding3Verification": {
+    "scope": "Full-suite run before the follow-up added one isolation test; does not certify a 1,999-test full run",
+    "change": "retirementRequests/{uid} create/update additionally requires retirementRequired(request.resource.data.hash): no marker before, fresh marker {retiredAt: request.time} after, in the same batch",
+    "sourceHash": "6472DF661A13573C90EBE4B519524DDF0DFB229C01139AC939267EBF653D2822",
+    "sourceBytes": 57934,
+    "command": "npm run test:rules",
+    "startedUtc": "2026-11-29T07:36:07Z",
+    "finishedUtc": "2026-11-29T08:43:05Z",
+    "exitCode": 0,
+    "tests": {
+      "tests": 1998,
+      "suites": 0,
+      "pass": 1998,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 4005252.5635
+    },
+    "budgets": {
+      "sourceHash": "6472DF661A13573C90EBE4B519524DDF0DFB229C01139AC939267EBF653D2822",
+      "evaluations": 194,
+      "allowedProfiles": 160,
+      "falseProfiles": 34,
+      "maximum": 800,
+      "retirementRequestWriteUnits": {
+        "before": 128,
+        "beforeSource": "RESULTS.md 23 November report text (fix-2 source FA8728D2...); not re-measured on 11458245...",
+        "after": 165,
+        "afterSource": "measured in this run"
+      }
+    },
+    "differential": {
+      "sourceHash": "6472DF661A13573C90EBE4B519524DDF0DFB229C01139AC939267EBF653D2822",
+      "uniqueCases": 5000,
+      "comparisons": 10000,
+      "inputHash": "37F91B36DD341B9A248B3F1F60BDF70C3E4B1DC29FC35C7D2ACCAD000194976C",
+      "mismatches": 0
+    },
+    "sourceAccessCounts": {
+      "retirement": {
+        "evaluations": [
+          4,
+          2,
+          4,
+          2
+        ],
+        "total": 12,
+        "previous": "4/2/4/0 = 10"
+      },
+      "requorum": {
+        "evaluations": [
+          6,
+          6,
+          0,
+          2
+        ],
+        "total": 14
+      }
+    },
+    "redRun": "Before the rule change the five new finding-3 tests in rev62-retirement.test.mjs failed (allowed true, expected false); 45 existing retirement tests passed",
+    "priorAttempt": "A first full run on the same source ended 1,995/1,998, exit 1: three rev61 tests hit ENOSPC while writing coverage evidence (disk full); not a Rules failure",
+    "evidence": "Logs and summary reports are private evidence (ignored, not in the repository) under firebase/evidence/finding3-6472DF66/; the run's ~36 GB of per-probe coverage/trace files were deleted after the run to free disk and are regenerable with npm run test:rules",
+    "deployed": false,
+    "log": {
+      "path": "firebase/evidence/finding3-6472DF66/logs/full-suite-2.log",
+      "sha256": "37D11069A41C2A89CDF19186D9D6B48EAD40F91589FE7D5A357DDC63A8733AA5",
+      "bytes": 5615413
+    },
+    "redLog": {
+      "path": "firebase/evidence/finding3-6472DF66/logs/red-retirement.log",
+      "sha256": "98C8047C509958FF78180917DD2878C004D4657A40F3B5B7210DEA369F2C2302",
+      "bytes": 44854
+    },
+    "focusedGreenLog": {
+      "path": "firebase/evidence/finding3-6472DF66/logs/green-focused.log",
+      "sha256": "50372B299440E252F790923833B86E3A4FB2FC4622C004CFBFD6D19B6A8225BC",
+      "bytes": 44411
+    },
+    "enospcAttemptLog": {
+      "path": "firebase/evidence/finding3-6472DF66/logs/full-suite.log",
+      "sha256": "B0FADAFE1F6B012FD495C5E137C97D96E84150EA6AB8A8C9BD0768F55776C075",
+      "bytes": 5607008
+    },
+    "reports": [
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/all-expression-budget-summary.json",
+        "sha256": "4DAE1C36C2C51160959E3847914B85885F10441834597A29EAC850CD87AC312F",
+        "bytes": 2737958
+      },
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/differential-summary.json",
+        "sha256": "A34A6376A238F695C092AE5C5C67EB4BFF04FA38A8DC667E4EF5CD7B6F543F83",
+        "bytes": 51064
+      },
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/rev62-source-access-counts.json",
+        "sha256": "254A65816EE335D5CCBDD0A0CE582C41B09BC1309C778F1A84E12231DE349DA5",
+        "bytes": 1676
+      },
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/source-metadata.json",
+        "sha256": "3C304D70E7A06FE8418F446E687BF1F00CCF2B140E04E12EBCBDEAFD7EA77792",
+        "bytes": 425
+      },
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/expression-budget-summary.json",
+        "sha256": "EAAEAC3D588A5718BD9EDB457635FC072560EACD26CF88ABF7E3947E6536632D",
+        "bytes": 101908
+      },
+      {
+        "path": "firebase/evidence/finding3-6472DF66/reports/negative-expression-budget-summary.json",
+        "sha256": "EA955DC71690434406B908B409974514C60354DE0AE7F9A2E7448883C6614275",
+        "bytes": 3000191
+      }
+    ],
+    "postIndexPinGuard": "node --test --test-name-pattern=certified firebase/test/source.test.mjs re-run after index edits"
+  },
+  "finding3FollowUpVerification": {
+    "scope": "Targeted follow-up run covering the added request-marker isolation test; the current 1,999-test full suite has not been run in full",
+    "sourceHash": "6472DF661A13573C90EBE4B519524DDF0DFB229C01139AC939267EBF653D2822",
+    "rulesUnchanged": true,
+    "currentFullSuiteTests": 1999,
+    "exitCode": 0,
+    "tests": {
+      "tests": 1168,
+      "pass": 1168,
+      "fail": 0
+    },
+    "files": [
+      {"file": "firebase/test/contract.test.mjs", "tests": 1089, "pass": 1089, "exitCode": 0},
+      {"file": "firebase/test/rev61.test.mjs", "tests": 18, "pass": 18, "exitCode": 0},
+      {"file": "firebase/test/rev62-retirement.test.mjs", "tests": 51, "pass": 51, "exitCode": 0},
+      {"file": "firebase/test/source.test.mjs", "tests": 10, "pass": 10, "exitCode": 0}
+    ]
+  },
+  "project": "demo-marra-rules",
+  "firestore": "127.0.0.1:8088",
+  "fullSuite": {
+    "command": "npx firebase-tools emulators:exec --only firestore --project demo-marra-rules --config firebase/firebase.json \"node --test --test-concurrency=1 firebase/test/*.test.mjs\"",
+    "startedUtc": "2026-11-25T08:17:20.3842232Z",
+    "finishedUtc": "2026-11-25T08:53:33.4450322Z",
+    "exitCode": 1,
+    "tests": {
+      "tests": 1990,
+      "suites": 0,
+      "pass": 1989,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 2169129.8971
+    },
+    "failedTestNames": [
+      "R6.2 certified verification index pins the LF-normalised production Rules hash"
+    ],
+    "onlyExpectedStaleCertificateFailure": true,
+    "log": "firebase/evidence/current-11458245/logs/preliminary-suite.log",
+    "rawResult": "firebase/evidence/current-11458245/control/preliminary-verification-result.json"
+  },
+  "inputIntegrity": {
+    "capturedInputs": 29,
+    "unchangedExecutionInputs": 28,
+    "measurementInputsMatchedAtCompletion": true,
+    "candidatePreparationInputsMatchCapturedBaseline": true,
+    "postPromotionExecutionInputsMatch": true,
+    "allowedPostMeasurementTransition": {
+      "path": "firebase/evidence/rev62-final-verification.json",
+      "kind": "Generated verification artifact only",
+      "previousSha256": "39FE859D9F7C083B89AA7FAF8076B22DC5364B62EEB316FF092FD297761746F9",
+      "archivedExactBytes": "firebase/evidence/superseded/pre-redacted-current/rev62-final-verification.json",
+      "previousSourceHash": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962",
+      "transitionApplied": true
+    },
+    "beforeManifest": "firebase/evidence/current-11458245/control/copied-inputs-before.json",
+    "afterManifest": "firebase/evidence/current-11458245/control/copied-inputs-after.json"
+  },
+  "budgets": {
+    "sourceHash": "114582451DE9230DEDD7AA1E56EC57DD5D22D2657AB77719BAB92FC8E8E8CB12",
+    "evaluations": 194,
+    "allowedProfiles": 160,
+    "falseProfiles": 34,
+    "maximum": 800,
+    "headroomTo1000": 200,
+    "marginTo800": 0,
+    "unsupportedProfiles": 0,
+    "report": "firebase/evidence/current-11458245/reports/all-expression-budget-summary.json"
+  },
+  "semantic": {
+    "groups": 84,
+    "cases": 993,
+    "allows": 172,
+    "denies": 821,
+    "report": "firebase/evidence/current-11458245/reports/semantic-inventory.json"
+  },
+  "canaries": {
+    "payload": 651,
+    "literal": 19,
+    "universalPrivacyProved": false,
+    "limitationReport": "firebase/evidence/current-11458245/reports/privacy-boundary.json"
+  },
+  "differential": {
+    "sourceHash": "114582451DE9230DEDD7AA1E56EC57DD5D22D2657AB77719BAB92FC8E8E8CB12",
+    "uniqueCases": 5000,
+    "comparisons": 10000,
+    "inputHash": "37F91B36DD341B9A248B3F1F60BDF70C3E4B1DC29FC35C7D2ACCAD000194976C",
+    "mismatches": [],
+    "errorCauseNodes": 0,
+    "report": "firebase/evidence/current-11458245/reports/differential-summary.json",
+    "inputs": "firebase/evidence/current-11458245/reports/differential-inputs.json"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "firebaseTools": "15.37.0",
+    "firebaseSdk": "13.4.0",
+    "rulesUnitTesting": "6.0.0",
+    "javaVersion": "21.0.13.1",
+    "emulatorVersion": "1.22.0",
+    "emulatorBytes": 136707194,
+    "emulatorSha256": "9B6498B7F62714D67F48F59B3818883CD682DBCD46B9F59511DE81C97BB5166C"
+  },
+  "rawArchive": {
+    "includedInPortableBundle": false,
+    "bytes": 1427542636,
+    "sha256": "309DB9E4C1D46B9554CC562D599A12FEAA9F61E2E7937320EDE69E5A5ACB314D",
+    "sourceEvidenceBytes": 39039599023,
+    "sourceEvidenceFiles": 6350,
+    "exactEntrySetVerified": true,
+    "everyEntrySha256SizeAndCrcVerified": true,
+    "receipt": "firebase/evidence/current-11458245/control/evidence-archive-verification.json",
+    "manifest": "firebase/evidence/current-11458245/control/evidence-full-raw-manifest.json",
+    "cleanupCompleted": true,
+    "cleanupReceipt": "firebase/evidence/current-11458245/control/evidence-cleanup-result.json"
+  },
+  "postIndexHashPinVerification": {
+    "status": "Passed; unchanged focused artifact guard only",
+    "command": "node --test --test-name-pattern=certified firebase/test/source.test.mjs",
+    "startedUtc": "2026-11-25T09:14:35.8187518Z",
+    "finishedUtc": "2026-11-25T09:14:36.2740781Z",
+    "exitCode": 0,
+    "tests": {
+      "tests": 1,
+      "suites": 0,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 353.9128
+    },
+    "sourceHash": "114582451DE9230DEDD7AA1E56EC57DD5D22D2657AB77719BAB92FC8E8E8CB12",
+    "log": "firebase/evidence/current-11458245/logs/source-hash-guard.log",
+    "record": "firebase/evidence/current-11458245/control/source-hash-guard-result.json"
+  },
+  "historicalEvidence": {
+    "indexSnapshot": "firebase/evidence/superseded/pre-redacted-current/rev62-final-verification.json",
+    "indexSha256": "39FE859D9F7C083B89AA7FAF8076B22DC5364B62EEB316FF092FD297761746F9",
+    "warning": "The original negative-expression-budget-summary.json differs from its archived certificate hash and has a 2026-11-23 mtime predating this run. No before-run hash baseline was captured for those five historical artifacts; no blanket before/after assertion is made. The original index and all 29 copied inputs have captured before/after hash proof. Historical artifacts were not modified by this run.",
+    "historicalArtifactChecks": [
+      {
+        "path": "firebase/evidence/rev62-final-suite.log",
+        "archivedCertificateSha256": "35F250220E10D2D1B5AC6892D02259F4533379EACD839F6A392EAFB6B51EEA2C",
+        "actualSha256": "35F250220E10D2D1B5AC6892D02259F4533379EACD839F6A392EAFB6B51EEA2C",
+        "lastWriteUtc": "2026-11-23T17:57:42.194Z",
+        "matchesArchivedCertificate": true,
+        "lastWritePredatesThisRun": true,
+        "beforeRunHashCaptured": false
+      },
+      {
+        "path": "firebase/evidence/expression-budget-summary.json",
+        "archivedCertificateSha256": "BC24B798841F912910F5018C6492112CC47B15359F358A678C1272C73C1730AC",
+        "actualSha256": "BC24B798841F912910F5018C6492112CC47B15359F358A678C1272C73C1730AC",
+        "lastWriteUtc": "2026-11-23T18:38:22.850Z",
+        "matchesArchivedCertificate": true,
+        "lastWritePredatesThisRun": true,
+        "beforeRunHashCaptured": false
+      },
+      {
+        "path": "firebase/evidence/negative-expression-budget-summary.json",
+        "archivedCertificateSha256": "9E61EECEB44CCFDB13572028B858C8567A46F254B16B68F69491ECD06C8FA636",
+        "actualSha256": "EA2666C71CF317273D2B6753F95240E90B965E2D5CFF1DE5AD8B173B365451F2",
+        "lastWriteUtc": "2026-11-23T18:36:54.950Z",
+        "matchesArchivedCertificate": false,
+        "lastWritePredatesThisRun": true,
+        "beforeRunHashCaptured": false
+      },
+      {
+        "path": "firebase/evidence/all-expression-budget-summary.json",
+        "archivedCertificateSha256": "97091A493FAC64B50A944FD7148B8FC823D2F2159BE3B804AA729626D15CDB9A",
+        "actualSha256": "97091A493FAC64B50A944FD7148B8FC823D2F2159BE3B804AA729626D15CDB9A",
+        "lastWriteUtc": "2026-11-23T18:38:23.865Z",
+        "matchesArchivedCertificate": true,
+        "lastWritePredatesThisRun": true,
+        "beforeRunHashCaptured": false
+      },
+      {
+        "path": "firebase/evidence/source-metadata.json",
+        "archivedCertificateSha256": "673F3BB746DF18C3088C89EFE14279430277508B69D99FC33C4EC8C92C41B35B",
+        "actualSha256": "673F3BB746DF18C3088C89EFE14279430277508B69D99FC33C4EC8C92C41B35B",
+        "lastWriteUtc": "2026-11-23T19:04:47.762Z",
+        "matchesArchivedCertificate": true,
+        "lastWritePredatesThisRun": true,
+        "beforeRunHashCaptured": false
+      }
+    ]
+  },
+  "deployed": false,
+  "artifacts": [
+    {
+      "path": "firebase/evidence/superseded/pre-redacted-current/rev62-final-verification.json",
+      "bytes": 94247,
+      "sha256": "39FE859D9F7C083B89AA7FAF8076B22DC5364B62EEB316FF092FD297761746F9",
+      "kind": "Exact historical index snapshot; historical claims are not current-source evidence"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/preliminary-verification-result.json",
+      "bytes": 26558,
+      "sha256": "A13E4515F8AE0BA8AC314F5298648B4AA1C80F323B5F478BF58EE5E6539DCA03",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/preliminary-run-start.json",
+      "bytes": 477,
+      "sha256": "4FBC2E586AF591A5FB6994A4ED34744712185C5136A811A191033C3C95602440",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/preliminary-run-exit.json",
+      "bytes": 156,
+      "sha256": "192882EC3EBBD625E057490A47995D512D19810A972BC123A0FC975E17D2D444",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/copied-inputs-before.json",
+      "bytes": 8443,
+      "sha256": "8CA6B6CC6D8D6DACE4397101E4F68BBF54F42DAA4A255972385557CBBE81534B",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/copied-inputs-after.json",
+      "bytes": 15390,
+      "sha256": "695C554E81F428AA7FBFB9140F9CCEC908E0066CAF06D3704077244BF5F66057",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/evidence-archive-verification.json",
+      "bytes": 868,
+      "sha256": "4EF27DF4AB76A456190A590CD2B5BAC5C5DD14B7EBA052504132873333340CDA",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/evidence-full-raw-manifest.json",
+      "bytes": 1422179,
+      "sha256": "1F66FB3B6ACF9BFA78B26CD6221F5CB550F406705AA43E8AAEA31A4E6E17993A",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/evidence-cleanup-result.json",
+      "bytes": 8929,
+      "sha256": "EECE08BA4E876FB270AF8EDCA62F6825DE8AD9C4579E3C73B06991C27A72DA58",
+      "kind": "Unmodified measured-run control or archive receipt"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/logs/preliminary-suite.log",
+      "bytes": 5621802,
+      "sha256": "F489E633F958C9E3D4F8141171F94028B5614B0C1A9473178DBF6CDE87783B8D",
+      "kind": "Unmodified full-suite log; exit 1 retained"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/expression-budget-summary.json",
+      "bytes": 101908,
+      "sha256": "42C121BB4AEC3D8E459DB362D7B792DB1F9D32E1494D3E5B025888B1482A78A6",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/negative-expression-budget-summary.json",
+      "bytes": 3000191,
+      "sha256": "8B9F10126A1495A7A584A16A33B6D2ABB3DFEC8951504A1A0757F2DBA9289B8D",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/all-expression-budget-summary.json",
+      "bytes": 2737958,
+      "sha256": "6AAD7BC49C8F97BAFED7FC306BE0DEFDABA347BD5A47CF341D8DA5E5EE1E72B3",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/differential-summary.json",
+      "bytes": 51064,
+      "sha256": "52ADA391575273776FC746C7E644A06DC421146EECAB6D151AD23537AB4F76CE",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/differential-inputs.json",
+      "bytes": 6226351,
+      "sha256": "C8EA0BF0B4D60DC424EFB464D055178985D79AD5CA85208F3C7988D7BCFCA658",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/source-metadata.json",
+      "bytes": 425,
+      "sha256": "8173C4A15D9BB1811B50FABA94A5F34D5CF8E1B2B4C1DF640251AAC27ECA67F7",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/rev62-source-access-counts.json",
+      "bytes": 1676,
+      "sha256": "2D1122E42815A9B584DF2968DB012AD3286221DC7E27A59F0B55ED14C38AF8A0",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/semantic-inventory.json",
+      "bytes": 6040,
+      "sha256": "D979E319A0C6CE4FBE4C02DBDD74D4013366ADE765E17B514D1E8EAF29569FEA",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/canary-value-field-results.json",
+      "bytes": 126150,
+      "sha256": "D27B7C3DAE2468D2FFD0AD86BDAB6DB90254643D0E74073DA8BE04594CEF2AAD",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/canary-literal-results.json",
+      "bytes": 2083,
+      "sha256": "F2060181C2D2CA7FFA45C045B3157B97590D5D54D97A876A96B2BFF9880A0C70",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/privacy-boundary.json",
+      "bytes": 505,
+      "sha256": "EBC685C7A62067680D359B0CF80540D845DD3FFF3697DCF50E11CBE78898B265",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/reports/target-isolation-boundary-control.json",
+      "bytes": 171749,
+      "sha256": "E6ACD0AF5F28F13A87F0B4127A6806DCD420F39EB96CFF5F82E3E341115EEC64",
+      "kind": "Fresh isolated-run generated report"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/logs/source-hash-guard.log",
+      "bytes": 216,
+      "sha256": "C4DAFF5C313B3CA6193DB69FF97FF3B1B09698A0CE95E15A8CDECE8EB9BD43D7",
+      "kind": "Actual unchanged focused source-pin guard stdout/stderr"
+    },
+    {
+      "path": "firebase/evidence/current-11458245/control/source-hash-guard-result.json",
+      "bytes": 1006,
+      "sha256": "7B303AF7DD2C90DBCE17FEB6B1E491F3244A94B90C848FBB63088A625FF27794",
+      "kind": "Actual focused guard command, exit code, parsed summary and source/input proof"
+    }
+  ]
+}

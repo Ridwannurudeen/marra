@@ -1,0 +1,2753 @@
+{
+  "family": "TYPING-DERIVATION",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "TYPING-DERIVATION",
+      "spec": "docs/SPEC-template.md#8-the-15-slots-and-their-votes",
+      "description": "Copied surfaces across every sample determine blank roles, with existing parseSlot money normalization; ambiguity and mismatches stay unresolved, and extraction metadata must agree with retained discriminator evidence.",
+      "cases": [
+        {
+          "name": "all-resolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | ",
+                " | ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "NGN1.00",
+                  "XX4811",
+                  "Fictional Party 0"
+                ],
+                [
+                  "NGN2.00",
+                  "XX4821",
+                  "Fictional Party 1"
+                ],
+                [
+                  "NGN3.00",
+                  "XX4831",
+                  "Fictional Party 2"
+                ],
+                [
+                  "NGN4.00",
+                  "XX4841",
+                  "Fictional Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "NGN1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 0",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4811",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 1",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4821",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 2",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4831",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 3",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4841",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "account",
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "partly-resolved-only-unmatched-blank-needs-fallback",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | ",
+                " | ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "NGN1.00",
+                  "XX4811",
+                  "Fictional Party 0"
+                ],
+                [
+                  "NGN2.00",
+                  "XX4821",
+                  "Fictional Party 1"
+                ],
+                [
+                  "NGN3.00",
+                  "XX4831",
+                  "Fictional Party 2"
+                ],
+                [
+                  "NGN4.00",
+                  "XX4841",
+                  "Fictional Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "NGN1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4811",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4821",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4831",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "NGN4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": "XX4841",
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "account",
+              null
+            ],
+            "unresolved": [
+              2
+            ]
+          }
+        },
+        {
+          "name": "tie-remains-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "1.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "2.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "3.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "4.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "one-sample-mismatch-remains-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "99.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "one-sample-tie-is-resolved-by-other-samples",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "1.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "21.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "22.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "23.00",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "attached-currency-and-money-prefix",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "NGN1.00"
+                ],
+                [
+                  "NGN2.00"
+                ],
+                [
+                  "NGN3.00"
+                ],
+                [
+                  "NGN4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "attached-currency-and-money-suffix",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00NGN"
+                ],
+                [
+                  "2.00NGN"
+                ],
+                [
+                  "3.00NGN"
+                ],
+                [
+                  "4.00NGN"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "currency-and-money-with-single-space",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "NGN 1.00"
+                ],
+                [
+                  "NGN 2.00"
+                ],
+                [
+                  "NGN 3.00"
+                ],
+                [
+                  "NGN 4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "composite-currency-must-belong-to-profile",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "USD1.00"
+                ],
+                [
+                  "USD2.00"
+                ],
+                [
+                  "USD3.00"
+                ],
+                [
+                  "USD4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "nonmoney-substring-is-not-a-match",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "Dear Party 0"
+                ],
+                [
+                  "Dear Party 1"
+                ],
+                [
+                  "Dear Party 2"
+                ],
+                [
+                  "Dear Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Party 0",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Party 1",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Party 2",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Party 3",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "money-format-equivalence-uses-consistency-normalization",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.0",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.0",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.0",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.0",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "independent-role-composite-is-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00 REF0"
+                ],
+                [
+                  "2.00 REF1"
+                ],
+                [
+                  "3.00 REF2"
+                ],
+                [
+                  "4.00 REF3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": "REF0",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": "REF1",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": "REF2",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": "REF3",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "ordered-other-captures",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "Private Fragment 0",
+                  "Tail Fragment 0"
+                ],
+                [
+                  "Private Fragment 1",
+                  "Tail Fragment 1"
+                ],
+                [
+                  "Private Fragment 2",
+                  "Tail Fragment 2"
+                ],
+                [
+                  "Private Fragment 3",
+                  "Tail Fragment 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": [
+                    "Private Fragment 0",
+                    "Tail Fragment 0"
+                  ]
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": [
+                    "Private Fragment 1",
+                    "Tail Fragment 1"
+                  ]
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": [
+                    "Private Fragment 2",
+                    "Tail Fragment 2"
+                  ]
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": [
+                    "Private Fragment 3",
+                    "Tail Fragment 3"
+                  ]
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "other",
+              "other"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "equal-duplicate-role-is-allowed-by-engine",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00",
+                  "1.00"
+                ],
+                [
+                  "2.00",
+                  "2.00"
+                ],
+                [
+                  "3.00",
+                  "3.00"
+                ],
+                [
+                  "4.00",
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "amount"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "different-captures-cannot-both-use-singleton-role",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00",
+                  "2.00"
+                ],
+                [
+                  "2.00",
+                  "3.00"
+                ],
+                [
+                  "3.00",
+                  "4.00"
+                ],
+                [
+                  "4.00",
+                  "5.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              null
+            ],
+            "unresolved": [
+              1
+            ]
+          }
+        },
+        {
+          "name": "surfaces-use-engine-normalization",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "Party 0"
+                ],
+                [
+                  "Party 1"
+                ],
+                [
+                  "Party 2"
+                ],
+                [
+                  "Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Party  0",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Party  1",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Party  2",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Party  3",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "money-profile-must-agree-in-every-sample",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "USD_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "direction-must-agree-in-every-sample",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "direction"
+          }
+        },
+        {
+          "name": "direction-must-agree-with-discriminator",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debited ",
+                " | "
+              ],
+              "captures": [
+                [
+                  "1.00"
+                ],
+                [
+                  "2.00"
+                ],
+                [
+                  "3.00"
+                ],
+                [
+                  "4.00"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1.00",
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2.00",
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3.00",
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "4.00",
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "direction"
+          }
+        },
+        {
+          "name": "counterparty-complete-trf-from",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "TRF FROM ",
+                " credit end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRF FROM Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "counterparty-complete-transfer-from",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit TRANSFER FROM ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRANSFER FROM Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "counterparty-complete-virement-de",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public crédit VIREMENT DE ",
+                " fin"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "VIREMENT DE Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "counterparty-mixed-case-complete-prefix",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit TrAnSfEr FrOm ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TrAnSfEr FrOm Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "counterparty-nonpublic-prefix",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit ZELQ FROM ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "ZELQ FROM Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "counterparty-partial-prefix",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit FROM ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRANSFER FROM Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "counterparty-anchor-case-mismatch",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit Virement De ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "VIREMENT DE Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "counterparty-token-boundary-xtrf",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit XTRF FROM ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRF FROM Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "counterparty-extra-bank-retained",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit TRANSFER FROM BANK ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRANSFER FROM BANK Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "counterparty-bank-inside-capture",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public credit TRANSFER FROM ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "BANK Vezqari"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": null,
+                  "currency": null,
+                  "direction": "credit",
+                  "counterparty": "TRANSFER FROM BANK Vezqari",
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "credit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "counterparty"
+            ],
+            "unresolved": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+
+  function contributor() {
+   let firebase = request.auth == null ? {} : request.auth.token.get('firebase', {});
+   let ids = firebase.get('identities', {}).get('google.com', []);
+   return request.auth != null && request.auth.uid != ''
+    && [firebase.get('sign_in_provider', ''),request.auth.token.get('email_verified', false)] == ['google.com',true]
+    && ids is list && ids.size() == 1 && ids[0] is string && ids[0] != '';
+  }
+  function member() {
+   return hashing.sha256('MARRA-MEMBER-A\u001e' + request.auth.token.firebase.identities['google.com'][0]).toHexString();
+  }
+  function senderPair(key, digest) {
+   return hashing.sha256('MARRA-SENDER-A\u001e' + key).toHexString() + ':' + digest;
+  }
+  function security(s) {
+   return s == {'version':'security-a','writesEnabled':true};
+  }
+  function contracts(c) {
+   return c.size() == 14 && c.diff({'version':'contracts-a','canonicalVersion':'MARRA-A','unicodeVersion':'UNICODE-FIFTEEN-ONE',
+      'lexiconVersion':'LEXICON-A','typingVersion':'TYPING-A','promptVersion':'explain-a','phrasebookVersion':'PHRASEBOOK-A',
+      'languages':['en','ha','sw','hi','fr'],'libraryRevision':'library-a'})
+      .affectedKeys().hasOnly('modelKey us rs verifiedSenderNames readingKinds'.split(' '))
+    && c.modelKey is string && c.modelKey.matches('[A-Za-z0-9._-]{1,128}')
+    && c.readingKinds is map
+    && c.verifiedSenderNames is map && c.verifiedSenderNames.size() <= 32
+    && [c.us,c.rs] == ['\u001f','\u001e'];
+  }
+  function closedLiteralAlternation(names) {
+   return 'account|Account|ACCOUNT|acct|Acct|ACCT|aika|Aika|AIKA|alert|Alert|ALERT|amount|Amount|AMOUNT|amt|Amt|AMT|an|An|AN|annulation|Annulation|ANNULATION|annulé|Annulé|ANNULÉ|annulée|Annulée|ANNULÉE|at|At|AT|available|Available|AVAILABLE|bal|Bal|BAL|balance|Balance|BALANCE|bank|Bank|BANK|biya|Biya|BIYA|code|Code|CODE|cr|Cr|CR|credit|Credit|CREDIT|credited|Credited|CREDITED|crédit|Crédit|CRÉDIT|crédité|Crédité|CRÉDITÉ|créditée|Créditée|CRÉDITÉE|date|Date|DATE|de|De|DE|debit|Debit|DEBIT|debited|Debited|DEBITED|declined|Declined|DECLINED|desc|Desc|DESC|dr|Dr|DR|débit|Débit|DÉBIT|débité|Débité|DÉBITÉ|débitée|Débitée|DÉBITÉE|electricity|Electricity|ELECTRICITY|end|End|END|envoyé|Envoyé|ENVOYÉ|eur|Eur|EUR|failed|Failed|FAILED|fee|Fee|FEE|fees|Fees|FEES|frais|Frais|FRAIS|from|From|FROM|gaza|Gaza|GAZA|gazawa|Gazawa|GAZAWA|gbp|Gbp|GBP|haikufaulu|Haikufaulu|HAIKUFAULU|imebatilishwa|Imebatilishwa|IMEBATILISHWA|imekataliwa|Imekataliwa|IMEKATALIWA|imerejeshwa|Imerejeshwa|IMEREJESHWA|imerudishwa|Imerudishwa|IMERUDISHWA|imeshindwa|Imeshindwa|IMESHINDWA|inr|Inr|INR|jeton|Jeton|JETON|kalmar|Kalmar|KALMAR|karɓa|Karɓa|KARƁA|kasa|Kasa|KASA|kes|Kes|KES|ki|Ki|KI|lambar|Lambar|LAMBAR|maido|Maido|MAIDO|maidowa|Maidowa|MAIDOWA|mayar|Mayar|MAYAR|misimbo|Misimbo|MISIMBO|mot|Mot|MOT|msimbo|Msimbo|MSIMBO|nenosiri|Nenosiri|NENOSIRI|never|Never|NEVER|ngn|Ngn|NGN|non|Non|NON|not|Not|NOT|of|Of|OF|on|On|ON|otp|Otp|OTP|overdue|Overdue|OVERDUE|paid|Paid|PAID|pas|Pas|PAS|passcode|Passcode|PASSCODE|passe|Passe|PASSE|password|Password|PASSWORD|pending|Pending|PENDING|pin|Pin|PIN|received|Received|RECEIVED|ref|Ref|REF|reference|Reference|REFERENCE|refund|Refund|REFUND|refunded|Refunded|REFUNDED|refusé|Refusé|REFUSÉ|refusée|Refusée|REFUSÉE|rejeté|Rejeté|REJETÉ|rejetée|Rejetée|REJETÉE|remboursement|Remboursement|REMBOURSEMENT|remboursé|Remboursé|REMBOURSÉ|remboursée|Remboursée|REMBOURSÉE|repayment|Repayment|REPAYMENT|reversal|Reversal|REVERSAL|reversed|Reversed|REVERSED|reverted|Reverted|REVERTED|reçu|Reçu|REÇU|reçue|Reçue|REÇUE|sent|Sent|SENT|sirri|Sirri|SIRRI|soke|Soke|SOKE|tabbatarwa|Tabbatarwa|TABBATARWA|time|Time|TIME|to|To|TO|transaction|Transaction|TRANSACTION|tzs|Tzs|TZS|umelipa|Umelipa|UMELIPA|umepokea|Umepokea|UMEPOKEA|umetuma|Umetuma|UMETUMA|unique|Unique|UNIQUE|unsuccessful|Unsuccessful|UNSUCCESSFUL|usage|Usage|USAGE|usd|Usd|USD|verification|Verification|VERIFICATION|voucher|Voucher|VOUCHER|vérification|Vérification|VÉRIFICATION|xof|Xof|XOF|your|Your|YOUR|zmw|Zmw|ZMW|à|À|échec|Échec|ÉCHEC|échoué|Échoué|ÉCHOUÉ|échouée|Échouée|ÉCHOUÉE|échéance|Échéance|ÉCHÉANCE|ƙi|Ƙi|ƘI|असफल|अस्वीकृत|उलट|एकबारगी|कूटशब्द|कोड|जमा|नहीं|नाकाम|निकासी|पासवर्ड|पिन|प्राप्त|भेजा|रद्द|वापस|वापसी|विफल|शुल्क|सत्यापन|\\||:|;|,|\\.|\\(|\\)|\\[|\\]|\\{|\\}' + (names.size() == 0 ? '' : '|' + names.join('|'));
+  }
+  function checkedNames(names, j, us) {
+   return names.hasOnly(j.split(us))
+    && (names.size() == 0 || j.matches('[\\p{L}\\p{M}]+( [\\p{L}\\p{M}]+)*(' + us + '[\\p{L}\\p{M}]+( [\\p{L}\\p{M}]+)*)*'))
+    && !j.toUtf8().toHexString().matches('(?i)([0-9a-f]{2})*((1[0-9a-e]|[02-9a-f][0-9a-f]){129})([0-9a-f]{2})*');
+  }
+  function validNames(names, us) {
+   return names is list && names.size() <= 4
+    && nameStrings(names.concat(['','','','']))
+    && names.toSet().size() == names.size()
+    && checkedNames(names, names.join(us), us);
+  }
+  function nameStrings(n) {
+   return n[0] is string && n[1] is string && n[2] is string && n[3] is string;
+  }
+  function joinedAnchors(a, j, us, alt) {
+   return a.hasOnly(j.split(us).concat(['']))
+    && (j + ' ').matches(' ?((' + alt + '|' + us + ') )* ?')
+    && !j.matches('(?s)(.*' + us + ')? (' + us + '.*)?')
+    && !j.toUtf8().toHexString().matches('(?i)([0-9a-f]{2})*((1[0-9a-e]|[02-9a-f][0-9a-f]){513})([0-9a-f]{2})*')
+    && j.matches('(?s)(.*' + us + ')?( *[^ ' + us + ']){8,} *(' + us + '.*)?')
+    && a.join('').matches('(?s)( *[^ ]){12,} *');
+  }
+  function anchorsValid(a, us, alt) {
+   return a is list && a.size() >= 2 && a.size() <= 16
+    && joinedAnchors(a, a.join(us), us, alt);
+  }
+  function skeleton(d, hash, c, alt) {
+   let us = c.us;
+   return d.canonical is string && d.canonical.toUtf8().size() <= 4096
+    && d.anchors is list && d.anchors.hasOnly(d.canonical.split(c.rs).join(us).split(us).concat(['']))
+    ? hash.matches('[0-9A-F]{64}') && anchorsValid(d.anchors, us, alt)
+    && d.canonical == ['MARRA-A','UNICODE-FIFTEEN-ONE','LEXICON-A'].join(us) + c.rs + d.anchors.join(us)
+    && !d.canonical.matches('(?s).*\\p{N}.*')
+    && hashing.sha256(d.canonical).toHexString() == hash : false;
+  }
+  function typingValid(t, count, c) {
+   return t is map && t.keys().hasOnly('version direction moneyProfile slots canonical digest'.split(' '))
+    && t.keys().hasAll('version direction moneyProfile slots canonical digest'.split(' '))
+    && t.version == 'TYPING-A' && t.direction in ['debit','credit','none']
+    && t.moneyProfile in 'NGN_DOT KES_DOT TZS_DOT INR_DOT USD_DOT EUR_DOT EUR_COMMA GBP_DOT ZMW_DOT XOF_COMMA NONE'.split(' ')
+    && t.slots is list && t.slots.size() == count - 1
+    && t.slots.hasOnly('amount currency counterparty balance date reference account holderName time fee availableBalance phone branch other'.split(' '))
+    && t.canonical is string && t.canonical.toUtf8().size() <= 1024
+    && t.canonical == ['TYPING-A',t.direction,t.moneyProfile].join(c.us) + c.rs + t.slots.join(c.us)
+    && t.digest is string && t.digest.matches('[0-9A-F]{64}')
+    && hashing.sha256(t.canonical).toHexString() == t.digest;
+  }
+  function senderKey(key) {
+   return key is string && key.toUtf8().size() <= 144
+    && key.matches('sms-id:[A-Z0-9]{2,16}|sms-code:[0-9]{3,6}|app:[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+')
+    && key.size() <= 132
+    && !key.matches('sms-id:[0-9]+|app:com\\.google\\.android\\.apps\\.messaging|app:com\\.android\\.messaging|app:com\\.android\\.mms|app:com\\.samsung\\.android\\.messaging|app:com\\.google\\.android\\.dialer|app:com\\.android\\.dialer|app:com\\.samsung\\.android\\.dialer')
+    && key.matches('(?s)([^0-9]*[0-9]){0,6}[^0-9]*');
+  }
+    function tag(hash, id, salt) {
+      return hashing.sha256(['MARRA-READING-B',hash,id,salt].join('\u001e')).toHexString();
+    }
+    function model(m) {
+      return m.diff({'provider':'google-ai','requestedTemperature':0,'temperatureZeroVerified':true,'enabled':true})
+        .affectedKeys().hasOnly('modelName modelVersion checkedAt gateDigest'.split(' '))
+        && m.requestedTemperature is int
+        && m.get('modelVersion',null) is string && m.modelVersion.matches('[A-Za-z0-9./_-]{1,128}');
+    }
+    function ready(parent, teacher, hash) {
+      return parent.get('typing',null) is map
+        && [parent.revealed,parent.trusted,parent.teacherCount >= 2,teacher.hash,teacher.withdrawn]
+          == [true,true,true,hash,false]
+        && parent.typeSupport.get(parent.typing.get('digest',''),0) >= 2;
+    }
+    function readingContracts(c) {
+      return c.size() == 14 && c.diff({'version':'contracts-a','canonicalVersion':'MARRA-A','unicodeVersion':'UNICODE-FIFTEEN-ONE',
+          'lexiconVersion':'LEXICON-A','typingVersion':'TYPING-A','promptVersion':'explain-a','phrasebookVersion':'PHRASEBOOK-A','libraryRevision':'library-a'})
+          .affectedKeys().hasOnly('languages modelKey us rs verifiedSenderNames readingKinds'.split(' '))
+        && c.modelKey is string && c.modelKey.matches('[A-Za-z0-9._-]{1,128}')
+        && [c.us,c.rs] == ['\u001f','\u001e'];
+    }
+    function steps(p, t, row) {
+      return row.size() == 5 && p.steps is list
+        && [p.effect in row.effects,p.effect == t.direction,
+          p.feeMode in row.feeModes['fee' in t.slots ? 'withFee' : 'withoutFee'],
+          p.steps.size() >= 1,p.steps.size() <= 6,p.steps.hasOnly(row.steps)].hasOnly([true]);
+    }
+    function tariffDocument(t, page) {
+      return t != null && t.data.get('enabled',false) == true && t.data.get('pageCount',null) is int && page >= 1 && page <= t.data.pageCount;
+    }
+    function tariff(p) {
+      return p.tariffId is string && p.tariffPage is int
+        && (p.tariffId == 'none' ? p.tariffPage == 0 && !({'phrase':'tariff-note','slot':'none'} in p.steps)
+          : p.tariffId.matches('[A-Za-z0-9_-]{1,64}') && {'phrase':'tariff-note','slot':'none'} in p.steps
+            && tariffDocument(get(/databases/$(database)/documents/tariffs/$(p.tariffId)),p.tariffPage));
+    }
+    function wireSteps(s, wires, us) {
+      let pad = {'phrase':'none'};
+      let padded = s.concat([pad,pad,pad,pad,pad]);
+      return [wires[padded[0].phrase],wires[padded[1].phrase],wires[padded[2].phrase],wires[padded[3].phrase],wires[padded[4].phrase],wires[padded[5].phrase]].removeAll(['']).join(us);
+    }
+    function payload(p, hash, c, parent, m) {
+      return p is map
+        && p.size() == 14
+        && p.diff({'version':'READING-A','hash':hash,'typingDigest':parent.typing.digest,
+          'promptVersion':'explain-a','phrasebookVersion':'PHRASEBOOK-A','modelKey':c.modelKey,'modelVersion':m.modelVersion,'temperature':0})
+          .affectedKeys().hasOnly('kind effect feeMode steps tariffId tariffPage'.split(' '))
+        && p.temperature is int && c.get('readingKinds',null) is map
+        && p.kind is string && steps(p,parent.typing,c.readingKinds.get(p.kind,{})) && tariff(p);
+    }
+    function commitment(d, proposal, blind, c, digest, slots) {
+      let p = d.payload;
+      let row = c.readingKinds[p.kind];
+      let joined = wireSteps(p.steps,row.wires,'\u001f');
+      let canonical = ['READING-A',p.hash,p.typingDigest,'explain-a','PHRASEBOOK-A',p.modelKey,p.modelVersion,'ZERO',p.kind,p.effect,p.feeMode,p.tariffId,string(p.tariffPage)].join('\u001f') + '\u001e' + joined;
+      return [d == {'status':'confirmed','digest':digest,'proposerTag':proposal.proposerTag,'createdAt':proposal.createdAt,
+          'confirmation':{'accountTag':blind.accountTag,'digest':digest,'promptVersion':'explain-a',
+            'modelKey':p.modelKey,'modelVersion':p.modelVersion,'temperature':0,'confirmedAt':request.time},
+          'payload':p,'canonical':canonical},
+          joined.matches(row.patterns[p.feeMode]),
+          slots.concat(['none']).hasAll(joined.replace('[a-z-]+=','').split('\u001f')),
+          [proposal.digest,blind.digest] == [digest,digest],
+          proposal.proposerTag != blind.accountTag,
+          hashing.sha256(canonical).toHexString() == digest].hasOnly([true]);
+    }
+    function reveal(hash,digest) {
+      let id = member();
+      let c = get(/databases/$(database)/documents/settings/contracts);
+      let usage = getAfter(/databases/$(database)/documents/usage/$(id));
+      let beforeUsage = get(/databases/$(database)/documents/usage/$(id));
+      let used = beforeUsage == null ? 0 : beforeUsage.data.get('used',null);
+      return c != null && usage != null
+        && used is int && usage.data.get('used',null) == used + 1
+        && usageBound(usage.data,'reading-confirm','readings/'+hash+'/confirmed/'+digest)
+        && c.data.get('modelKey',null) is string && c.data.modelKey.matches('[A-Za-z0-9._-]{1,128}')
+        && revealConfigured(hash,digest,request.resource.data,c.data,id);
+    }
+    function revealConfigured(hash,digest,d,c,id) {
+      let m = get(/databases/$(database)/documents/models/$(c.modelKey));
+      let parent = getAfter(/databases/$(database)/documents/templates/$(hash));
+      let teacher = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+      let proposal = get(/databases/$(database)/documents/readings/$(hash)/proposals/$(d.proposerTag));
+      let blind = get(/databases/$(database)/documents/readings/$(hash)/confirmations/$(id));
+      return !(null in [m,parent,teacher,proposal,blind])
+        && m.data.get('modelVersion',null) is string
+        && ready(parent.data,teacher.data,hash)
+        && payload(d.get('payload',null),hash,c,parent.data,m.data)
+        && commitment(d,proposal.data,blind.data,c,digest,parent.data.typing.slots)
+        && !exists(/databases/$(database)/documents/readings/$(hash)/banned/$(digest));
+    }
+  function reader() { return request.auth != null; }
+  function boundedQuery() {
+   return request.query.get('limit',0) is int && request.query.get('limit',0) >= 1 && request.query.get('limit',0) <= 50
+    && request.query.get('orderBy',{}) == {'__name__':'ASC'} && request.query.get('offset',0) == 0;
+  }
+  function usageBound(u, action, target) {
+   return [u.get('action',''),u.get('target',''),u.get('updatedAt',null)] == [action,target,request.time];
+  }
+  function contribution(c, s, u, action, target) {
+   return c != null && s != null && u != null && security(s.data) && contracts(c.data) && usageBound(u.data,action,target);
+  }
+  function newTeacher(t, hash) {
+   return t == {'hash':hash,'source':t.get('source',''),'auditVersion':'audit-a','createdAt':request.time,
+    'withdrawn':false,'withdrawnAt':null,'typeVote':null,'senderVote':null} && t.source in ['listener','paste'];
+  }
+  function initialParent(p, count) {
+   return p == {'revealed':false,'teacherCount':count,'trusted':false} && p.teacherCount is int;
+  }
+  function revealedParent(p) {
+   return p.keys().hasAll('revealed teacherCount trusted canonical anchors typeSupport typing senderSupport senderPlans'.split(' '))
+    && p.keys().hasOnly('revealed teacherCount trusted canonical anchors typeSupport typing senderSupport senderPlans'.split(' '))
+    && p.revealed == true && p.teacherCount is int && p.teacherCount >= 0 && p.teacherCount <= 1024
+    && p.trusted == (p.teacherCount >= 2);
+  }
+  function freshReveal(p) {
+   return revealedParent(p) && p.teacherCount == 2 && [p.typeSupport,p.typing,p.senderSupport,p.senderPlans] == [{},null,{},{}];
+  }
+  function primaryScalars(value) {
+   return !value.matches('(?s).*[\\x{30}-\\x{39}\\x{B2}-\\x{B3}\\x{B9}\\x{BC}-\\x{BE}\\x{378}-\\x{379}\\x{380}-\\x{383}\\x{38B}\\x{38D}\\x{3A2}\\x{530}\\x{557}-\\x{558}\\x{58B}-\\x{58C}\\x{590}\\x{5C8}-\\x{5CF}\\x{5EB}-\\x{5EE}\\x{5F5}-\\x{5FF}\\x{660}-\\x{669}\\x{6F0}-\\x{6F9}\\x{70E}\\x{74B}-\\x{74C}\\x{7B2}-\\x{7C9}\\x{7FB}-\\x{7FC}\\x{82E}-\\x{82F}\\x{83F}\\x{85C}-\\x{85D}\\x{85F}\\x{86B}-\\x{86F}\\x{88F}\\x{892}-\\x{897}\\x{966}-\\x{96F}\\x{984}\\x{98D}-\\x{98E}\\x{991}-\\x{992}\\x{9A9}\\x{9B1}\\x{9B3}-\\x{9B5}\\x{9BA}-\\x{9BB}\\x{9C5}-\\x{9C6}\\x{9C9}-\\x{9CA}\\x{9CF}-\\x{9D6}\\x{9D8}-\\x{9DB}\\x{9DE}\\x{9E4}-\\x{9EF}\\x{9F4}-\\x{9F9}\\x{9FF}-\\x{A00}\\x{A04}\\x{A0B}-\\x{A0E}\\x{A11}-\\x{A12}\\x{A29}\\x{A31}\\x{A34}\\x{A37}\\x{A3A}-\\x{A3B}\\x{A3D}\\x{A43}-\\x{A46}\\x{A49}-\\x{A4A}\\x{A4E}-\\x{A50}\\x{A52}-\\x{A58}\\x{A5D}\\x{A5F}-\\x{A6F}\\x{A77}-\\x{A80}\\x{A84}\\x{A8E}\\x{A92}\\x{AA9}\\x{AB1}\\x{AB4}\\x{ABA}-\\x{ABB}\\x{AC6}\\x{ACA}\\x{ACE}-\\x{ACF}\\x{AD1}-\\x{ADF}\\x{AE4}-\\x{AEF}\\x{AF2}-\\x{AF8}\\x{B00}\\x{B04}\\x{B0D}-\\x{B0E}\\x{B11}-\\x{B12}\\x{B29}\\x{B31}\\x{B34}\\x{B3A}-\\x{B3B}\\x{B45}-\\x{B46}\\x{B49}-\\x{B4A}\\x{B4E}-\\x{B54}\\x{B58}-\\x{B5B}\\x{B5E}\\x{B64}-\\x{B6F}\\x{B72}-\\x{B81}\\x{B84}\\x{B8B}-\\x{B8D}\\x{B91}\\x{B96}-\\x{B98}\\x{B9B}\\x{B9D}\\x{BA0}-\\x{BA2}\\x{BA5}-\\x{BA7}\\x{BAB}-\\x{BAD}\\x{BBA}-\\x{BBD}\\x{BC3}-\\x{BC5}\\x{BC9}\\x{BCE}-\\x{BCF}\\x{BD1}-\\x{BD6}\\x{BD8}-\\x{BF2}\\x{BFB}-\\x{BFF}\\x{C0D}\\x{C11}\\x{C29}\\x{C3A}-\\x{C3B}\\x{C45}\\x{C49}\\x{C4E}-\\x{C54}\\x{C57}\\x{C5B}-\\x{C5C}\\x{C5E}-\\x{C5F}\\x{C64}-\\x{C76}\\x{C78}-\\x{C7E}\\x{C8D}\\x{C91}\\x{CA9}\\x{CB4}\\x{CBA}-\\x{CBB}\\x{CC5}\\x{CC9}\\x{CCE}-\\x{CD4}\\x{CD7}-\\x{CDC}\\x{CDF}\\x{CE4}-\\x{CF0}\\x{CF4}-\\x{CFF}\\x{D0D}\\x{D11}\\x{D45}\\x{D49}\\x{D50}-\\x{D53}\\x{D58}-\\x{D5E}\\x{D64}-\\x{D78}\\x{D80}\\x{D84}\\x{D97}-\\x{D99}\\x{DB2}\\x{DBC}\\x{DBE}-\\x{DBF}\\x{DC7}-\\x{DC9}\\x{DCB}-\\x{DCE}\\x{DD5}\\x{DD7}\\x{DE0}-\\x{DF1}\\x{DF5}-\\x{E00}\\x{E3B}-\\x{E3E}\\x{E50}-\\x{E59}\\x{E5C}-\\x{E80}\\x{E83}\\x{E85}\\x{E8B}\\x{EA4}\\x{EA6}\\x{EBE}-\\x{EBF}\\x{EC5}\\x{EC7}\\x{ECF}-\\x{EDB}\\x{EE0}-\\x{EFF}\\x{F20}-\\x{F33}\\x{F48}\\x{F6D}-\\x{F70}\\x{F98}\\x{FBD}\\x{FCD}\\x{FDB}-\\x{FFF}\\x{1040}-\\x{1049}\\x{1090}-\\x{1099}\\x{10C6}\\x{10C8}-\\x{10CC}\\x{10CE}-\\x{10CF}\\x{1249}\\x{124E}-\\x{124F}\\x{1257}\\x{1259}\\x{125E}-\\x{125F}\\x{1289}\\x{128E}-\\x{128F}\\x{12B1}\\x{12B6}-\\x{12B7}\\x{12BF}\\x{12C1}\\x{12C6}-\\x{12C7}\\x{12D7}\\x{1311}\\x{1316}-\\x{1317}\\x{135B}-\\x{135C}\\x{1369}-\\x{137F}\\x{139A}-\\x{139F}\\x{13F6}-\\x{13F7}\\x{13FE}-\\x{13FF}\\x{169D}-\\x{169F}\\x{16EE}-\\x{16F0}\\x{16F9}-\\x{16FF}\\x{1716}-\\x{171E}\\x{1737}-\\x{173F}\\x{1754}-\\x{175F}\\x{176D}\\x{1771}\\x{1774}-\\x{177F}\\x{17DE}-\\x{17FF}\\x{1810}-\\x{181F}\\x{1879}-\\x{187F}\\x{18AB}-\\x{18AF}\\x{18F6}-\\x{18FF}\\x{191F}\\x{192C}-\\x{192F}\\x{193C}-\\x{193F}\\x{1941}-\\x{1943}\\x{1946}-\\x{194F}\\x{196E}-\\x{196F}\\x{1975}-\\x{197F}\\x{19AC}-\\x{19AF}\\x{19CA}-\\x{19DD}\\x{1A1C}-\\x{1A1D}\\x{1A5F}\\x{1A7D}-\\x{1A7E}\\x{1A80}-\\x{1A9F}\\x{1AAE}-\\x{1AAF}\\x{1ACF}-\\x{1AFF}\\x{1B4D}-\\x{1B59}\\x{1B7F}\\x{1BB0}-\\x{1BB9}\\x{1BF4}-\\x{1BFB}\\x{1C38}-\\x{1C3A}\\x{1C40}-\\x{1C4C}\\x{1C50}-\\x{1C59}\\x{1C89}-\\x{1C8F}\\x{1CBB}-\\x{1CBC}\\x{1CC8}-\\x{1CCF}\\x{1CFB}-\\x{1CFF}\\x{1F16}-\\x{1F17}\\x{1F1E}-\\x{1F1F}\\x{1F46}-\\x{1F47}\\x{1F4E}-\\x{1F4F}\\x{1F58}\\x{1F5A}\\x{1F5C}\\x{1F5E}\\x{1F7E}-\\x{1F7F}\\x{1FB5}\\x{1FC5}\\x{1FD4}-\\x{1FD5}\\x{1FDC}\\x{1FF0}-\\x{1FF1}\\x{1FF5}\\x{1FFF}\\x{2065}\\x{2070}\\x{2072}-\\x{2079}\\x{2080}-\\x{2089}\\x{208F}\\x{209D}-\\x{209F}\\x{20C1}-\\x{20CF}\\x{20F1}-\\x{20FF}\\x{2150}-\\x{2182}\\x{2185}-\\x{2189}\\x{218C}-\\x{218F}\\x{2427}-\\x{243F}\\x{244B}-\\x{249B}\\x{24EA}-\\x{24FF}\\x{2776}-\\x{2793}\\x{2B74}-\\x{2B75}\\x{2B96}\\x{2CF4}-\\x{2CF8}\\x{2CFD}\\x{2D26}\\x{2D28}-\\x{2D2C}\\x{2D2E}-\\x{2D2F}\\x{2D68}-\\x{2D6E}\\x{2D71}-\\x{2D7E}\\x{2D97}-\\x{2D9F}\\x{2DA7}\\x{2DAF}\\x{2DB7}\\x{2DBF}\\x{2DC7}\\x{2DCF}\\x{2DD7}\\x{2DDF}\\x{2E5E}-\\x{2E7F}\\x{2E9A}\\x{2EF4}-\\x{2EFF}\\x{2FD6}-\\x{2FEF}\\x{3007}\\x{3021}-\\x{3029}\\x{3038}-\\x{303A}\\x{3040}\\x{3097}-\\x{3098}\\x{3100}-\\x{3104}\\x{3130}\\x{318F}\\x{3192}-\\x{3195}\\x{31E4}-\\x{31EE}\\x{321F}-\\x{3229}\\x{3248}-\\x{324F}\\x{3251}-\\x{325F}\\x{3280}-\\x{3289}].*')
+    && !value.matches('(?s).*[\\x{32B1}-\\x{32BF}\\x{A48D}-\\x{A48F}\\x{A4C7}-\\x{A4CF}\\x{A620}-\\x{A629}\\x{A62C}-\\x{A63F}\\x{A6E6}-\\x{A6EF}\\x{A6F8}-\\x{A6FF}\\x{A7CB}-\\x{A7CF}\\x{A7D2}\\x{A7D4}\\x{A7DA}-\\x{A7F1}\\x{A82D}-\\x{A835}\\x{A83A}-\\x{A83F}\\x{A878}-\\x{A87F}\\x{A8C6}-\\x{A8CD}\\x{A8D0}-\\x{A8DF}\\x{A900}-\\x{A909}\\x{A954}-\\x{A95E}\\x{A97D}-\\x{A97F}\\x{A9CE}\\x{A9D0}-\\x{A9DD}\\x{A9F0}-\\x{A9F9}\\x{A9FF}\\x{AA37}-\\x{AA3F}\\x{AA4E}-\\x{AA5B}\\x{AAC3}-\\x{AADA}\\x{AAF7}-\\x{AB00}\\x{AB07}-\\x{AB08}\\x{AB0F}-\\x{AB10}\\x{AB17}-\\x{AB1F}\\x{AB27}\\x{AB2F}\\x{AB6C}-\\x{AB6F}\\x{ABEE}-\\x{ABFF}\\x{D7A4}-\\x{D7AF}\\x{D7C7}-\\x{D7CA}\\x{D7FC}-\\x{D7FF}\\x{FA6E}-\\x{FA6F}\\x{FADA}-\\x{FAFF}\\x{FB07}-\\x{FB12}\\x{FB18}-\\x{FB1C}\\x{FB37}\\x{FB3D}\\x{FB3F}\\x{FB42}\\x{FB45}\\x{FBC3}-\\x{FBD2}\\x{FD90}-\\x{FD91}\\x{FDC8}-\\x{FDCE}\\x{FDD0}-\\x{FDEF}\\x{FE1A}-\\x{FE1F}\\x{FE53}\\x{FE67}\\x{FE6C}-\\x{FE6F}\\x{FE75}\\x{FEFD}-\\x{FEFE}\\x{FF00}\\x{FF10}-\\x{FF19}\\x{FFBF}-\\x{FFC1}\\x{FFC8}-\\x{FFC9}\\x{FFD0}-\\x{FFD1}\\x{FFD8}-\\x{FFD9}\\x{FFDD}-\\x{FFDF}\\x{FFE7}\\x{FFEF}-\\x{FFF8}\\x{FFFE}-\\x{FFFF}\\x{1000C}\\x{10027}\\x{1003B}\\x{1003E}\\x{1004E}-\\x{1004F}\\x{1005E}-\\x{1007F}\\x{100FB}-\\x{100FF}\\x{10103}-\\x{10136}\\x{10140}-\\x{10178}\\x{1018A}-\\x{1018B}\\x{1018F}\\x{1019D}-\\x{1019F}\\x{101A1}-\\x{101CF}\\x{101FE}-\\x{1027F}\\x{1029D}-\\x{1029F}\\x{102D1}-\\x{102DF}\\x{102E1}-\\x{102FF}\\x{10320}-\\x{1032C}\\x{10341}\\x{1034A}-\\x{1034F}\\x{1037B}-\\x{1037F}\\x{1039E}\\x{103C4}-\\x{103C7}\\x{103D1}-\\x{103FF}\\x{1049E}-\\x{104AF}\\x{104D4}-\\x{104D7}\\x{104FC}-\\x{104FF}\\x{10528}-\\x{1052F}\\x{10564}-\\x{1056E}\\x{1057B}\\x{1058B}\\x{10593}\\x{10596}\\x{105A2}\\x{105B2}\\x{105BA}\\x{105BD}-\\x{105FF}\\x{10737}-\\x{1073F}\\x{10756}-\\x{1075F}\\x{10768}-\\x{1077F}\\x{10786}\\x{107B1}\\x{107BB}-\\x{107FF}\\x{10806}-\\x{10807}\\x{10809}\\x{10836}\\x{10839}-\\x{1083B}\\x{1083D}-\\x{1083E}\\x{10856}\\x{10858}-\\x{1085F}\\x{10879}-\\x{1087F}\\x{1089F}-\\x{108DF}\\x{108F3}\\x{108F6}-\\x{108FF}\\x{10916}-\\x{1091E}\\x{1093A}-\\x{1093E}\\x{10940}-\\x{1097F}\\x{109B8}-\\x{109BD}\\x{109C0}-\\x{109FF}\\x{10A04}\\x{10A07}-\\x{10A0B}\\x{10A14}\\x{10A18}\\x{10A36}-\\x{10A37}\\x{10A3B}-\\x{10A3E}\\x{10A40}-\\x{10A4F}\\x{10A59}-\\x{10A5F}\\x{10A7D}-\\x{10A7E}\\x{10A9D}-\\x{10ABF}\\x{10AE7}-\\x{10AEF}\\x{10AF7}-\\x{10AFF}\\x{10B36}-\\x{10B38}\\x{10B56}-\\x{10B5F}\\x{10B73}-\\x{10B7F}\\x{10B92}-\\x{10B98}\\x{10B9D}-\\x{10BFF}\\x{10C49}-\\x{10C7F}\\x{10CB3}-\\x{10CBF}\\x{10CF3}-\\x{10CFF}\\x{10D28}-\\x{10E7F}\\x{10EAA}\\x{10EAE}-\\x{10EAF}\\x{10EB2}-\\x{10EFC}\\x{10F1D}-\\x{10F26}\\x{10F28}-\\x{10F2F}\\x{10F51}-\\x{10F54}\\x{10F5A}-\\x{10F6F}\\x{10F8A}-\\x{10FAF}\\x{10FC5}-\\x{10FDF}\\x{10FF7}-\\x{10FFF}\\x{1104E}-\\x{1106F}\\x{11076}-\\x{1107E}\\x{110C3}-\\x{110CC}\\x{110CE}-\\x{110CF}\\x{110E9}-\\x{110FF}\\x{11135}-\\x{1113F}\\x{11148}-\\x{1114F}\\x{11177}-\\x{1117F}\\x{111D0}-\\x{111D9}\\x{111E0}-\\x{111FF}\\x{11212}\\x{11242}-\\x{1127F}\\x{11287}\\x{11289}\\x{1128E}\\x{1129E}\\x{112AA}-\\x{112AF}\\x{112EB}-\\x{112FF}\\x{11304}\\x{1130D}-\\x{1130E}\\x{11311}-\\x{11312}\\x{11329}\\x{11331}\\x{11334}\\x{1133A}\\x{11345}-\\x{11346}\\x{11349}-\\x{1134A}\\x{1134E}-\\x{1134F}\\x{11351}-\\x{11356}\\x{11358}-\\x{1135C}\\x{11364}-\\x{11365}\\x{1136D}-\\x{1136F}\\x{11375}-\\x{113FF}\\x{11450}-\\x{11459}\\x{1145C}\\x{11462}-\\x{1147F}\\x{114C8}-\\x{1157F}\\x{115B6}-\\x{115B7}\\x{115DE}-\\x{115FF}\\x{11645}-\\x{1165F}\\x{1166D}-\\x{1167F}\\x{116BA}-\\x{116FF}\\x{1171B}-\\x{1171C}\\x{1172C}-\\x{1173B}\\x{11747}-\\x{117FF}\\x{1183C}-\\x{1189F}\\x{118E0}-\\x{118FE}\\x{11907}-\\x{11908}\\x{1190A}-\\x{1190B}\\x{11914}\\x{11917}\\x{11936}\\x{11939}-\\x{1193A}\\x{11947}-\\x{1199F}\\x{119A8}-\\x{119A9}\\x{119D8}-\\x{119D9}\\x{119E5}-\\x{119FF}\\x{11A48}-\\x{11A4F}\\x{11AA3}-\\x{11AAF}\\x{11AF9}-\\x{11AFF}\\x{11B0A}-\\x{11BFF}\\x{11C09}\\x{11C37}\\x{11C46}-\\x{11C6F}\\x{11C90}-\\x{11C91}\\x{11CA8}\\x{11CB7}-\\x{11CFF}\\x{11D07}\\x{11D0A}\\x{11D37}-\\x{11D39}\\x{11D3B}\\x{11D3E}\\x{11D48}-\\x{11D5F}\\x{11D66}\\x{11D69}\\x{11D8F}\\x{11D92}\\x{11D99}-\\x{11EDF}\\x{11EF9}-\\x{11EFF}\\x{11F11}\\x{11F3B}-\\x{11F3D}\\x{11F50}-\\x{11FAF}\\x{11FB1}-\\x{11FD4}\\x{11FF2}-\\x{11FFE}].*')
+    && !value.matches('(?s).*[\\x{1239A}-\\x{1246F}\\x{12475}-\\x{1247F}\\x{12544}-\\x{12F8F}\\x{12FF3}-\\x{12FFF}\\x{13456}-\\x{143FF}\\x{14647}-\\x{167FF}\\x{16A39}-\\x{16A3F}\\x{16A5F}-\\x{16A6D}\\x{16ABF}-\\x{16ACF}\\x{16AEE}-\\x{16AEF}\\x{16AF6}-\\x{16AFF}\\x{16B46}-\\x{16B62}\\x{16B78}-\\x{16B7C}\\x{16B90}-\\x{16E3F}\\x{16E80}-\\x{16E96}\\x{16E9B}-\\x{16EFF}\\x{16F4B}-\\x{16F4E}\\x{16F88}-\\x{16F8E}\\x{16FA0}-\\x{16FDF}\\x{16FE5}-\\x{16FEF}\\x{16FF2}-\\x{16FFF}\\x{187F8}-\\x{187FF}\\x{18CD6}-\\x{18CFF}\\x{18D09}-\\x{1AFEF}\\x{1AFF4}\\x{1AFFC}\\x{1AFFF}\\x{1B123}-\\x{1B131}\\x{1B133}-\\x{1B14F}\\x{1B153}-\\x{1B154}\\x{1B156}-\\x{1B163}\\x{1B168}-\\x{1B16F}\\x{1B2FC}-\\x{1BBFF}\\x{1BC6B}-\\x{1BC6F}\\x{1BC7D}-\\x{1BC7F}\\x{1BC89}-\\x{1BC8F}\\x{1BC9A}-\\x{1BC9B}\\x{1BCA4}-\\x{1CEFF}\\x{1CF2E}-\\x{1CF2F}\\x{1CF47}-\\x{1CF4F}\\x{1CFC4}-\\x{1CFFF}\\x{1D0F6}-\\x{1D0FF}\\x{1D127}-\\x{1D128}\\x{1D1EB}-\\x{1D1FF}\\x{1D246}-\\x{1D2FF}\\x{1D357}-\\x{1D3FF}\\x{1D455}\\x{1D49D}\\x{1D4A0}-\\x{1D4A1}\\x{1D4A3}-\\x{1D4A4}\\x{1D4A7}-\\x{1D4A8}\\x{1D4AD}\\x{1D4BA}\\x{1D4BC}\\x{1D4C4}\\x{1D506}\\x{1D50B}-\\x{1D50C}\\x{1D515}\\x{1D51D}\\x{1D53A}\\x{1D53F}\\x{1D545}\\x{1D547}-\\x{1D549}\\x{1D551}\\x{1D6A6}-\\x{1D6A7}\\x{1D7CC}-\\x{1D7FF}\\x{1DA8C}-\\x{1DA9A}\\x{1DAA0}\\x{1DAB0}-\\x{1DEFF}\\x{1DF1F}-\\x{1DF24}\\x{1DF2B}-\\x{1DFFF}\\x{1E007}\\x{1E019}-\\x{1E01A}\\x{1E022}\\x{1E025}\\x{1E02B}-\\x{1E02F}\\x{1E06E}-\\x{1E08E}\\x{1E090}-\\x{1E0FF}\\x{1E12D}-\\x{1E12F}\\x{1E13E}-\\x{1E14D}\\x{1E150}-\\x{1E28F}\\x{1E2AF}-\\x{1E2BF}\\x{1E2F0}-\\x{1E2FE}\\x{1E300}-\\x{1E4CF}\\x{1E4F0}-\\x{1E7DF}\\x{1E7E7}\\x{1E7EC}\\x{1E7EF}\\x{1E7FF}\\x{1E8C5}-\\x{1E8CF}\\x{1E8D7}-\\x{1E8FF}\\x{1E94C}-\\x{1E95D}\\x{1E960}-\\x{1ECAB}\\x{1ECAD}-\\x{1ECAF}\\x{1ECB1}-\\x{1ED2D}\\x{1ED2F}-\\x{1EDFF}\\x{1EE04}\\x{1EE20}\\x{1EE23}\\x{1EE25}-\\x{1EE26}\\x{1EE28}\\x{1EE33}\\x{1EE38}\\x{1EE3A}\\x{1EE3C}-\\x{1EE41}\\x{1EE43}-\\x{1EE46}\\x{1EE48}\\x{1EE4A}\\x{1EE4C}\\x{1EE50}\\x{1EE53}\\x{1EE55}-\\x{1EE56}\\x{1EE58}\\x{1EE5A}\\x{1EE5C}\\x{1EE5E}\\x{1EE60}\\x{1EE63}\\x{1EE65}-\\x{1EE66}\\x{1EE6B}\\x{1EE73}\\x{1EE78}\\x{1EE7D}\\x{1EE7F}\\x{1EE8A}\\x{1EE9C}-\\x{1EEA0}\\x{1EEA4}\\x{1EEAA}\\x{1EEBC}-\\x{1EEEF}\\x{1EEF2}-\\x{1EFFF}\\x{1F02C}-\\x{1F02F}\\x{1F094}-\\x{1F09F}\\x{1F0AF}-\\x{1F0B0}\\x{1F0C0}\\x{1F0D0}\\x{1F0F6}-\\x{1F10C}\\x{1F1AE}-\\x{1F1E5}\\x{1F203}-\\x{1F20F}\\x{1F23C}-\\x{1F23F}\\x{1F249}-\\x{1F24F}\\x{1F252}-\\x{1F25F}\\x{1F266}-\\x{1F2FF}\\x{1F6D8}-\\x{1F6DB}\\x{1F6ED}-\\x{1F6EF}\\x{1F6FD}-\\x{1F6FF}\\x{1F777}-\\x{1F77A}\\x{1F7DA}-\\x{1F7DF}\\x{1F7EC}-\\x{1F7EF}\\x{1F7F1}-\\x{1F7FF}\\x{1F80C}-\\x{1F80F}\\x{1F848}-\\x{1F84F}\\x{1F85A}-\\x{1F85F}\\x{1F888}-\\x{1F88F}\\x{1F8AE}-\\x{1F8AF}\\x{1F8B2}-\\x{1F8FF}\\x{1FA54}-\\x{1FA5F}\\x{1FA6E}-\\x{1FA6F}\\x{1FA7D}-\\x{1FA7F}\\x{1FA89}-\\x{1FA8F}\\x{1FABE}\\x{1FAC6}-\\x{1FACD}\\x{1FADC}-\\x{1FADF}\\x{1FAE9}-\\x{1FAEF}\\x{1FAF9}-\\x{1FAFF}\\x{1FB93}\\x{1FBCB}-\\x{1FFFF}\\x{2A6E0}-\\x{2A6FF}\\x{2B73A}-\\x{2B73F}\\x{2B81E}-\\x{2B81F}\\x{2CEA2}-\\x{2CEAF}\\x{2EBE1}-\\x{2EBEF}\\x{2EE5E}-\\x{2F7FF}\\x{2FA1E}-\\x{2FFFF}\\x{3134B}-\\x{3134F}\\x{323B0}-\\x{E0000}\\x{E0002}-\\x{E001F}\\x{E0080}-\\x{E00FF}\\x{E01F0}-\\x{EFFFF}\\x{FFFFE}-\\x{FFFFF}\\x{10FFFE}-\\x{10FFFF}].*');
+  }
+  function membershipDelta(before, after, t, c, hash) {
+   return newTeacher(t,hash)
+    && ((before == null && t.source == 'listener' && initialParent(after,1))
+     || (before != null && before.revealed == false
+      && ((before.teacherCount == 0 && t.source == 'listener' && initialParent(after,1))
+       || (initialParent(before,1) && freshReveal(after) && skeleton(after,hash,c,'[^ \\p{Cc}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}\\x{061C}\\x{200E}\\x{200F}\\x{202A}-\\x{202E}\\x{2066}-\\x{2069}]+') && primaryScalars(after.canonical))))
+     || (before != null && before.revealed == true && revealedParent(after) && after.teacherCount == before.teacherCount + 1
+      && after.diff(before).affectedKeys().hasOnly(['teacherCount','trusted'])));
+  }
+  function parentCommit(hash, before) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let t = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   return hash.matches('[0-9A-F]{64}') && contribution(c,s,u,'commit','templates/'+hash+'/teachers/'+id)
+    && !exists(/databases/$(database)/documents/templates/$(hash)/teachers/$(id))
+    && t != null && membershipDelta(before,request.resource.data,t.data,c.data,hash);
+  }
+  function teacherCommit(hash,uid) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let existsParent = exists(/databases/$(database)/documents/templates/$(hash));
+   let after = getAfter(/databases/$(database)/documents/templates/$(hash));
+   return uid == id && hash.matches('[0-9A-F]{64}') && contribution(c,s,u,'commit','templates/'+hash+'/teachers/'+uid)
+    && after != null && newTeacher(request.resource.data,hash)
+    && ((!existsParent && request.resource.data.source == 'listener' && initialParent(after.data,1))
+      || (existsParent && existingTeacherCommit(hash,after.data)));
+  }
+  function existingTeacherCommit(hash,after) {
+   let before = get(/databases/$(database)/documents/templates/$(hash)).data;
+   return (before.revealed == false
+     && ((before.teacherCount == 0 && request.resource.data.source == 'listener' && initialParent(after,1))
+      || (initialParent(before,1) && freshReveal(after))))
+    || (before.revealed == true && revealedParent(after) && after.teacherCount == before.teacherCount + 1
+      && after.diff(before).affectedKeys().hasOnly(['teacherCount','trusted']));
+  }
+  function supportIncrement(before, after, key, count) {
+   return after is map && after.size() <= 32 && after.diff(before).affectedKeys().hasOnly([key])
+    && after.get(key,0) is int && after.get(key,0) == before.get(key,0) + 1 && after[key] <= count;
+  }
+  function removeSupport(before,after,key) {
+   return after is map && after.diff(before).affectedKeys().hasOnly([key])
+    && ((before.get(key,0) == 1 && after.size() == before.size() - 1 && !(key in after))
+     || (before.get(key,0) > 1 && after.get(key,0) is int && after[key] == before[key] - 1));
+  }
+  function withdrawnType(before,after,t) {
+   return (t.typeVote == null && after.get('typeSupport',null) == before.typeSupport)
+    || (t.typeVote != null && removeSupport(before.typeSupport,after.get('typeSupport',null),t.typeVote.digest));
+  }
+  function withdrawnSender(before,after,t) {
+   return (t.senderVote == null && after.get('senderSupport',null) == before.senderSupport && after.get('senderPlans',null) == before.senderPlans)
+    || (t.senderVote != null && withdrawnPair(before,after,senderPair(t.senderVote.key,t.senderVote.plan.readingDigest)));
+  }
+  function withdrawnPair(before,after,pair) {
+   return removeSupport(before.senderSupport,after.get('senderSupport',null),pair)
+    && after.get('senderPlans',null) is map && after.senderPlans.diff(before.senderPlans).affectedKeys().hasOnly([pair])
+    && ((before.senderSupport[pair] == 1 && after.senderPlans.size() == before.senderPlans.size() - 1 && !(pair in after.senderPlans))
+     || (before.senderSupport[pair] > 1 && after.senderPlans == before.senderPlans));
+  }
+  function withdrawDelta(before,after,t,v) {
+   return t.withdrawn == false && v.get('withdrawn',false) == true && v.get('withdrawnAt',null) == request.time
+    && v.diff(t).affectedKeys().hasOnly(['withdrawn','withdrawnAt'])
+    && after.get('teacherCount',null) is int && after.teacherCount == before.teacherCount - 1 && after.teacherCount >= 0
+    && after.get('trusted',null) == (after.get('revealed',false) && after.teacherCount >= 2)
+    && ((before.revealed == false && initialParent(after,after.teacherCount))
+     || (before.revealed == true && after.diff(before).affectedKeys().hasOnly(['teacherCount','trusted','typeSupport','senderSupport','senderPlans'])
+      && withdrawnType(before,after,t) && withdrawnSender(before,after,t)));
+  }
+  function parentWithdrawal(hash) {
+   let id = member();
+   let t = get(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   let v = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   return t != null && v != null && withdrawDelta(resource.data,request.resource.data,t.data,v.data);
+  }
+  function teacherWithdrawal(hash) {
+   let p = get(/databases/$(database)/documents/templates/$(hash));
+   let q = getAfter(/databases/$(database)/documents/templates/$(hash));
+   return p != null && q != null && withdrawDelta(p.data,q.data,resource.data,request.resource.data);
+  }
+  function typeDelta(p,q,t,v,c) {
+   return p.revealed && !t.withdrawn && t.typeVote == null && v.get('typeVote',null) != null
+    && v.diff(t).affectedKeys().hasOnly(['typeVote']) && typingValid(v.typeVote,p.anchors.size(),c)
+    && q.diff(p).affectedKeys().hasOnly(['typeSupport','typing'])
+    && supportIncrement(p.typeSupport,q.get('typeSupport',null),v.typeVote.digest,p.teacherCount)
+    && ((p.typing != null && q.get('typing',false) == p.typing)
+     || (p.typing == null && (q.get('typing',false) == null || q.get('typing',false) == v.typeVote
+      && q.typeSupport[v.typeVote.digest] >= 2 && q.typeSupport[v.typeVote.digest] * 2 > p.teacherCount)));
+  }
+  function senderDelta(p,q,t,v,r) {
+   let vote = v.senderVote;
+   let plan = vote.plan;
+   let key = vote.get('key',null);
+   let pair = key is string ? senderPair(key,plan.readingDigest) : '';
+   let typing = p.get('typing',null);
+   let beforePlans = p.get('senderPlans',null);
+   let afterPlans = q.get('senderPlans',null);
+   return p.revealed && p.trusted && typing != null && !t.withdrawn && t.source == 'listener'
+    && t.typeVote != null && t.typeVote == typing && p.typeSupport.get(typing.digest,0) >= 2
+    && t.senderVote == null && vote is map && vote.keys().hasAll(['key','plan']) && vote.keys().hasOnly(['key','plan'])
+    && v.diff(t).affectedKeys().hasOnly(['senderVote']) && senderKey(key)
+    && r != null && r.data.status == 'confirmed' && r.data.digest == plan.get('readingDigest','')
+    && plan == {'readingDigest':r.data.digest,'typingDigest':typing.digest,'kind':r.data.payload.kind,'effect':r.data.payload.effect,'feeMode':r.data.payload.feeMode}
+    && r.data.payload.typingDigest == typing.digest
+    && q.diff(p).affectedKeys().hasOnly(['senderSupport','senderPlans'])
+    && supportIncrement(p.senderSupport,q.get('senderSupport',null),pair,p.teacherCount)
+    && afterPlans is map
+    && afterPlans.keys() == q.senderSupport.keys()
+    && afterPlans.diff(beforePlans).affectedKeys().hasOnly([pair])
+    && afterPlans[pair] == plan;
+  }
+  function ballotDelta(p,q,t,v,c,action,hash) {
+   return (action == 'type' && typeDelta(p,q,t,v,c))
+    || (action == 'sender' && v.get('senderVote',null) is map && v.senderVote.get('plan',null) is map
+      && v.senderVote.plan.get('readingDigest',null) is string && v.senderVote.plan.readingDigest.matches('[0-9A-F]{64}')
+      && senderDelta(p,q,t,v,getAfter(/databases/$(database)/documents/readings/$(hash)/confirmed/$(v.senderVote.plan.readingDigest))));
+  }
+  function parentBallot(hash, action) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let t = get(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   let v = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   return c != null && s != null && u != null && t != null && v != null
+    && contribution(c,s,u,action,'templates/'+hash+'/teachers/'+id)
+    && ballotDelta(resource.data,request.resource.data,t.data,v.data,c.data,action,hash);
+  }
+  function teacherBallot(hash, action) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let p = get(/databases/$(database)/documents/templates/$(hash));
+   let q = getAfter(/databases/$(database)/documents/templates/$(hash));
+   return c != null && s != null && u != null && p != null && q != null
+    && contribution(c,s,u,action,'templates/'+hash+'/teachers/'+id)
+    && ballotDelta(p.data,q.data,resource.data,request.resource.data,c.data,action,hash);
+  }
+  function lock(hash) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let t = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   let p = resource.data;
+   let q = request.resource.data;
+   return contribution(c,s,u,'lock','templates/'+hash) && t != null && !t.data.withdrawn
+    && p.revealed && p.typing == null && q.typing != null && t.data.typeVote == q.typing
+    && q.typing.get('digest',null) is string
+    && p.typeSupport.get(q.typing.digest,0) >= 2 && p.typeSupport[q.typing.digest] * 2 > p.teacherCount && typingValid(q.typing,p.anchors.size(),c.data)
+    && q.diff(p).affectedKeys().hasOnly(['typing']);
+  }
+  function candidate(senderHash, candidateHash, typingDigest) {
+   let id = member();
+   let s = get(/databases/$(database)/documents/settings/security);
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let enrolment = getAfter(/databases/$(database)/documents/senderGroups/$(senderHash)/teachers/$(id));
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   return !(null in [s,c,enrolment,u])
+    && security(s.data) && contracts(c.data)
+    && usageBound(u.data, 'candidate', 'senderGroups/' + senderHash + '/candidates/' + candidateHash + '/typings/' + typingDigest)
+    && candidateData(request.resource.data, senderHash, candidateHash, c.data, enrolment.data, id, u.data.tagSalt)
+    && request.resource.data.typing.digest == typingDigest;
+  }
+  function candidateData(d, senderHash, candidateHash, c, enrolment, id, salt) {
+   let names = c.verifiedSenderNames.get(enrolment.senderKey, []);
+   return enrolment.withdrawn == false && enrolment.senderHash == senderHash
+    && senderHash.matches('[0-9A-F]{64}')
+    && hashing.sha256('MARRA-SENDER-A' + c.rs + enrolment.senderKey).toHexString() == senderHash
+    && d.size() == 8 && d.diff({'senderHash':senderHash,'candidateHash':candidateHash,'status':'restricted','createdAt':request.time})
+      .affectedKeys().hasOnly('canonical anchors typing creatorTag'.split(' '))
+    && d.creatorTag == hashing.sha256(['MARRA-BEHAVIOUR-B',senderHash,candidateHash,id,salt].join('\u001e')).toHexString()
+    && validNames(names, c.us) && skeleton(d, candidateHash, c, closedLiteralAlternation(names))
+    && typingValid(d.typing, d.anchors.size(), c);
+  }
+  function practice(sessionId, hash) {
+   let id = member();
+   let d = request.resource.data;
+   let s = get(/databases/$(database)/documents/settings/security);
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let owner = getAfter(/databases/$(database)/documents/practice/$(sessionId));
+   return s != null && c != null && u != null && security(s.data) && contracts(c.data) && sessionId.matches('[A-Za-z0-9_-]{22}')
+    && owner != null && owner.data.ownerMember == id
+    && usageBound(u.data, 'practice', 'practice/' + sessionId + '/templates/' + hash)
+    && d.keys().hasOnly(['canonical','anchors','practice','createdAt'])
+    && d.keys().hasAll(['canonical','anchors','practice','createdAt'])
+    && d.practice == true && d.createdAt == request.time
+    && skeleton(d, hash, c.data, closedLiteralAlternation(['Marra Practice Bank','Kite Practice Bank','Cedar Practice Bank']))
+    && d.anchors[0].matches('(Marra Practice Bank|Kite Practice Bank|Cedar Practice Bank) .*');
+  }
+  function practiceOwner(sessionId) {
+   let id = member();
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let s = get(/databases/$(database)/documents/settings/security);
+   return sessionId.matches('[A-Za-z0-9_-]{22}') && request.resource.data == {'ownerMember':id}
+    && s != null && security(s.data)
+    && u != null && u.data.action == 'practice' && u.data.updatedAt == request.time
+    && u.data.target.matches('practice/' + sessionId + '/templates/[0-9A-F]{64}');
+  }
+  function publicReady(p) {
+   return p.get('revealed',false) == true && p.get('trusted',false) == true && p.get('teacherCount',0) >= 2
+    && p.get('typing',null) is map && p.get('typeSupport',null) is map
+    && p.typeSupport.get(p.typing.get('digest',''),0) >= 2;
+  }
+  function templateGet(hash) {
+   return resource.data.revealed == false || resource.data.trusted == true
+    || (contributor() && get(/databases/$(database)/documents/templates/$(hash)/teachers/$(member())) != null);
+  }
+  function confirmedRead(hash) {
+   let p = get(/databases/$(database)/documents/templates/$(hash));
+   return p != null && publicReady(p.data);
+  }
+  function proposalGet(hash, proposerTag) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let t = get(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   let u = get(/databases/$(database)/documents/usage/$(id));
+   return c != null && t != null && u != null && contracts(c.data) && proposerTag == tag(hash,id,u.data.tagSalt)
+    && t.data.get('hash','') == hash && t.data.get('withdrawn',true) == false;
+  }
+  function privateCommitment(hash,digest,c,action,target,id,u) {
+   let m = get(/databases/$(database)/documents/models/$(c.modelKey));
+   let parent = getAfter(/databases/$(database)/documents/templates/$(hash));
+   let teacher = getAfter(/databases/$(database)/documents/templates/$(hash)/teachers/$(id));
+   return !(null in [m,parent,teacher,u]) && model(m.data) && ready(parent.data,teacher.data,hash)
+    && !exists(/databases/$(database)/documents/readings/$(hash)/confirmed/$(digest))
+    && !exists(/databases/$(database)/documents/readings/$(hash)/banned/$(digest))
+    && usageBound(u.data,action,target);
+  }
+  function proposal(hash, proposerTag) {
+   let id = member();
+   let d = request.resource.data;
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   return c != null && s != null && u != null && contracts(c.data) && security(s.data)
+    && d == {'status':'pending','digest':d.get('digest',''),'proposerTag':proposerTag,'createdAt':request.time,'confirmation':null}
+    && d.digest is string && d.digest.matches('[0-9A-F]{64}') && proposerTag == tag(hash,id,u.data.tagSalt)
+    && privateCommitment(hash,d.digest,c.data,'reading-propose','readings/'+hash+'/proposals/'+proposerTag,id,u);
+  }
+  function blind(hash, uid) {
+   let id = member();
+   let d = request.resource.data;
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   return uid == id && c != null && s != null && u != null && contracts(c.data) && security(s.data)
+    && d == {'digest':d.get('digest',''),'accountTag':tag(hash,id,u.data.tagSalt),'createdAt':request.time}
+    && d.digest is string && d.digest.matches('[0-9A-F]{64}')
+    && privateCommitment(hash,d.digest,c.data,'reading-blind','readings/'+hash+'/confirmations/'+uid,id,u);
+  }
+  function proposalTag(hash, proposerTag) {
+   let id = member();
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let p = getAfter(/databases/$(database)/documents/readings/$(hash)/proposals/$(proposerTag));
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   return !(null in [c,p,u]) && contracts(c.data) && proposerTag == tag(hash,id,u.data.tagSalt)
+    && request.resource.data == {'createdAt':request.time}
+    && [p.data.get('proposerTag',''),p.data.get('createdAt',null)] == [proposerTag,request.time]
+    && usageBound(u.data,'reading-propose','readings/'+hash+'/proposals/'+proposerTag);
+  }
+  function enrol(senderHash, uid) {
+   let id = member();
+   let d = request.resource.data;
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   return uid == id && contribution(c,s,u,'enrol','senderGroups/'+senderHash+'/teachers/'+uid)
+    && d == {'senderKey':d.get('senderKey',''),'senderHash':senderHash,'createdAt':request.time,'withdrawn':false}
+    && senderKey(d.senderKey) && senderHash.matches('[0-9A-F]{64}')
+    && hashing.sha256('MARRA-SENDER-A'+c.data.rs+d.senderKey).toHexString() == senderHash;
+  }
+  function candidateGet(senderHash) {
+   let id = member();
+   let t = get(/databases/$(database)/documents/senderGroups/$(senderHash)/teachers/$(id));
+   return t != null && t.data.get('senderHash','') == senderHash && t.data.get('withdrawn',true) == false;
+  }
+  function behaviour(senderHash,candidateHash,typingDigest,uid) {
+   let id = member();
+   let d = request.resource.data;
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   let s = get(/databases/$(database)/documents/settings/security);
+   let u = getAfter(/databases/$(database)/documents/usage/$(id));
+   let t = getAfter(/databases/$(database)/documents/senderGroups/$(senderHash)/teachers/$(uid));
+   let candidate = get(/databases/$(database)/documents/senderGroups/$(senderHash)/candidates/$(candidateHash)/typings/$(typingDigest));
+   return uid == id && t != null && candidate != null
+    && contribution(c,s,u,'behaviour','senderGroups/'+senderHash+'/candidates/'+candidateHash+'/typings/'+typingDigest+'/confirmations/'+uid)
+    && t.data.get('senderHash','') == senderHash && t.data.get('withdrawn',true) == false
+    && d == {'candidateHash':candidateHash,'senderHash':senderHash,'typingDigest':typingDigest,
+     'accountTag':hashing.sha256(['MARRA-BEHAVIOUR-B',senderHash,candidateHash,uid,u.data.tagSalt].join('\u001e')).toHexString(),
+     'passed':true,'checkedSamples':d.get('checkedSamples',0),'createdAt':request.time}
+    && d.checkedSamples is int && d.checkedSamples >= 4 && d.checkedSamples <= 16
+    && d.accountTag != candidate.data.creatorTag;
+  }
+  function usageTarget(action,target,uid) {
+   return action in ['commit','type','sender']
+    ? target.matches('templates/[0-9A-F]{64}/teachers/[^/]+') && target.split('/')[3] == uid
+    : action == 'lock' ? target.matches('templates/[0-9A-F]{64}')
+    : action == 'reading-propose' ? target.matches('readings/[0-9A-F]{64}/proposals/[0-9A-F]{64}')
+    : action == 'reading-blind' ? target.matches('readings/[0-9A-F]{64}/confirmations/[^/]+') && target.split('/')[3] == uid
+    : action == 'reading-confirm' ? target.matches('readings/[0-9A-F]{64}/confirmed/[0-9A-F]{64}')
+    : action == 'enrol' ? target.matches('senderGroups/[0-9A-F]{64}/teachers/[^/]+') && target.split('/')[3] == uid
+    : action == 'candidate' ? target.matches('senderGroups/[0-9A-F]{64}/candidates/[0-9A-F]{64}/typings/[0-9A-F]{64}')
+    : action == 'behaviour' ? target.matches('senderGroups/[0-9A-F]{64}/candidates/[0-9A-F]{64}/typings/[0-9A-F]{64}/confirmations/[^/]+') && target.split('/')[7] == uid
+    : action == 'practice' && target.matches('practice/[A-Za-z0-9_-]{22}/templates/[0-9A-F]{64}');
+  }
+  function readingUsage() {
+   let s = get(/databases/$(database)/documents/settings/security);
+   let c = get(/databases/$(database)/documents/settings/contracts);
+   return s != null && c != null && security(s.data) && readingContracts(c.data)
+    && readingModel(get(/databases/$(database)/documents/models/$(c.data.modelKey)));
+  }
+  function readingModel(m) {
+   return m != null && model(m.data);
+  }
+  function validUsage(uid) {
+   let id = member();
+   let d = request.resource.data;
+   return uid == id
+    && d.keys().hasAll(['used','updatedAt','action','target','tagSalt']) && d.keys().hasOnly(['used','updatedAt','action','target','tagSalt'])
+    && d.used is int && d.used >= 1 && d.used <= 256 && d.updatedAt == request.time
+    && d.target is string && d.target.toUtf8().size() <= 1024 && usageTarget(d.action,d.target,uid)
+    && (d.action != 'reading-confirm' || readingUsage());
+  }
+  function parentUpdate(hash) {
+   let p = resource.data;
+   let q = request.resource.data;
+   let count = q.get('teacherCount',-1);
+   let changes = q.diff(p).affectedKeys();
+   return count is int && (count == p.teacherCount
+    ? (changes.hasAny(['senderSupport'])
+     ? q.get('senderSupport',null) is map && q.senderSupport.size() > 0
+      && q.get('senderSupport',null) != p.get('senderSupport',null)
+      && changes.hasOnly(['senderSupport','senderPlans']) && parentBallot(hash,'sender')
+     : changes.hasAny(['typeSupport'])
+     ? q.get('typeSupport',null) is map && q.typeSupport.size() > 0
+      && q.get('typeSupport',null) != p.get('typeSupport',null)
+      && changes.hasOnly(['typeSupport','typing']) && parentBallot(hash,'type')
+     : q.get('typing',null) is map && p.get('typing',null) == null && q.get('typing',null) != null
+      && changes.hasOnly(['typing']) && lock(hash))
+    : count == p.teacherCount + 1 ? parentCommit(hash,p)
+    : (q.get('revealed',false) == true || count == 0) && count == p.teacherCount - 1 && parentWithdrawal(hash));
+  }
+
+  match /templates/{hash} {
+   allow get: if reader() && hash.matches('[0-9A-F]{64}') && resource != null && templateGet(hash) /* PAD_TEMPLATE_GET */;
+   allow list: if reader() && boundedQuery() && resource.data.get('revealed',false) == true && resource.data.get('trusted',false) == true /* PAD_TEMPLATE_LIST */;
+   allow create: if contributor() && parentCommit(hash,null) /* PAD_PARENT_CREATE */;
+   allow update: if contributor() && resource != null && parentUpdate(hash) /* PAD_PARENT_UPDATE */;
+  }
+  match /templates/{hash}/teachers/{uid} {
+   allow get: if contributor() && uid == member() /* PAD_TEACHER_GET */;
+   allow create: if contributor() && teacherCommit(hash,uid) /* PAD_TEACHER_CREATE */;
+   allow update: if request.resource.data.get('typeVote',null) != null
+    && resource != null && resource.data.typeVote == null
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['typeVote'])
+    && contributor() && uid == member() && teacherBallot(hash,'type') /* PAD_TEACHER_TYPE */;
+   allow update: if request.resource.data.get('senderVote',null) != null
+    && resource != null && resource.data.senderVote == null
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['senderVote'])
+    && contributor() && uid == member() && teacherBallot(hash,'sender') /* PAD_TEACHER_SENDER */;
+   allow update: if request.resource.data.get('withdrawn',false) == true
+    && contributor() && uid == member() && teacherWithdrawal(hash) /* PAD_TEACHER_WITHDRAW */;
+  }
+  match /readings/{hash}/proposals/{proposerTag} {
+   allow get: if contributor() && proposalGet(hash,proposerTag) /* PAD_PROPOSAL_GET */;
+   allow create: if contributor() && hash.matches('[0-9A-F]{64}') && proposal(hash,proposerTag) /* PAD_PROPOSAL_CREATE */;
+  }
+  match /readings/{hash}/confirmations/{uid} {
+   allow get: if contributor() && uid == member() /* PAD_BLIND_GET */;
+   allow create: if contributor() && hash.matches('[0-9A-F]{64}') && blind(hash,uid) /* PAD_BLIND_CREATE */;
+  }
+  match /readings/{hash}/proposalTags/{proposerTag} {
+   allow get: if contributor() && hash.matches('[0-9A-F]{64}') /* PAD_TAG_GET */;
+   allow list: if contributor() && hash.matches('[0-9A-F]{64}') && boundedQuery() /* PAD_TAG_LIST */;
+   allow create: if contributor() && hash.matches('[0-9A-F]{64}') && proposalTag(hash,proposerTag) /* PAD_TAG_CREATE */;
+  }
+  match /readings/{hash}/confirmed/{digest} {
+   allow get: if reader() && confirmedRead(hash) /* PAD_CONFIRMED_GET */;
+   allow list: if reader() && boundedQuery() && resource.data.get('status','') == 'confirmed' && confirmedRead(hash) /* PAD_CONFIRMED_LIST */;
+   allow create: if contributor() && request.resource.data.get('proposerTag',null) is string
+    && request.resource.data.proposerTag.matches('[0-9A-F]{64}')
+    && reveal(hash,digest) /* PAD_CONFIRMED_CREATE */;
+  }
+  match /usage/{uid} {
+   allow get: if contributor() && uid == member() /* PAD_USAGE_GET */;
+   allow create: if contributor() && validUsage(uid) && request.resource.data.used == 1
+    && request.resource.data.tagSalt is string && request.resource.data.tagSalt.matches('[0-9A-F]{64}') /* PAD_USAGE_CREATE */;
+   allow update: if contributor() && validUsage(uid) && resource.data.used is int && request.resource.data.used == resource.data.used + 1
+    && request.resource.data.tagSalt == resource.data.tagSalt /* PAD_USAGE_UPDATE */;
+  }
+  match /senderGroups/{senderHash}/teachers/{uid} {
+   allow get: if contributor() && uid == member() /* PAD_ENROL_GET */;
+   allow create: if contributor() && enrol(senderHash,uid) /* PAD_ENROL_CREATE */;
+   allow update: if contributor() && uid == member() && resource.data.withdrawn == false
+    && request.resource.data.withdrawn == true && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['withdrawn']) /* PAD_ENROL_WITHDRAW */;
+  }
+  match /senderGroups/{senderHash}/candidates/{candidateHash}/typings/{typingDigest} {
+   allow get: if contributor() && candidateGet(senderHash) /* PAD_CANDIDATE_GET */;
+   allow create: if contributor() && candidate(senderHash,candidateHash,typingDigest) /* PAD_CANDIDATE */;
+  }
+  match /senderGroups/{senderHash}/candidates/{candidateHash}/typings/{typingDigest}/confirmations/{uid} {
+   allow get: if contributor() && uid == member() /* PAD_BEHAVIOUR_GET */;
+   allow create: if contributor() && behaviour(senderHash,candidateHash,typingDigest,uid) /* PAD_BEHAVIOUR_CREATE */;
+  }
+  match /practice/{sessionId} {
+   allow get: if contributor() && resource != null && resource.data.ownerMember == member() /* PAD_PRACTICE_OWNER_GET */;
+   allow create: if contributor() && practiceOwner(sessionId) /* PAD_PRACTICE_OWNER_CREATE */;
+  }
+  match /practice/{sessionId}/templates/{hash} {
+   allow get: if reader() && sessionId.matches('[A-Za-z0-9_-]{22}') /* PAD_PRACTICE_GET */;
+   allow list: if reader() && sessionId.matches('[A-Za-z0-9_-]{22}') && boundedQuery() /* PAD_PRACTICE_LIST */;
+   allow create: if contributor() && practice(sessionId,hash) /* PAD_PRACTICE */;
+  }
+  match /settings/security { allow get: if reader() /* PAD_SECURITY_GET */; }
+  match /settings/contracts { allow get: if reader() /* PAD_CONTRACTS_GET */; }
+  match /models/{modelKey} { allow get: if reader() /* PAD_MODEL_GET */; }
+  match /tariffs/{tariffId} { allow get: if reader() /* PAD_TARIFF_GET */; }
+  match /phrasebooks/{version}/languages/{lang} { allow get: if reader() /* PAD_PHRASEBOOK_GET */; }
+  match /audio/{lang}/clips/{clipId} { allow get: if reader() /* PAD_AUDIO_GET */; }
+  match /{document=**} { allow read, write: if false; }
+ }
+}

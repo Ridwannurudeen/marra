@@ -1,0 +1,1329 @@
+{
+    "schemaVersion": 3,
+    "synthetic": true,
+    "mode": "STABLE",
+    "requestedInferenceMode": "ONLY_ON_DEVICE",
+    "cloudEnabled": false,
+    "source": "app:com.android.shell",
+    "projectId": "marra-dev-r80",
+    "startedAt": "2026-11-24T14:31:58.247010Z",
+    "finishedAt": "2026-11-24T14:36:08.339224Z",
+    "outcome": "completed",
+    "fixtureSha256": "459ab2c6fcdd80ea2018de3a863d7679a90b799416a3d9de6bfa240c373330f9",
+    "teachingPath": "TeachingService.preparePublic -> NanoTeacher.complete -> FirebaseNanoSdk",
+    "device": {
+        "serial": "redacted",
+        "model": "Pixel 10 Pro XL",
+        "api": 37,
+        "package": "xyz.marra.android",
+        "versionName": "0.1.0",
+        "versionCode": 1
+    },
+    "casePacingMs": 5000,
+    "plannedSets": 6,
+    "completedSets": 6,
+    "requiredPassedSets": 5,
+    "passedSets": 0,
+    "failedSets": 6,
+    "setsRetainingPersonalValues": 0,
+    "generationCalls": 53,
+    "fallbackCalls": 22,
+    "inferenceSources": {
+        "ON_DEVICE": 51,
+        "unresolved": 2
+    },
+    "actualModels": [
+        "nano-v4-full"
+    ],
+    "allSuccessfulCallsOnDevice": true,
+    "allSetsForeground": true,
+    "pass": false,
+    "sets": [
+        {
+            "setId": "kopa-debit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 22171.774158,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5383.795265,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3278.568935,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3503.02279,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3536.781852,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3954.238649,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 516.838959,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 523.011276,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 2,
+            "fallbackCalls": 2
+        },
+        {
+            "setId": "kopa-credit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 21530.013584,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5369.767347,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3678.844742,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3296.762138,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3411.723961,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3422.953492,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 464.979975,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 501.637188,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 2,
+            "fallbackCalls": 2
+        },
+        {
+            "setId": "vezqari-debit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 27461.962469,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5930.758937,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4376.942217,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4056.706853,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3834.611539,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4025.904222,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 498.930443,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 505.890365,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 8,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 481.754636,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 9,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 481.06138,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 10,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 517.723984,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 6,
+                    "sessionId": 11,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 471.388256,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 11,
+            "discardedSessions": 11,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 6,
+            "fallbackCalls": 6
+        },
+        {
+            "setId": "vezqari-credit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 29420.710387,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8204.734147,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4086.973727,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5117.535238,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4000.900524,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3620.017034,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 540.755729,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 466.362188,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 8,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 498.285105,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 9,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 495.15513,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 10,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 413.940808,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 10,
+            "discardedSessions": 10,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 4,
+            "fallbackBlankCount": 5,
+            "fallbackCalls": 5
+        },
+        {
+            "setId": "qelvorie-credit-varying-personal",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 30521.781716,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8763.425137,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 6251.160916,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4049.067555,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3971.732165,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4037.991956,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 550.744167,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 485.781823,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 8,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 489.704974,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 8,
+            "discardedSessions": 8,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 3,
+            "fallbackCalls": 3
+        },
+        {
+            "setId": "qelvorie-credit",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 32809.26216,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8770.65834,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5801.484874,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3774.27542,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4211.221227,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 218.532786,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                        "reason": null,
+                        "stage": "EXTRACTION",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": 9,
+                        "aiCoreErrorCode": 9,
+                        "aiCoreErrorType": 2,
+                        "causes": [
+                            "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                            "com.google.mlkit.genai.common.GenAiException",
+                            "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                        ]
+                    },
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4087.601566,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 7,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 164.600781,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": 9,
+                        "aiCoreErrorCode": 9,
+                        "aiCoreErrorType": 2,
+                        "causes": [
+                            "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                            "com.google.mlkit.genai.common.GenAiException",
+                            "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                        ]
+                    },
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 8,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 564.139792,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 9,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 504.188595,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 10,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 500.069219,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 10,
+            "discardedSessions": 10,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 3,
+            "fallbackCalls": 4
+        }
+    ],
+    "interruptedAttempts": [],
+    "interruptions": [
+        {
+            "startedAtElapsedMs": 25209716,
+            "durationMs": 55204,
+            "recovered": true,
+            "topActivity": "Activity identity is not recorded by the teaching gate"
+        },
+        {
+            "startedAtElapsedMs": 25264981,
+            "durationMs": 1,
+            "recovered": true,
+            "topActivity": "topResumedActivity not observed during interruption"
+        }
+    ]
+}

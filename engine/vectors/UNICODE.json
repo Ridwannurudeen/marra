@@ -1,0 +1,120 @@
+{
+  "family": "UNICODE",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "UnicodeData.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/UnicodeData.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/UnicodeData.txt"
+          },
+          "expected": {
+            "byteLength": 1914200,
+            "hash": "2FC713E6A31A87C4850A37FE2CAFFA4218180FADB5DE86B43A143DDB4581FB86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PropList.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/PropList.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/PropList.txt"
+          },
+          "expected": {
+            "byteLength": 136397,
+            "hash": "05672956317B6296BC2EC3D6CEF1F6452B57FF4F2EFC6DC55B0A19277D5FCFD1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CaseFolding.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/CaseFolding.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/CaseFolding.txt"
+          },
+          "expected": {
+            "byteLength": 84870,
+            "hash": "4E55ACFDC32825A22E87670E9056A3BF94AD7C5400065778E9E10F8314372BCF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NormalizationTest.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/NormalizationTest.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/NormalizationTest.txt"
+          },
+          "expected": {
+            "byteLength": 2625136,
+            "hash": "871238E37E3BE0696EC2BD0891119A041B052DA1A84485EDA05A5438724B223E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CompositionExclusions.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/CompositionExclusions.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/CompositionExclusions.txt"
+          },
+          "expected": {
+            "byteLength": 8888,
+            "hash": "59D2D9E3DFDF0A999CF9DAE11D594F053631222679A2F5710315EA07F7FE82AF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DerivedNormalizationProps.txt",
+      "spec": "docs/SPEC-template.md#2.1",
+      "description": "Original Unicode 15.1.0 file bytes, without re-encoding",
+      "cases": [
+        {
+          "name": "upstream-file",
+          "operation": "unicodeFile",
+          "input": {
+            "path": "../unicode/15.1.0/DerivedNormalizationProps.txt",
+            "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/15.1.0/DerivedNormalizationProps.txt"
+          },
+          "expected": {
+            "byteLength": 1355530,
+            "hash": "8875DCCEE2BC1A7C1FE568A3B502A9E78C9E0495AFD96B6568B4294D0ED1F7E1"
+          }
+        }
+      ]
+    }
+  ]
+}

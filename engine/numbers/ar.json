@@ -1,0 +1,322 @@
+{
+  "version": "NUMBERS-A",
+  "language": "ar",
+  "demoProfile": "EGP_DOT",
+  "units": [
+    "صفر",
+    "واحد",
+    "اثنان",
+    "ثلاثة",
+    "أربعة",
+    "خمسة",
+    "ستة",
+    "سبعة",
+    "ثمانية",
+    "تسعة",
+    "عشرة",
+    "أحد عشر",
+    "اثنا عشر",
+    "ثلاثة عشر",
+    "أربعة عشر",
+    "خمسة عشر",
+    "ستة عشر",
+    "سبعة عشر",
+    "ثمانية عشر",
+    "تسعة عشر",
+    "عشرون",
+    "واحد وعشرون",
+    "اثنان وعشرون",
+    "ثلاثة وعشرون",
+    "أربعة وعشرون",
+    "خمسة وعشرون",
+    "ستة وعشرون",
+    "سبعة وعشرون",
+    "ثمانية وعشرون",
+    "تسعة وعشرون",
+    "ثلاثون",
+    "واحد وثلاثون",
+    "اثنان وثلاثون",
+    "ثلاثة وثلاثون",
+    "أربعة وثلاثون",
+    "خمسة وثلاثون",
+    "ستة وثلاثون",
+    "سبعة وثلاثون",
+    "ثمانية وثلاثون",
+    "تسعة وثلاثون",
+    "أربعون",
+    "واحد وأربعون",
+    "اثنان وأربعون",
+    "ثلاثة وأربعون",
+    "أربعة وأربعون",
+    "خمسة وأربعون",
+    "ستة وأربعون",
+    "سبعة وأربعون",
+    "ثمانية وأربعون",
+    "تسعة وأربعون",
+    "خمسون",
+    "واحد وخمسون",
+    "اثنان وخمسون",
+    "ثلاثة وخمسون",
+    "أربعة وخمسون",
+    "خمسة وخمسون",
+    "ستة وخمسون",
+    "سبعة وخمسون",
+    "ثمانية وخمسون",
+    "تسعة وخمسون",
+    "ستون",
+    "واحد وستون",
+    "اثنان وستون",
+    "ثلاثة وستون",
+    "أربعة وستون",
+    "خمسة وستون",
+    "ستة وستون",
+    "سبعة وستون",
+    "ثمانية وستون",
+    "تسعة وستون",
+    "سبعون",
+    "واحد وسبعون",
+    "اثنان وسبعون",
+    "ثلاثة وسبعون",
+    "أربعة وسبعون",
+    "خمسة وسبعون",
+    "ستة وسبعون",
+    "سبعة وسبعون",
+    "ثمانية وسبعون",
+    "تسعة وسبعون",
+    "ثمانون",
+    "واحد وثمانون",
+    "اثنان وثمانون",
+    "ثلاثة وثمانون",
+    "أربعة وثمانون",
+    "خمسة وثمانون",
+    "ستة وثمانون",
+    "سبعة وثمانون",
+    "ثمانية وثمانون",
+    "تسعة وثمانون",
+    "تسعون",
+    "واحد وتسعون",
+    "اثنان وتسعون",
+    "ثلاثة وتسعون",
+    "أربعة وتسعون",
+    "خمسة وتسعون",
+    "ستة وتسعون",
+    "سبعة وتسعون",
+    "ثمانية وتسعون",
+    "تسعة وتسعون"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "مليار",
+      "plural": "مليارات",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " و",
+      "coefficientTerminal": true,
+      "counted": {
+        "one": "مليار",
+        "two": "ملياران",
+        "singular": "مليار",
+        "plural": "مليارات",
+        "accusative": "مليارا"
+      }
+    },
+    {
+      "value": 1000000,
+      "singular": "مليون",
+      "plural": "ملايين",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " و",
+      "coefficientTerminal": true,
+      "counted": {
+        "one": "مليون",
+        "two": "مليونان",
+        "singular": "مليون",
+        "plural": "ملايين",
+        "accusative": "مليونا"
+      }
+    },
+    {
+      "value": 1000,
+      "singular": "ألف",
+      "plural": "آلاف",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " و",
+      "coefficientTerminal": true,
+      "counted": {
+        "one": "ألف",
+        "two": "ألفان",
+        "singular": "ألف",
+        "plural": "آلاف",
+        "accusative": "ألفا"
+      }
+    },
+    {
+      "value": 100,
+      "singular": "مائة",
+      "plural": "مائة",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " و",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "مائة",
+        "2": "مائتان",
+        "3": "ثلاثمائة",
+        "4": "أربعمائة",
+        "5": "خمسمائة",
+        "6": "ستمائة",
+        "7": "سبعمائة",
+        "8": "ثمانمائة",
+        "9": "تسعمائة"
+      }
+    }
+  ],
+  "counted": {
+    "modulus": 100,
+    "pluralFrom": 3,
+    "pluralTo": 10,
+    "accusativeFrom": 11,
+    "tailJoin": " و",
+    "constructEndings": [
+      [
+        "مائتان",
+        "مائتا"
+      ],
+      [
+        "ألفان",
+        "ألفا"
+      ],
+      [
+        "مليونان",
+        "مليونا"
+      ],
+      [
+        "ملياران",
+        "مليارا"
+      ],
+      [
+        "ألفا",
+        "ألف"
+      ],
+      [
+        "مليونا",
+        "مليون"
+      ],
+      [
+        "مليارا",
+        "مليار"
+      ]
+    ]
+  },
+  "amount": {
+    "join": " و",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "EGP": {
+      "major": [
+        "جنيه",
+        "جنيهات"
+      ],
+      "minor": [
+        "قرش",
+        "قروش"
+      ],
+      "majorCounts": {
+        "one": "جنيه واحد",
+        "two": "جنيهان",
+        "singular": "جنيه",
+        "plural": "جنيهات",
+        "accusative": "جنيها"
+      },
+      "minorCounts": {
+        "one": "قرش واحد",
+        "two": "قرشان",
+        "singular": "قرش",
+        "plural": "قروش",
+        "accusative": "قرشا"
+      }
+    },
+    "SAR": {
+      "major": [
+        "ريال سعودي",
+        "ريالات سعودية"
+      ],
+      "minor": [
+        "هللة",
+        "هللات"
+      ],
+      "majorCounts": {
+        "one": "ريال سعودي واحد",
+        "two": "ريالان سعوديان",
+        "singular": "ريال سعودي",
+        "plural": "ريالات سعودية",
+        "accusative": "ريالا سعوديا"
+      },
+      "minorCounts": {
+        "context": "halala-feminine",
+        "one": "هللة واحدة",
+        "two": "هللتان",
+        "singular": "هللة",
+        "plural": "هللات",
+        "accusative": "هللة"
+      }
+    }
+  },
+  "nativeQuestions": [
+    "Are nominative ألفان/مليونان/ملياران and construct ألفا/مليونا/مليارا, plus مائة and fused ثلاثمائة, the preferred MSA banking/radio forms?",
+    "Confirm the attached و connector between units and tens, groups, and major/minor components.",
+    "Confirm جنيه واحد / جنيهان / ثلاثة جنيهات / أحد عشر جنيها / مائتا جنيه and the corresponding قرش forms.",
+    "Confirm the deliberately explicit additive 101/102 forms مائة جنيه وجنيه واحد / مائة جنيه وجنيهان, including the same decomposition for a scale coefficient such as 101 million."
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "MSA masculine counting; unit-before-ten order; nominative duals; 3–10 plural nouns; 11–99 accusative singular; construct singular after hundreds and scales; explicit one/two remainders; Egyptian pound/piastre.",
+    "note": "Choose Egyptian جنيه/قرش, 100 piastres per pound, in an MSA nominative amount-label register rather than Egyptian colloquial. Counted nouns use exact one/two phrases, 3–10 plural and 11–99 accusative singular. Construct state drops dual nun; first matching suffix only. A coefficient or amount above 100 ending in 1 or 2 is decomposed explicitly (101 pounds = مائة جنيه وجنيه واحد) to avoid disputed flat counted-noun constructions. Arabic ICU defaults have known spelling, gender and dual differences; these must be classified, not silently copied. SAR uses the same counted-noun register with Saudi riyal and halala labels. Halala takes feminine one/two and compound-number forms, with gender polarity at three to ten; native joined-amount approval remains pending.",
+    "sources": [
+      "https://learning.aljazeera.net/en/Blogs/قواعد-العدد-في-اللغة-العربية",
+      "https://learning.aljazeera.net/ar/node/590",
+      "https://shms-prod.s3.amazonaws.com/media/editor/141583/الدرس_الخامس_الحروف_التي_تزاد_في_الكلمة.pdf",
+      "https://www.cbe.org.eg/-/media/project/cbe/listing/research/volumes/2023-2024/مجلد-64-رقم-2.pdf",
+      "https://www.bundesbank.de/resource/blob/710190/2df8b7d11fede7eb7ec63b1fd9ee86ec/472B63F073F071307366337C94F8C870/metadaten-en-data.pdf",
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/ar.txt",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.sama.gov.sa/en-US/Currency/Pages/sixthIssue.aspx"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  },
+  "contexts": {
+    "halala-feminine": {
+      "أحد عشر": "إحدى عشرة",
+      "اثنا عشر": "اثنتا عشرة",
+      "ثلاثة عشر": "ثلاث عشرة",
+      "أربعة عشر": "أربع عشرة",
+      "خمسة عشر": "خمس عشرة",
+      "ستة عشر": "ست عشرة",
+      "سبعة عشر": "سبع عشرة",
+      "ثمانية عشر": "ثماني عشرة",
+      "تسعة عشر": "تسع عشرة",
+      "واحد": "إحدى",
+      "اثنان": "اثنتان",
+      "ثلاثة": "ثلاث",
+      "أربعة": "أربع",
+      "خمسة": "خمس",
+      "ستة": "ست",
+      "سبعة": "سبع",
+      "ثمانية": "ثماني",
+      "تسعة": "تسع",
+      "عشرة": "عشر"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Rules implementation questions
+
+## Q1 — Personal-constant and cloud canaries cross the Rules boundary
+
+The Rules requirements asks for no write path to accept a fixture personal constant or a value in a free-tier cloud payload. SPEC-firestore sections 1 and 5 deliberately permit primary skeleton literals outside the public vocabulary after the local audit. SPEC-template section 5/B10–B13 requires that audit and the copied-value veto, including personal names that are also public words. Firestore Rules receive neither the samples nor those copied values and cannot establish that audit result. Restricting the primary grammar to the fallback vocabulary would also reject the required S10/P `posted` positive and change the contract.
+
+Fail-closed interpretation used by the implementation: no collection for alerts, extracted values, audit output, unknown-cloud requests or arbitrary payloads is authorized; exact document shapes reject added personal/value fields; hash-consistent numeric literals fail every skeleton path; fallback/practice literals additionally obey their closed grammars. Primary skeleton admission still requires the specified on-device audit and veto before any request. The emulator suite must not label local-audit correctness or free-tier AI SDK payload privacy as proved by Firestore Rules. Those outbound-byte/canary assertions remain SPEC-firestore I06 and SPEC-template P10 integration gates, outside this component's permitted `firebase/` changes.
+
+If the requirements instead requires an independent Rules prohibition of all possible personal literals on the primary path, an explicit new admission contract is needed. A finite blacklist of fixture names would not satisfy that guarantee. No such blacklist, global closed-grammar change, or cloud-write permission is introduced here.
+
+The emulator boundary control in `firebase/test/canary.test.mjs` confirms that otherwise valid, hash-consistent primary second commitments containing `Ada` or `Lagos` are allowed by this specified generic grammar. It records both outcomes in `firebase/evidence/privacy-boundary.json`. This is evidence of the unresolved boundary, not a passing universal personal-constant or cloud-egress canary gate. The separate denial cases cover extra value fields on every maximal write, numeric primary literals, and the closed fallback/practice grammars.

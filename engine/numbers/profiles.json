@@ -1,0 +1,13 @@
+{
+  "CNY_DOT": { "currency": "CNY", "minorDigits": 2 },
+  "EGP_DOT": { "currency": "EGP", "minorDigits": 2 },
+  "MXN_DOT": { "currency": "MXN", "minorDigits": 2 },
+  "BRL_COMMA": { "currency": "BRL", "minorDigits": 2 },
+  "BDT_DOT": { "currency": "BDT", "minorDigits": 2 },
+  "IDR_DOT": { "currency": "IDR", "minorDigits": 0 },
+  "ETB_DOT": { "currency": "ETB", "minorDigits": 2 },
+  "SOS_DOT": { "currency": "SOS", "minorDigits": 0 },
+  "GHS_DOT": { "currency": "GHS", "minorDigits": 2 },
+  "PKR_DOT": { "currency": "PKR", "minorDigits": 2 },
+  "ZAR_DOT": { "currency": "ZAR", "minorDigits": 2 }
+}

@@ -1,0 +1,3253 @@
+{
+  "status": "Verified; full frozen-input fix-2 suite passed",
+  "observedUtc": "2026-11-23T18:03:23.107Z",
+  "fullSuiteStartUtc": "2026-11-23T16:59:12.536Z",
+  "command": "npm run test:rules",
+  "exitCode": 0,
+  "project": "demo-marra-rules",
+  "firestore": "127.0.0.1:8088",
+  "branch": "main",
+  "sourceHash": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962",
+  "sourceBytes": 57871,
+  "sourceLineEndings": {
+    "format": "LF",
+    "carriageReturns": 0,
+    "lineFeeds": 676
+  },
+  "rulesGitBlob": "0e6e48ddee04e6a1c04d62b168c2d5ae6db3fbef",
+  "rawAndGitFilteredRulesBlobsMatch": true,
+  "tests": {
+    "tests": 1941,
+    "suites": 0,
+    "pass": 1941,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 3496304.587
+  },
+  "frozenInputsMatchBeforeAndAfter": true,
+  "frozenInputCount": 25,
+  "testSources": [
+    {
+      "path": "firebase/test/budget.test.mjs",
+      "bytes": 66446,
+      "sha256": "4FC5C2BFEDBD6C6D3E3464054468B55953D2575B4BB4407876E2B324B3B68CC0"
+    },
+    {
+      "path": "firebase/test/canary.test.mjs",
+      "bytes": 3601,
+      "sha256": "D4100C7DBB799328F217A617D81AFB8C7DB7D71BEB7BF96D8D5750C26A6993A2"
+    },
+    {
+      "path": "firebase/test/common.mjs",
+      "bytes": 46100,
+      "sha256": "3D643B776ADBCAF23E1A73B2F6A46685FE263F9019924034CD8CC920109ADC96"
+    },
+    {
+      "path": "firebase/test/contract.test.mjs",
+      "bytes": 75236,
+      "sha256": "DF44C1A70B378BA41EDAAD400D939A350DCD810C26E972AE29FCF16F1FD27E44"
+    },
+    {
+      "path": "firebase/test/differential-data.mjs",
+      "bytes": 17634,
+      "sha256": "4BD5CEBB776A33882BCCDBD4AA9219FA549ADD98198A3ACA712264530C4C6F80"
+    },
+    {
+      "path": "firebase/test/differential.test.mjs",
+      "bytes": 8449,
+      "sha256": "1FD14D67229644B0BE77E182FAC2DBFB5FFF42CFA871A5E3A480589A126ED25E"
+    },
+    {
+      "path": "firebase/test/digest-vectors.mjs",
+      "bytes": 1867,
+      "sha256": "5AAA863E2DF5708A1A883D1463D746246FD06878A5CB12C27EE6F57D72137EF2"
+    },
+    {
+      "path": "firebase/test/fixtures.mjs",
+      "bytes": 33716,
+      "sha256": "902D7E176413FC21A0B59CBB6C6955BBFBDDE231A7A466C96F5163A14FA035BC"
+    },
+    {
+      "path": "firebase/test/rev6.test.mjs",
+      "bytes": 38161,
+      "sha256": "5B2B30B6B457ACA7886076D726EAB210F9D5E9B6E98C6FA683E4B782939441E6"
+    },
+    {
+      "path": "firebase/test/rev61-aggregation.test.mjs",
+      "bytes": 2714,
+      "sha256": "3886BED2A08AB1C8A9A827E185C985B6B38BFA91F093C5E0AF170827CF141BD3"
+    },
+    {
+      "path": "firebase/test/rev61.test.mjs",
+      "bytes": 15966,
+      "sha256": "7E358E33CAB3132A07DD37F3D1086B3295A2C5404CE1B3FF5FD966EF3C390647"
+    },
+    {
+      "path": "firebase/test/rev62-migration.test.mjs",
+      "bytes": 18080,
+      "sha256": "3955F7A13D98ECD1BE36CC1518B9E53E88DA40D1B926D990CBA8FA7BBD98A860"
+    },
+    {
+      "path": "firebase/test/rev62-retirement.test.mjs",
+      "bytes": 19957,
+      "sha256": "DD31EC907AE3910329E8E16125737E3F6CA78B2A3A83B78FF905AA173D177DC3"
+    },
+    {
+      "path": "firebase/test/review-fix1.test.mjs",
+      "bytes": 7043,
+      "sha256": "1CC1C4B6082E8BF4D47D0EFB1DFFC436507B067AFC7CD432487EBE86E4AD4317"
+    },
+    {
+      "path": "firebase/test/source.test.mjs",
+      "bytes": 20022,
+      "sha256": "954E84C0DBCE074E69ACDD9E10C08237399827AFD748080741540DB2D403E8F9"
+    },
+    {
+      "path": "firebase/test/unicode-patterns.mjs",
+      "bytes": 2780,
+      "sha256": "8ABB15876D659ED9244BE575E0EBD5C391F61380B3BAED7128D9F2D465D2DC7A"
+    }
+  ],
+  "semantic": {
+    "groups": 84,
+    "cases": 993,
+    "allows": 172,
+    "denies": 821
+  },
+  "regressions": {
+    "revision6": 59,
+    "revision61": 22,
+    "revision62": {
+      "total": 68,
+      "migrationAndUnseededUsage": 23,
+      "retirement": 45,
+      "passedNames": [
+        "R6.2 fix2 maintenance release preserves live marker probes and denies every withdrawal family",
+        "R6.2 fix2 backfill upgrades count-two-plus takedowns to Admin markers and rescans before release",
+        "R6.2 mixed-domain migration sequence A: surviving legacy data permits self-confirmation",
+        "R6.2 mixed-domain migration sequence A: cleanup blocks self-confirmation",
+        "R6.2 mixed-domain migration sequence B: surviving legacy data permits self-confirmation",
+        "R6.2 mixed-domain migration sequence B: cleanup blocks self-confirmation",
+        "R6.2 mixed-domain migration sequence C: surviving legacy data permits candidate creator self-confirmation",
+        "R6.2 mixed-domain migration sequence C: cleanup blocks candidate creator self-confirmation",
+        "R6.2 unseeded Rev6 usage fails closed for charged first-commit",
+        "R6.2 unseeded Rev6 usage fails closed for charged second-commit",
+        "R6.2 unseeded Rev6 usage fails closed for charged later-commit",
+        "R6.2 unseeded Rev6 usage fails closed for charged type-ballot",
+        "R6.2 unseeded Rev6 usage fails closed for charged sender-ballot",
+        "R6.2 unseeded Rev6 usage fails closed for charged standalone-lock",
+        "R6.2 unseeded Rev6 usage fails closed for charged indexed-proposal",
+        "R6.2 unseeded Rev6 usage fails closed for charged blind-commitment",
+        "R6.2 unseeded Rev6 usage fails closed for charged reading-debit-tariff",
+        "R6.2 unseeded Rev6 usage fails closed for charged enrolment",
+        "R6.2 unseeded Rev6 usage fails closed for charged candidate",
+        "R6.2 unseeded Rev6 usage fails closed for charged behaviour",
+        "R6.2 unseeded Rev6 usage fails closed for charged practice",
+        "R6.2 unseeded Rev6 usage fails closed for charged practice-owner-create",
+        "R6.2 unseeded Rev6 usage retains uncharged teacher and sender-enrolment withdrawal rights",
+        "R6.2 fix1 an ordinary quorum join atomically deletes a client retirement marker",
+        "R6.2 fix2 inconsistent count-three parent cannot clear a client marker through withdrawal",
+        "R6.2 fix2 inconsistent count-three parent cannot clear a client marker through single-join",
+        "R6.2 fix1 two uncharged retirements in one batch are denied",
+        "R6.2 fix2 shared ordinary-withdrawal timestamps require the any-kind client batch contract",
+        "R6.2 a trust-dropping withdrawal requires a fresh retirement marker",
+        "R6.2 a trust-dropping withdrawal and value-free marker commit atomically",
+        "R6.2 retirement rejects extra-value",
+        "R6.2 retirement rejects forged-admin",
+        "R6.2 retirement rejects stale-time",
+        "R6.2 retirement rejects missing-time",
+        "R6.2 retirement rejects unrelated-hash",
+        "R6.2 retirement rejects already-existing",
+        "R6.2 retirement rejects no-parent-change",
+        "R6.2 retirement rejects still-trusted",
+        "R6.2 retirement remains available during freeze and exhausted usage",
+        "R6.2 any authenticated reader can get a retirement marker and a missing parent",
+        "R6.2 a retirement marker does not expose an existing untrusted parent",
+        "R6.2 unauthenticated readers cannot get retirement markers or missing parents",
+        "R6.2 readers cannot list retirement markers",
+        "R6.2 clients cannot delete or update a retirement marker in isolation",
+        "R6.2 a trust-dropping withdrawal cannot share a charged sender ballot batch",
+        "R6.2 a sender ballot with two trust-dropping withdrawals is denied",
+        "R6.2 fix1 the two-account burn is repaired by two fresh honest joins and marker deletion",
+        "R6.2 fix1 retirement rejects missing-request",
+        "R6.2 fix1 retirement rejects foreign-member-request",
+        "R6.2 fix1 retirement rejects stale-request",
+        "R6.2 fix1 retirement rejects wrong-request-hash",
+        "R6.2 fix1 retirement rejects extra-request-field",
+        "R6.2 fix1 retirement preserves missing-salt and unseeded usage",
+        "R6.2 fix1 retirement requests cannot be read, listed or deleted by clients",
+        "R6.2 fix1 client marker deletion rejects no-parent-transition",
+        "R6.2 fix1 client marker deletion rejects already-trusted-parent",
+        "R6.2 fix1 client marker deletion rejects still-untrusted-parent",
+        "R6.2 fix1 client marker deletion rejects existing-member",
+        "R6.2 fix1 client marker deletion rejects missing-teacher",
+        "R6.2 fix1 client marker deletion rejects missing-charge",
+        "R6.2 fix1 client marker deletion rejects wrong-salt",
+        "R6.2 fix1 client marker deletion rejects frozen-join",
+        "R6.2 fix1 client marker deletion rejects admin-marker",
+        "R6.2 fix1 client marker deletion rejects admin-false-marker",
+        "R6.2 fix1 re-teaching after client-retired purge restores quorum",
+        "R6.2 fix1 re-teaching after Admin purge stays blocked",
+        "R6.2 Admin purge atomically leaves a sticky marker and reader-visible not-found evidence",
+        "R6.2 exact-clock usage cannot accompany retirement even when the usage map is unchanged"
+      ]
+    },
+    "newSourceChecks": [
+      "R6.2 certified verification index pins the LF-normalised production Rules hash",
+      "R6.2 source-derived retirement and re-trust accesses retain the single-document and batch limits",
+      "R6.2 mutant evidence and derived labels write directly to the superseded archive"
+    ],
+    "fix2": [
+      "R6.2 fix2 maintenance release preserves live marker probes and denies every withdrawal family",
+      "R6.2 fix2 backfill upgrades count-two-plus takedowns to Admin markers and rescans before release",
+      "R6.2 fix2 inconsistent count-three parent cannot clear a client marker through withdrawal",
+      "R6.2 fix2 inconsistent count-three parent cannot clear a client marker through single-join",
+      "R6.2 fix2 shared ordinary-withdrawal timestamps require the any-kind client batch contract",
+      "R6.2 mutant evidence and derived labels write directly to the superseded archive"
+    ]
+  },
+  "budgets": {
+    "evaluations": 194,
+    "allowedProfiles": 160,
+    "falseProfiles": 34,
+    "allowedMaximum": 799,
+    "falseMaximum": 800,
+    "maximum": 800,
+    "headroomTo1000": 200,
+    "marginTo800": 0,
+    "unsupportedProfiles": 0,
+    "logicalRequests": 95,
+    "families": [
+      {
+        "family": "Membership commitments",
+        "profiles": 35,
+        "allowProfiles": 30,
+        "falseProfiles": 5,
+        "maximumUnits": 747,
+        "headroomTo1000": 253,
+        "marginTo800": 53,
+        "maximumLabels": [
+          "budget-1-0-0-second-commit-second-commit-parent_update"
+        ]
+      },
+      {
+        "family": "Typing ballots and lock",
+        "profiles": 14,
+        "allowProfiles": 11,
+        "falseProfiles": 3,
+        "maximumUnits": 709,
+        "headroomTo1000": 291,
+        "marginTo800": 91,
+        "maximumLabels": [
+          "budget-4-0-0-type-ballot-lock-type-ballot-lock-parent_update"
+        ]
+      },
+      {
+        "family": "Sender support",
+        "profiles": 11,
+        "allowProfiles": 8,
+        "falseProfiles": 3,
+        "maximumUnits": 792,
+        "headroomTo1000": 208,
+        "marginTo800": 8,
+        "maximumLabels": [
+          "negative-existing-pair-plan-teacher"
+        ]
+      },
+      {
+        "family": "Withdrawals and retirement",
+        "profiles": 21,
+        "allowProfiles": 13,
+        "falseProfiles": 8,
+        "maximumUnits": 571,
+        "headroomTo1000": 429,
+        "marginTo800": 229,
+        "maximumLabels": [
+          "negative-retirement-stale-marker-parent"
+        ]
+      },
+      {
+        "family": "Private proposals, tags and blinds",
+        "profiles": 10,
+        "allowProfiles": 7,
+        "falseProfiles": 3,
+        "maximumUnits": 483,
+        "headroomTo1000": 517,
+        "marginTo800": 317,
+        "maximumLabels": [
+          "negative-proposal-usage"
+        ]
+      },
+      {
+        "family": "Confirmed readings",
+        "profiles": 47,
+        "allowProfiles": 44,
+        "falseProfiles": 3,
+        "maximumUnits": 779,
+        "headroomTo1000": 221,
+        "marginTo800": 21,
+        "maximumLabels": [
+          "negative-confirmed-banned-digest"
+        ]
+      },
+      {
+        "family": "Sender enrolment",
+        "profiles": 6,
+        "allowProfiles": 4,
+        "falseProfiles": 2,
+        "maximumUnits": 351,
+        "headroomTo1000": 649,
+        "marginTo800": 449,
+        "maximumLabels": [
+          "negative-enrol-hash"
+        ]
+      },
+      {
+        "family": "Fallback candidates",
+        "profiles": 12,
+        "allowProfiles": 9,
+        "falseProfiles": 3,
+        "maximumUnits": 800,
+        "headroomTo1000": 200,
+        "marginTo800": 0,
+        "maximumLabels": [
+          "negative-candidate-typing-path"
+        ]
+      },
+      {
+        "family": "Behaviour confirmations",
+        "profiles": 4,
+        "allowProfiles": 3,
+        "falseProfiles": 1,
+        "maximumUnits": 398,
+        "headroomTo1000": 602,
+        "marginTo800": 402,
+        "maximumLabels": [
+          "negative-behaviour-self-confirm"
+        ]
+      },
+      {
+        "family": "Practice ownership and templates",
+        "profiles": 7,
+        "allowProfiles": 6,
+        "falseProfiles": 1,
+        "maximumUnits": 536,
+        "headroomTo1000": 464,
+        "marginTo800": 264,
+        "maximumLabels": [
+          "budget-24-0-0-practice-practice-practice"
+        ]
+      },
+      {
+        "family": "Gets and lists",
+        "profiles": 25,
+        "allowProfiles": 25,
+        "falseProfiles": 0,
+        "maximumUnits": 257,
+        "headroomTo1000": 743,
+        "marginTo800": 543,
+        "maximumLabels": [
+          "budget-42-0-0-proposal-get-proposal-get"
+        ]
+      },
+      {
+        "family": "Invalid standalone quota",
+        "profiles": 2,
+        "allowProfiles": 0,
+        "falseProfiles": 2,
+        "maximumUnits": 244,
+        "headroomTo1000": 756,
+        "marginTo800": 556,
+        "maximumLabels": [
+          "negative-usage-create-target",
+          "negative-usage-update-target"
+        ]
+      }
+    ],
+    "freshAdjacentFalseQuotaProofsVerified": true,
+    "ordinaryIsolatedControlUnits": 768
+  },
+  "canaries": {
+    "payload": 651,
+    "literal": 19,
+    "total": 670,
+    "disclosedQ1PositiveControls": 2,
+    "universalPrivacyProved": false
+  },
+  "differential": {
+    "seed": 2654435769,
+    "uniqueCases": 5000,
+    "comparisons": 10000,
+    "inputHash": "37F91B36DD341B9A248B3F1F60BDF70C3E4B1DC29FC35C7D2ACCAD000194976C",
+    "sourceHash": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962",
+    "counts": {
+      "candidate": {
+        "allowed": 1755,
+        "denied": 3245
+      },
+      "practice": {
+        "allowed": 2467,
+        "denied": 2533
+      }
+    },
+    "regeneratedDuplicates": 16,
+    "finalRandomState": 440609809,
+    "mismatches": [],
+    "errorCauseNodes": 0,
+    "chunks": [
+      {
+        "first": 0,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DA2E5261CCBCE720C0341C4F1AF1FC2A45534B1816B314F9B64C8DDD1F3225EC"
+      },
+      {
+        "first": 32,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "51CB26A78ADB3A74FD949F15DD402A4D647C9564FCA49040BFECC4298C8BCA55"
+      },
+      {
+        "first": 64,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D9CA4282976392228530B532676C7FCF5BB9185D8C9B4D17250464E732B0BED6"
+      },
+      {
+        "first": 96,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2029263DC3E39196E96C952858A244CB4403CBE371A4A4C7D7EF4213EADC26A1"
+      },
+      {
+        "first": 128,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2980E544E43030C3FF5CC012D83F0C128F60ACF9C69D1F8FA20F04D79AEC44C2"
+      },
+      {
+        "first": 160,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "17536BBEF2E5915B2C14B1D2545313F3A19BA43AF36969A071408D522E08F289"
+      },
+      {
+        "first": 192,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A7128DB5DAF65FBDA6227E8ACDC6C7DDB05F98D1AA20F1904E18F44396FFCF9F"
+      },
+      {
+        "first": 224,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "EE42DBAE50BB5360A59402FFCF26D63DB3D92A7F7413BDC956B84C7F48753171"
+      },
+      {
+        "first": 256,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "AC35BDFADF4E2E320AF4619699B166232F4530B7C7664A4DC472E540ECBB0DA1"
+      },
+      {
+        "first": 288,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DE060CAF1121BD3DC030B8D22CCB065464976C3933CF67D0A70EC3213CE9C306"
+      },
+      {
+        "first": 320,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D914894D36A5C6B6B862AE95FE2D5F6C60BA825369ED1A1690A15830073E4347"
+      },
+      {
+        "first": 352,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "1943927156CA883B8E3AED91AC2901DD7F6DBCB9A90E6F967721B3B87913E318"
+      },
+      {
+        "first": 384,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E0DD2F9E387CCB7D731D8EAB88BA875830D9621B5367B2353D1EF224AEEE6F90"
+      },
+      {
+        "first": 416,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "AE8624A2EBC0438830BA15B0F5B9DC6445976599D2AAEDE4BE6755A46BEC8BC9"
+      },
+      {
+        "first": 448,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "93AC6190FE42B2C0304405B12B6619A7FC99364D5349275715169E65C831D7D4"
+      },
+      {
+        "first": 480,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "3A297A497F7A272C4FB87A41D3D3FF89B2B5734232C0277F54414AC585831E51"
+      },
+      {
+        "first": 512,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "01F37E38D3CD519280DCA8358BE8AE2A981D599359C6645CAC09E21B44A3E64A"
+      },
+      {
+        "first": 544,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "18754B2B6E587793344EB63C2C6D18C3D7A741D107B46A14D48FC2A19F5EAD94"
+      },
+      {
+        "first": 576,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DCD77617D67F1FBF3FD0B9800FB38411CAAEBAD3179C2FC0C13E35B855A0FC86"
+      },
+      {
+        "first": 608,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "40022F90A9A59872ABC58F24AF5512913F9AF93FC20A53CF9CDBD31DD529C2AA"
+      },
+      {
+        "first": 640,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "92A6F692DC69736900D2FC67514DF06FC27A746B6AAB03556243C285A89FD2F9"
+      },
+      {
+        "first": 672,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2D38F15A1B345ED09DC42D9F125380F63E59D8927A79B541AC504A490F99955D"
+      },
+      {
+        "first": 704,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CA00C5639FA0E247CCE11EA78A18533CFC0FB22BE0228CEA14DB47B58B7E2F6A"
+      },
+      {
+        "first": 736,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8A2D10060990661FC354A57F28FC23050EFCF39EBB3BF92E500C3E34FF1AB9DB"
+      },
+      {
+        "first": 768,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A8031A9599B2BAA0E2324A8410EFA4ADC4FE991D30B535709475E662ACE32FAA"
+      },
+      {
+        "first": 800,
+        "cases": 32,
+        "denied": {
+          "candidate": 16,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 32,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8326F09012C0F5A9755606F4D88C97D3D3D4388F1F9AA954278FB3CF89F31FB7"
+      },
+      {
+        "first": 832,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "BE55E9E2F6EE3DCCCC0F1721D130D68891BF915FC219846FC44CF5E18D45B356"
+      },
+      {
+        "first": 864,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D4F858CD145C7FC287EC23D1ACF04030379C4F980BA58B200D06419573C8195F"
+      },
+      {
+        "first": 896,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2BF26E407B6DEF924153B0DDC978C0FB8FC079F9CE6E9B890752374EF79923C5"
+      },
+      {
+        "first": 928,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "05DE230CA44C9C2162B4B78283045F872AA7303F72F6EF72683EC22ECB1B79B2"
+      },
+      {
+        "first": 960,
+        "cases": 32,
+        "denied": {
+          "candidate": 31,
+          "practice": 31
+        },
+        "falseCounts": {
+          "candidate": 62,
+          "practice": 62
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "3EAA4139DE8BEC3C1755417B70BB4EB950086539D856AA5174EDF4C2091DA010"
+      },
+      {
+        "first": 992,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 30
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 60
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F715372DBD8254E2B842F74DABCAFF046C6E5721E223F91C343AFB666E0CC8F4"
+      },
+      {
+        "first": 1024,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "9C48B8FAC9D2482DD8A6A7AA4C5328E3863867C4F91C23E52D8A8ED641BFBAE5"
+      },
+      {
+        "first": 1056,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CF9198CD8D18C4EE36DFD43902CB755965948F7B1A980D9570C835751BD720E1"
+      },
+      {
+        "first": 1088,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "50844EB19C76A84C1A07BE316158BBBCEA69EB036688066F2596E7ED03337594"
+      },
+      {
+        "first": 1120,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 28
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 56
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CD44DF0F64FC391DC562EA5488B1EBEA59CBE930F551D27CC10990343C54D1D3"
+      },
+      {
+        "first": 1152,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 32
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 64
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "148360659CC39F238A94A87750D2B6E2D30CE5881191B3F5583E5291419F7748"
+      },
+      {
+        "first": 1184,
+        "cases": 32,
+        "denied": {
+          "candidate": 4,
+          "practice": 5
+        },
+        "falseCounts": {
+          "candidate": 8,
+          "practice": 10
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "C1264D880D0520091040F00CA7DC9F1F0FB4BD56F606491E153B0D51FD2B8F4A"
+      },
+      {
+        "first": 1216,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "12D44DB4ACF5348F37A4601D325499F0AB3199DF3E582C0F7CD61B23C1069AD7"
+      },
+      {
+        "first": 1248,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "9746F1052137A1DFB50D518D9BD21C337AAC96958934576949161C7869B4E50F"
+      },
+      {
+        "first": 1280,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "C6E92F83B0C388D64542A7D573D2799A261BC28B52CB9278FBF576481FC3C94B"
+      },
+      {
+        "first": 1312,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "0BE919FF4E9CDFF3B4B11D550AAB005528F106DD3159C28FB2AF1AD6837AF937"
+      },
+      {
+        "first": 1344,
+        "cases": 32,
+        "denied": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 0,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "1C797F5C2E0F1AC4E879339069203909A0BA525D49798357235CF2663B1E2728"
+      },
+      {
+        "first": 1376,
+        "cases": 32,
+        "denied": {
+          "candidate": 11,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 22,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A7309EAEC9957BFCE2CB4738729080AC49D5BE25A4F510173C65751D0A9E0EFF"
+      },
+      {
+        "first": 1408,
+        "cases": 32,
+        "denied": {
+          "candidate": 11,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 22,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8C4C317DA7C16EBEECEB42F97FA1182F71CB8595EF8B98647F51C7CC90B0354A"
+      },
+      {
+        "first": 1440,
+        "cases": 32,
+        "denied": {
+          "candidate": 32,
+          "practice": 0
+        },
+        "falseCounts": {
+          "candidate": 64,
+          "practice": 0
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "57835BC074F12799A09E919643C0318D408B623D5DA7DB113FCB5686D65BA4CA"
+      },
+      {
+        "first": 1472,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 25
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 50
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "6363A9748062C676D963802FEF4F2EA18177ADB3587B2E93F0F16FC352BE663D"
+      },
+      {
+        "first": 1504,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "4357A523BBF7B3BE9F0E687A72B82A9D548FDB34DF83BDA50DA2B28C16277BE9"
+      },
+      {
+        "first": 1536,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "4FFEF4BEE53CAEB65B71D992C2A5C4D7D47ABF61AB6CE868D3E335976D7ACB73"
+      },
+      {
+        "first": 1568,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "817231F791CB287E1324D5C555AD06911DB5363FCEAF11738052CEB5B6595C91"
+      },
+      {
+        "first": 1600,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A71D565E8023B745BAB45AD5BCF962BCBA90C8C6379030CF2762CBDE612DD9FE"
+      },
+      {
+        "first": 1632,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "6D557C462C04B777E7E8A21C38A030C8E7EE5FC19989998703FDA189558072A3"
+      },
+      {
+        "first": 1664,
+        "cases": 32,
+        "denied": {
+          "candidate": 22,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 44,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A93E3BB5D6C48772A15148BB0C512118CAF2D0BC4CFBA1EF3A92AA2971707A5A"
+      },
+      {
+        "first": 1696,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "08476F06FAA87070F6E5E0804CFD0B2DEDF1EA95FD1226AD53A9BBA069AE3C63"
+      },
+      {
+        "first": 1728,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DEDC3547DF89265B1EE7DA5D7FAC35540884F63EECF12B06664CE287C391A685"
+      },
+      {
+        "first": 1760,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "C3F5EE32D27A340227D0E97F14C3E1CE799A560313E05DCAD086DC3CD123D538"
+      },
+      {
+        "first": 1792,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "951C628CA9A18C2BB10E6C3985C6DE59A6B03ACBFE7444527DE193DF92A2301A"
+      },
+      {
+        "first": 1824,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "0E40FCF0BD8F35F8FBBCEED289B8438514F80457BB97AA9D6FB0315E3F1D7A74"
+      },
+      {
+        "first": 1856,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DFD1F24603B0B14D1DFA5852F4740A772E630EF83A986489F02C4D01D6101B26"
+      },
+      {
+        "first": 1888,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "1CBC2BBC77AEF22037A8B8AFD831637BAA6207F60EAAA1C28FB7D56577983C05"
+      },
+      {
+        "first": 1920,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F0459BF070D8587F8B5331EEDD7E8E3B46F705E9E1F8FF95253734D46F801A17"
+      },
+      {
+        "first": 1952,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "698D305FC4F159250DF67AE0C33FF99AFDB1DC1566CA31EB13FC64E2F240961F"
+      },
+      {
+        "first": 1984,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "00D4C4473889B9ADC2AF5DAE846F07298B3D8599FE98145EF1A052487BFFCA0A"
+      },
+      {
+        "first": 2016,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "FFF9F731A57AFF16687F5F2132373BF40CB8A1CF1693374A760F782A4CEA040D"
+      },
+      {
+        "first": 2048,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "921A70C3AB692AD0C7D10B6F595899DE19A214DFC3370D18924AA518FA83AF71"
+      },
+      {
+        "first": 2080,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "4B9B10E2BD32D81C41A7883A34868D15D05D3FC014B4E13503192789500C6D79"
+      },
+      {
+        "first": 2112,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E851DDBD203AFF9396FF961F6BE4089C990E3275B0F736CD8C3A4F04D81DB2DD"
+      },
+      {
+        "first": 2144,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CBF180FE3F9BE45DFE9080A0B038A6F8620C7B93C629751F90F86BC0A2927083"
+      },
+      {
+        "first": 2176,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "834254A0E3047885C057E34266831CD394A2D98FECDB42F504D1F7683C7D6E46"
+      },
+      {
+        "first": 2208,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "380CAD0914952752A564305621345E3A0D9E12C58BD5C4AACA095171C21229E0"
+      },
+      {
+        "first": 2240,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "0BCA3E1BC2B0F30B7AEBB1B921EC51EA59395771377547F3C789D1F3C17839C2"
+      },
+      {
+        "first": 2272,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 25
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 50
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F77556215AE1C18905A578299A281428DDF05421B3E291CE24F5681001D046A3"
+      },
+      {
+        "first": 2304,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8837D21D2817AD7A59A73B2B5CB562C2B7915ABE78C907062CB8012BC8C7DE87"
+      },
+      {
+        "first": 2336,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2536F8ABDF16E4225D30AC07A5658BC91B7F65067A014D1380731B9D51F7D5C1"
+      },
+      {
+        "first": 2368,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F3A244D86685FB85D57A24C85313BE6157D640A59B40D548C2213D94C373CE48"
+      },
+      {
+        "first": 2400,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "9156DB292C384BCCA3B75D55341DF26A5CE58D4F6F81C205C5422248B585099D"
+      },
+      {
+        "first": 2432,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "BD054AC6497E0019C07EB78984E26B1C267888FC140E56252BABA1CF606EA0BA"
+      },
+      {
+        "first": 2464,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "65D7FB6B66401AC1113CB809F82D23C4447E03EAD3ABAF200514580786042B0C"
+      },
+      {
+        "first": 2496,
+        "cases": 32,
+        "denied": {
+          "candidate": 30,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 60,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "7DA20997BFFD9A343A5E83C8F689C3FCF784C41E52EC06516CE04956E111758B"
+      },
+      {
+        "first": 2528,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D9EE92383543B43B59C2DAF61CE14B09E72D42CBD7CC87722F8E4A81D5F692EA"
+      },
+      {
+        "first": 2560,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "728B7BF060DA1C1FEB42C4A4082D6467BCEFCFE3F521B94FAAEFAD73A4C10C27"
+      },
+      {
+        "first": 2592,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CEC8D2F78127DB9DAFFFBDEE7FE4D5E035E06C1073FAC1A0BAA7424F45DEDC71"
+      },
+      {
+        "first": 2624,
+        "cases": 32,
+        "denied": {
+          "candidate": 30,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 60,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "448CA8259D06B84999358EA8574D48A692BCBAB36C811D2A7F4352F7B9299407"
+      },
+      {
+        "first": 2656,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "FAFB723C5AF378B98E040197CDD9E7E6865AE3E691413537592A978A007B861E"
+      },
+      {
+        "first": 2688,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 24
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 48
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "4E45DBA5506ECF5881819FDAD8E397FA9FB05D46EB830987E9F95F6D9EE0664B"
+      },
+      {
+        "first": 2720,
+        "cases": 32,
+        "denied": {
+          "candidate": 21,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 42,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8AF660F3319A2B32EF30F5A6CBB5415CE639545D559ABA9D42285E630C3CF93D"
+      },
+      {
+        "first": 2752,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "772C559A2B32DBDB44B6C7F95CC256BC7846BC4F6B7784CBBFF772FF344181B7"
+      },
+      {
+        "first": 2784,
+        "cases": 32,
+        "denied": {
+          "candidate": 22,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 44,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E1DC3A1A9793C89592AD2AAFBFE05EDB455E7CE4EF4F29D507EFDA259E0AC918"
+      },
+      {
+        "first": 2816,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "74879CB354810C50EC2EF07EEBE2D41C766410A0F18FE00CAF1FAEC04F88CD16"
+      },
+      {
+        "first": 2848,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "16474C3CBC9030E908FCF670814D3B94265954F19F9ED84FC6B78CA00D253C92"
+      },
+      {
+        "first": 2880,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "85D42C51B031F4B055E71810E1E9E37197402D497D7D676BD43629C23D851370"
+      },
+      {
+        "first": 2912,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "28EEB41C20FE0F223A0DD24BC6DF03910A9604AE74A445E88CA91D6F2A7C56AA"
+      },
+      {
+        "first": 2944,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DE34D5AAE8816F6AE0B544B831C8278E75815E001AB0DCD1FE063B0574BAD60F"
+      },
+      {
+        "first": 2976,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 24
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 48
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "0FCE894D3F55F3A615A04590C495F215E78FACC03FE6C9E8BDC8540533587C0A"
+      },
+      {
+        "first": 3008,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E4B07180E7B5D2DF61DE9D87453785F93CE06EC769A6A955980507FD1DCEDE16"
+      },
+      {
+        "first": 3040,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8C198484C8896FEF20E30C66DFA0F57FFB8A365714D1053CA52C05D23CC2F86D"
+      },
+      {
+        "first": 3072,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "EDF5CC268EC9C86DF23D0017AECE17DA39CF23CCF2D4BB8B07C0E8C3BC8DA89C"
+      },
+      {
+        "first": 3104,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "44D7F7BA6D439EA8BBD9D6C0643DD8FDF1EA424223D406DEC9C58744209808AA"
+      },
+      {
+        "first": 3136,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "071069FD3C1AE1D644E0CDA7F96D838C5A3C3BF75070B4A58A054A1E4E6D77A3"
+      },
+      {
+        "first": 3168,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "7DA5F6D0E024BAE502FC2E7B0EC3565555E0669E60ED73132A88DD1B0B500E03"
+      },
+      {
+        "first": 3200,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "6F6E800B8529B5296524BC8ED8F55360F1E55E10DF1458BBC67B4916D67A7BF3"
+      },
+      {
+        "first": 3232,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F772E3B9F551C7981ADF9A43E03676DB2874F4B612650AC643B7FA5D9FE1BA2F"
+      },
+      {
+        "first": 3264,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8AF589D6B8A4D3303F1DEFD9972153FA7B4EF81E8D2D135075CF0CFA53D4F492"
+      },
+      {
+        "first": 3296,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "03619055DE3E35673FFFD0C5FDBA6A743ACDCEAA4EE9D2F7043BF2E89DA4E29F"
+      },
+      {
+        "first": 3328,
+        "cases": 32,
+        "denied": {
+          "candidate": 19,
+          "practice": 14
+        },
+        "falseCounts": {
+          "candidate": 38,
+          "practice": 28
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8CA3A0E19713DDFD1CB2555158C25DC890CA53457CB51186BB50130277C093AD"
+      },
+      {
+        "first": 3360,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D7BC29E796FE8385CF5AF67B653EE7BBD2D1D49CBA4B9AD7255B8D24F4ED9E5E"
+      },
+      {
+        "first": 3392,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "5CE1CEFE13FA55935F52E822B1DD88314541FAA4A7A5D00D61862FE34F13299F"
+      },
+      {
+        "first": 3424,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "A1E6CE339AB8D0C8A32A8BF2442EDDB790688035A7EEB6ACD699864F5007FBC2"
+      },
+      {
+        "first": 3456,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "651A973D43604C24B8F7627AC29B941A1612AE1B797D0609C0FC5EDA97C2C337"
+      },
+      {
+        "first": 3488,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "582E9368A5BD8EFEA0A047A297EF2DEA91A2C4724299F9FE71613D2BA4F87453"
+      },
+      {
+        "first": 3520,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "7E2C78C6DF4B7E661E64A55F3A1831C2CDB20358F474DFDAAED6BCD1337B87C7"
+      },
+      {
+        "first": 3552,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DBA7F7CCA9D29F6DA6E383CF6A30A20BB8C196D585F846998D765D6731EE745B"
+      },
+      {
+        "first": 3584,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "C9B478BC89CBF45398C8DE6DA7AFD7B6CDB9978FECD3AC61C61BE16FF0F37937"
+      },
+      {
+        "first": 3616,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E902EC937F45BAD8B27B99A102C38C07CD430927967416B9A07EC68A5783C2F4"
+      },
+      {
+        "first": 3648,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "BD51B5646991D185EB8EF93B98D37E5FAAF6BE1732E601629959FAB6238028ED"
+      },
+      {
+        "first": 3680,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "32A33C4779102A763EFCCDF8D8F58D4EB0B129D1C0223D44A4C9D1EAA267C2F2"
+      },
+      {
+        "first": 3712,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "0C5B70E9E319F3421D5DACA140DAC55D318481F94F830D9CA9078064C1FBF529"
+      },
+      {
+        "first": 3744,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "DFEE4D7960A3BDDF42122F204210B297BA13096BC5F039C2FAA3BE85AAF64760"
+      },
+      {
+        "first": 3776,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "6B052A1E3A97B9E6A852C7AD70D612F6EFBCA5BBA3F1DB4D485C453B19CDCECB"
+      },
+      {
+        "first": 3808,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "9140E722F9E7E1A5841A78475E78F5A16AC0A04881BC344893A7F042F71164C6"
+      },
+      {
+        "first": 3840,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D364A50FA6C910C806940E587ED66458D5A32E03F25722933A21FF0CD76D8777"
+      },
+      {
+        "first": 3872,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "3090EB91E6677E25C1917060312ECE8CFF7020A91EF50666190EEA1BE91200F2"
+      },
+      {
+        "first": 3904,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E8103B23628130D0B270850FD51DBF255BF09A7A25727A7B7A9DABA05C6F7695"
+      },
+      {
+        "first": 3936,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "64DD3B2A4FB574B726708622895EDC4208A595341D3DFFC019463C4F3352F1CB"
+      },
+      {
+        "first": 3968,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 23
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 46
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "EBAF51E6312F1D8066DF075B100C17F974A5D4D7ACCD7D0747844A6FA6DE9D72"
+      },
+      {
+        "first": 4000,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "541F130A539BFAADEFA03601732058FC5C49DFF826941E874B0DFA16B70776A6"
+      },
+      {
+        "first": 4032,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D1DF3AB283274FE38C55984DE4BD75B1B66F43EF1D976BC0D39D02D7C3D3EE37"
+      },
+      {
+        "first": 4064,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D635F146BAF798B405C09485DC002AD020E1E4B8D3CC603E3E58170FB8345495"
+      },
+      {
+        "first": 4096,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "73B2F59BD0CE296F28844BEB1CD3C76146C7BD15C1AEBCDE0CC9294DFFE264B2"
+      },
+      {
+        "first": 4128,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "BBAF5E015135F1E0B99FCCFA7E9BC1634112D36AF233521D46E5832D01515ABA"
+      },
+      {
+        "first": 4160,
+        "cases": 32,
+        "denied": {
+          "candidate": 20,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 40,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "52758C8908EC7C0D1FA9FA2EB93BB9CA6670F9838B34EDF32522D7ABD266CF27"
+      },
+      {
+        "first": 4192,
+        "cases": 32,
+        "denied": {
+          "candidate": 31,
+          "practice": 26
+        },
+        "falseCounts": {
+          "candidate": 62,
+          "practice": 52
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "53ACCED0E5C58048DE11EDE0E089D15B5C30C3195ED85FC29C483D2971A1A42C"
+      },
+      {
+        "first": 4224,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 15
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 30
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "FEC82D1BC938A4928F671FD52906AD451715CEA533C5669646E06FDE58E87433"
+      },
+      {
+        "first": 4256,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "D0E42F77294D6279B5BF2A313A77DECED7BF6B6F3E5E6136D322B400CC41D9B5"
+      },
+      {
+        "first": 4288,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 16
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 32
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "C3481F62A99196E9582DEDF16000DC14F17031DBE2624D49C6FC4FE18330AA60"
+      },
+      {
+        "first": 4320,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F903300612E7ADDD46727DF5D8058F6F539C9D19FA4E9E59703A5F3B35D4A519"
+      },
+      {
+        "first": 4352,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CFB20401A6ADE3B175C23D6F45B65204BC10519826A234DD3F1E479695C96B8C"
+      },
+      {
+        "first": 4384,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8CAD4FC496AD611D8BDEBF7A1B6DF0827AD1D8E842DEC6BBFD636002E7AB51E0"
+      },
+      {
+        "first": 4416,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "CB6A644D7C3B445F80D8454A6F6B4176F84B5056E2D0041F3B9D87FCF5AD7A2A"
+      },
+      {
+        "first": 4448,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "3CA50072348EA08343C1E361D3ADD555AC759F26DB369A7001D84DA02D28CAF3"
+      },
+      {
+        "first": 4480,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "65D974F78CE00A4B1468DC3FD2ED75009B423D279A4E963D90013DD2575026D0"
+      },
+      {
+        "first": 4512,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "32D0E9D733CB395B45DA5524EC0BB72D8FD9F683950C0ADF093A00F7A838D230"
+      },
+      {
+        "first": 4544,
+        "cases": 32,
+        "denied": {
+          "candidate": 28,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 56,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "8D75F7EB3AD6A572A6DB83DF159D2F998736D8EEE397EB1479C1B596FB8FE9F7"
+      },
+      {
+        "first": 4576,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 17
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 34
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "16AB9EBBD5BBFFF8C7FD721F2585F23A40F58A5806835C9EC0ECD1F1DB2D4B82"
+      },
+      {
+        "first": 4608,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "7B0CAC2018D6813852DF50417EB47B9B48C05A14E107EE085F4F721289169080"
+      },
+      {
+        "first": 4640,
+        "cases": 32,
+        "denied": {
+          "candidate": 23,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 46,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "2DED13222D3DF326DEA643770E262444547AD484A180076D69671837155FF2CC"
+      },
+      {
+        "first": 4672,
+        "cases": 32,
+        "denied": {
+          "candidate": 25,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 50,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "57490C47A6F499D3EDCDB135C3D29084379828ECC3F98752898B077971539639"
+      },
+      {
+        "first": 4704,
+        "cases": 32,
+        "denied": {
+          "candidate": 24,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 48,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "BBC162E0F6B3FD559EC40EE6EDBF038BDE40EDB0B5F63E1333E3C89197CE6DD6"
+      },
+      {
+        "first": 4736,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "F8306239018499B07B7C146D630727E0114A58FB221C316A8C348D3CB41C510F"
+      },
+      {
+        "first": 4768,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "B4718E057CAC00D10CF7421A41CC8F5CA86D89A2F57EEB5F8AD9FDFD4F3A8D13"
+      },
+      {
+        "first": 4800,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 21
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 42
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "394A93B80084FED049CA88E28029E0CC2B1279166CD7AA30E3BA359454962434"
+      },
+      {
+        "first": 4832,
+        "cases": 32,
+        "denied": {
+          "candidate": 27,
+          "practice": 22
+        },
+        "falseCounts": {
+          "candidate": 54,
+          "practice": 44
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "101B03F479C4B076C09E161F5863DDE1A996CF6F69E4D728862B5989736EE631"
+      },
+      {
+        "first": 4864,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 18
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 36
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "82972C9FC6FA5EB38909961B9AB0A484A4F8DD5118A2E14827C51EC32947B0D6"
+      },
+      {
+        "first": 4896,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 19
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 38
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "6591C8470FFEB9EC5464C156F1CD76551BB650F3C173AE36A33782343F352523"
+      },
+      {
+        "first": 4928,
+        "cases": 32,
+        "denied": {
+          "candidate": 29,
+          "practice": 24
+        },
+        "falseCounts": {
+          "candidate": 58,
+          "practice": 48
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "E4A186CDB0D2A8014A590569C559D9B3AA24B9C8C8CC6AE3974C6AAD232A42F8"
+      },
+      {
+        "first": 4960,
+        "cases": 32,
+        "denied": {
+          "candidate": 26,
+          "practice": 20
+        },
+        "falseCounts": {
+          "candidate": 52,
+          "practice": 40
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "ED27797CDD441C4618E63DF68412E81819E624889621D361898940AA3FC56D19"
+      },
+      {
+        "first": 4992,
+        "cases": 8,
+        "denied": {
+          "candidate": 7,
+          "practice": 6
+        },
+        "falseCounts": {
+          "candidate": 14,
+          "practice": 12
+        },
+        "errorCauseNodes": 0,
+        "sourceHash": "1C3DDC09CBD5788BF1E260C720C41D6B4B50B9EE37D4FEF82F6CCF3D6A84B5B6"
+      }
+    ]
+  },
+  "accessCeilings": {
+    "sourceHash": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962",
+    "method": "Expand actual permission/helper call graphs; sum conjunctions and eager lets, maximum alternatives, selected count/trust branches for these concrete transitions; no cache discounts",
+    "singleDocumentLimit": 10,
+    "batchLimit": 20,
+    "retirementsPerBatch": 1,
+    "selectedBranches": {
+      "retirement": {
+        "parentUpdate:count == p.teacherCount": false,
+        "parentUpdate:count == p.teacherCount + 1": false,
+        "trustTransition:after.trusted == true": false
+      },
+      "requorum": {
+        "parentUpdate:count == p.teacherCount": false,
+        "parentUpdate:count == p.teacherCount + 1": true,
+        "trustTransition:after.trusted == true": true,
+        "validUsage:||:d.action !=": 0
+      }
+    },
+    "profiles": {
+      "retirement": {
+        "evaluations": [
+          {
+            "marker": "PAD_PARENT_UPDATE",
+            "accesses": 4
+          },
+          {
+            "marker": "PAD_TEACHER_WITHDRAW",
+            "accesses": 2
+          },
+          {
+            "marker": "PAD_RETIRED_CREATE",
+            "accesses": 4
+          },
+          {
+            "marker": "PAD_RETIREMENT_REQUEST_WRITE",
+            "accesses": 0
+          }
+        ],
+        "total": 10
+      },
+      "requorum": {
+        "evaluations": [
+          {
+            "marker": "PAD_PARENT_UPDATE",
+            "accesses": 6
+          },
+          {
+            "marker": "PAD_TEACHER_CREATE",
+            "accesses": 6
+          },
+          {
+            "marker": "PAD_USAGE_UPDATE",
+            "accesses": 0
+          },
+          {
+            "marker": "PAD_RETIRED_DELETE",
+            "accesses": 2
+          }
+        ],
+        "total": 14
+      }
+    }
+  },
+  "retirementDecision": {
+    "clientMarkerFields": [
+      "retiredAt"
+    ],
+    "adminMarkerFields": [
+      "retiredAt",
+      "admin"
+    ],
+    "adminMarkerValue": true,
+    "clientMarkerDeletion": "Only in a valid ordinary paid, salted independent-member false-to-true join with parent teacherCount exactly 1 before and exactly 2 after",
+    "adminMarkerClientCreateOrDeleteAllowed": false,
+    "retirementsPerBatch": 1,
+    "requestBinding": "Private own-member retirementRequests/{member} after-state binds one hash and request.time",
+    "chargedActionWithRetirementAllowed": false,
+    "clientRetiredPurgeCanReTeach": true,
+    "adminPurgeClientReTrustAllowed": false,
+    "adminDecidesPurgeStickiness": true,
+    "clientMarkerDeletionCountBefore": 1,
+    "clientMarkerDeletionCountAfter": 2,
+    "clientWithdrawalsOfAnyKindPerBatch": 1
+  },
+  "readerContract": "Independently server-refresh parent and marker even if parent denies; not-found parent OR existing marker is purge/retirement evidence; bare denial, cached absence and unavailable server are not evidence. Re-trust retains every normal reader check.",
+  "migration": {
+    "clientRolloutFirst": true,
+    "probe": "permission-denied: 6.1 legacy withdrawal; absent: 6.2 marker plus private request; present: retired, needs Admin or quorum re-trust",
+    "orderedCutover": [
+      "roll-out-marker-aware-clients",
+      "freeze-contribution-settings-and-install-write-denying-6.2-maintenance-rules",
+      "observe-server-not-found-marker-probes-and-denied-withdrawals-through-full-propagation-window",
+      "transactionally-backfill-revealed-untrusted-parents-and-migrate-A-to-B-data",
+      "verify-and-complete-rescan-under-maintenance",
+      "release-certified-final-6.2-unfreezing-withdrawals",
+      "observe-final-propagation-and-live-canaries",
+      "rescan-before-unfreezing-contribution-settings"
+    ],
+    "stillTrustedParentsBackfilled": false,
+    "blanketPurgeHistoryBackfilled": false,
+    "legacyProposalsTagsBlindsCandidatesAndDescendantsMigratedOrDeleted": true,
+    "confirmedPublicTagsRekeyedInPlace": true,
+    "confirmedReadingsSurvive": true,
+    "rehearsalSequences": [
+      "A",
+      "B",
+      "C"
+    ],
+    "productionMigration": false,
+    "barrier": "Separately reviewed and hashed temporary 6.2 maintenance rules retain every final helper/read grant and replace every client write grant predicate with false; certified final release replaces maintenance only after migration/rescan",
+    "maintenanceSourceHash": "8619FE7A87F55FA65D2150872317DAC70FF024EE2C205CAA5F212303F31D8376",
+    "maintenanceWriteGrantsDenied": 21,
+    "markerProbeBeforeBackfill": "Fresh authenticated unprivileged server-only known-absent retired/{hash} gets return not-found throughout at least ten uninterrupted minutes; denial/unavailability restarts readiness",
+    "revealedUntrustedCountAtLeastTwoUsesAdminMarkers": true,
+    "existingClientMarkersOnSuchParentsUpgraded": true,
+    "rescanImmediatelyBeforeBothUnfreezeStages": true,
+    "productionMaintenance": false,
+    "productionLiveReadinessCheck": false
+  },
+  "clientLaneHandoff": {
+    "implemented": false,
+    "document": "docs/RULES-REV6-ENGINE-REQUESTS.md",
+    "androidFollowups": [
+      "android/tools/first-commit-regression.test.mjs:16-29",
+      "android/PROTOCOL.md:100-104"
+    ],
+    "adminMarkerPrecommitWarning": true,
+    "oneWithdrawalOfAnyKindPerBatch": true,
+    "separateCommitsAvoidSharedTimestampMembershipLinkage": true,
+    "androidFollowupsIncludeAnyKindWithdrawalContract": true
+  },
+  "scope": {
+    "edited": [
+      "firebase/",
+      "docs/SPEC-firestore.md",
+      "docs/RULES-REV6-ENGINE-REQUESTS.md"
+    ],
+    "productCodeEdited": false,
+    "deployed": false,
+    "committed": false,
+    "concurrentChangesPreserved": true
+  },
+  "shutdown": {
+    "portsFree": {
+      "4408": true,
+      "4508": true,
+      "8088": true,
+      "9158": true
+    }
+  },
+  "evidenceHygiene": {
+    "archives": [
+      "firebase/evidence/superseded/pre-fix1",
+      "firebase/evidence/superseded/pre-final-fix1",
+      "firebase/evidence/superseded/pre-final-budget-search-fix1",
+      "firebase/evidence/superseded/mutants",
+      "firebase/evidence/superseded/pre-fix2",
+      "firebase/evidence/superseded/pre-fix2/root-mutants"
+    ],
+    "oneLineReadmesVerified": true,
+    "mutantControlsMoved": 13,
+    "mutantsCertifyProductionSource": false,
+    "mutantControlsWriteDirectlyToArchive": true,
+    "mutantArtifactsAtEvidenceRoot": 0,
+    "mutantArchiveArtifacts": 17,
+    "unavailableEarlierEvidenceLinks": [
+      "firebase/evidence/superseded/pre-fix1/rev62-retirement-red.log",
+      "firebase/evidence/superseded/pre-fix1/rev62-fix1-red-regressions.log",
+      "firebase/evidence/superseded/pre-fix1/rev61-before-fix.log",
+      "firebase/evidence/superseded/pre-fix1/rev61-final-verification.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "firebase/evidence/rev62-final-suite.log",
+      "bytes": 11176844,
+      "sha256": "35F250220E10D2D1B5AC6892D02259F4533379EACD839F6A392EAFB6B51EEA2C"
+    },
+    {
+      "path": "firebase/evidence/rev62-environment.json",
+      "bytes": 902,
+      "sha256": "A3200A6369497135AC02920C6457E66B8728B7BE4AD9279F7493BB4DB88550C4"
+    },
+    {
+      "path": "firebase/evidence/rev62-final-suite-start.json",
+      "bytes": 290,
+      "sha256": "1829A39206792A374971BD9E21A1D47B73ED3A8C03662EACE980D24A0A1CDF79"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-frozen-inputs.json",
+      "bytes": 4236,
+      "sha256": "2322EDFEC09A96B26B9E5729732AF798C879FD07EAD485EB272689D3A46B6922"
+    },
+    {
+      "path": "firebase/evidence/all-expression-budget-summary.json",
+      "bytes": 2737958,
+      "sha256": "97091A493FAC64B50A944FD7148B8FC823D2F2159BE3B804AA729626D15CDB9A"
+    },
+    {
+      "path": "firebase/evidence/expression-budget-summary.json",
+      "bytes": 101908,
+      "sha256": "BC24B798841F912910F5018C6492112CC47B15359F358A678C1272C73C1730AC"
+    },
+    {
+      "path": "firebase/evidence/negative-expression-budget-summary.json",
+      "bytes": 3000191,
+      "sha256": "9E61EECEB44CCFDB13572028B858C8567A46F254B16B68F69491ECD06C8FA636"
+    },
+    {
+      "path": "firebase/evidence/rev62-budget-families.json",
+      "bytes": 3815,
+      "sha256": "5E842313385059E5B82913BF38852D22FA63A1A0DCFF6984221D86BD5A82AC7A"
+    },
+    {
+      "path": "firebase/evidence/target-isolation-boundary-control.json",
+      "bytes": 171749,
+      "sha256": "B2D5B997F948E0317DE0B96305B0BA284849AB727FCEEB4164975F1C95984413"
+    },
+    {
+      "path": "firebase/evidence/source-metadata.json",
+      "bytes": 425,
+      "sha256": "673F3BB746DF18C3088C89EFE14279430277508B69D99FC33C4EC8C92C41B35B"
+    },
+    {
+      "path": "firebase/evidence/rev62-source-access-counts.json",
+      "bytes": 1676,
+      "sha256": "2CC7424CA71F66DC35545ED5ABC5CD605194C002743ED19B044BBD3E4A175853"
+    },
+    {
+      "path": "firebase/evidence/semantic-inventory.json",
+      "bytes": 6040,
+      "sha256": "D979E319A0C6CE4FBE4C02DBDD74D4013366ADE765E17B514D1E8EAF29569FEA"
+    },
+    {
+      "path": "firebase/evidence/differential-summary.json",
+      "bytes": 51064,
+      "sha256": "551F44C0D69928138C29C3D85AC4AA21B794E162028E34C3BB6616B19F3BD204"
+    },
+    {
+      "path": "firebase/evidence/differential-inputs.json",
+      "bytes": 6226351,
+      "sha256": "C8EA0BF0B4D60DC424EFB464D055178985D79AD5CA85208F3C7988D7BCFCA658"
+    },
+    {
+      "path": "firebase/evidence/canary-value-field-results.json",
+      "bytes": 126150,
+      "sha256": "D27B7C3DAE2468D2FFD0AD86BDAB6DB90254643D0E74073DA8BE04594CEF2AAD"
+    },
+    {
+      "path": "firebase/evidence/canary-literal-results.json",
+      "bytes": 2083,
+      "sha256": "F2060181C2D2CA7FFA45C045B3157B97590D5D54D97A876A96B2BFF9880A0C70"
+    },
+    {
+      "path": "firebase/evidence/privacy-boundary.json",
+      "bytes": 505,
+      "sha256": "90654F90A257E6C519FC9F780039BC678A576BEB46E9A2769372F26C74F55A85"
+    },
+    {
+      "path": "firebase/evidence/critic-N1-manifest-rotation.json",
+      "bytes": 487,
+      "sha256": "0325635B2FB54D74A02FEDE5B9328F7DF480F6FFEE062135B4CC69A3954E47F6"
+    },
+    {
+      "path": "firebase/evidence/rev61-migration-rehearsal.json",
+      "bytes": 174,
+      "sha256": "5591E7F1ED27AE244A30D6DF556D30216720206172744FB38F17F9734EEC5A28"
+    },
+    {
+      "path": "firebase/evidence/rev61-digest-vectors.json",
+      "bytes": 6485,
+      "sha256": "FD9AA15429002475E4C84EB9C84EFC2C4465EB0610128D55E834D6BC8D22822B"
+    },
+    {
+      "path": "firebase/evidence/rev62-digest-independent-verification.json",
+      "bytes": 145,
+      "sha256": "BBC3B80B5E811DEC4996BF6E22FBA7B5236066F27793612BF5A09D04A59E1BC3"
+    },
+    {
+      "path": "firebase/evidence/review-fix1-count-zero.json",
+      "bytes": 538,
+      "sha256": "9A417D91B10A6CF0E26C504620484EC805F90793C2526C993F8E29B31242163B"
+    },
+    {
+      "path": "firebase/evidence/review-fix1-existing-sender.json",
+      "bytes": 568,
+      "sha256": "0675DD4FC2FFBD961045D20D38626B0D4560686D8142E37B51FAAC2167C183B1"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-A-cleaned.json",
+      "bytes": 382,
+      "sha256": "EF5BB5CB5999F2885F8A2668E1119A4F0DB05E4E6F5CBF24CDA4A6AA036A1537"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-A-surviving.json",
+      "bytes": 383,
+      "sha256": "E5E4E15F9BEAACC705AF3CE1E67A1F3EE4F0C404898D8A32628B0F9EF634FFFA"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-B-cleaned.json",
+      "bytes": 382,
+      "sha256": "479C758959409D1DB296974F7860DAE50B1E0CD03914460BAC3B9FA797EFBCF9"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-B-surviving.json",
+      "bytes": 383,
+      "sha256": "F5304596D87BDFE8F874CA3544E3487DB5518629D88D7A3FAD472039F7C0682B"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-C-cleaned.json",
+      "bytes": 300,
+      "sha256": "F49C150DC1B4A9CE0360AC26AAC3B4C1BB7E6B42339C36EF2763311ECE312B70"
+    },
+    {
+      "path": "firebase/evidence/rev62-migration-C-surviving.json",
+      "bytes": 301,
+      "sha256": "A86E0E0C561509F055653EFC87B167DC2786AAA8730E5D575E86E89E91F47116"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix1/README.md",
+      "bytes": 119,
+      "sha256": "9CBF7D712B86CFE45F659EE9E969F23A7E4B11E501AD503D4D08C88C485C1C0C"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-final-fix1/README.md",
+      "bytes": 160,
+      "sha256": "A9C8F9AFD148DFC12BC741E4C842D19642E69C2C17A151EA061B5366243A2C3F"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-final-budget-search-fix1/README.md",
+      "bytes": 154,
+      "sha256": "9B3BCA0D7333D91BB64481C8F625D69039BB826894E214EBA0F77C4A8D6F8EA1"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/README.md",
+      "bytes": 162,
+      "sha256": "B9E7A3E2C4A6DD72196826992D55E6201A23DC82C265BB5169ACF3225E1A1189"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/C24-clock-aligned-delegation-control.json",
+      "bytes": 540,
+      "sha256": "1B6DA2CF3A54D4AECC25C18E4C3EFE4738DC2D4AE7FA3EEF0B75976A3FA09E24"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/rev62-clock-aligned-retirement-control.json",
+      "bytes": 497,
+      "sha256": "22C0DB89450192E333EDD35BF2119D4C5A0C838B79C6D27589656F59D254DA6D"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-adversarial-counter.json",
+      "bytes": 2235,
+      "sha256": "13BB9E206531D0CC3248E87899E7E0D83E9A754ECA515B57AAAD4BD3CEDFD948"
+    },
+    {
+      "path": "firebase/RESULTS.md",
+      "bytes": 53505,
+      "sha256": "90633B984DD45E65AE44A0480D67C8393E095B2C4AA99C1F09148596BF43C4BD"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 71,
+      "sha256": "A01417640F13CDAE2FC42B75CBD7651709C5571586145EDE23598C6DAD9E481F"
+    },
+    {
+      "path": "firebase/firestore.rules",
+      "bytes": 57871,
+      "sha256": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962"
+    },
+    {
+      "path": "firebase/firebase.json",
+      "bytes": 387,
+      "sha256": "EDCF315307BFEF35F99A9E5E65704E529C5B3040E1871A2FE582B6A32B6F19C3"
+    },
+    {
+      "path": "firebase/.firebaserc",
+      "bytes": 58,
+      "sha256": "7E62D8D6BB1215ECDB2D7554F218A95592AC7BB8008E5B0C935174A975078757"
+    },
+    {
+      "path": "firebase/.gitignore",
+      "bytes": 51,
+      "sha256": "C03554387F5AA2E537123EFF711F99E11726AAA2F156289B20298A134E96FAFD"
+    },
+    {
+      "path": "package.json",
+      "bytes": 405,
+      "sha256": "0CD9D44521C085B1103520681D61D6226D61998D3D668BDFCB687414F34241F7"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 61640,
+      "sha256": "9588B7B10427E74001C0324FD842339ED33E036CCF8E0080A1ED98A43405A959"
+    },
+    {
+      "path": "docs/SPEC-firestore.md",
+      "bytes": 184101,
+      "sha256": "6DA1C5D5CF6EDF6D53A46DFFE8FB1BFD5942C89A75F6A379683188A725CB8BF6"
+    },
+    {
+      "path": "docs/RULES-REV6-ENGINE-REQUESTS.md",
+      "bytes": 20728,
+      "sha256": "013DE8E009B2C0431155E97B99B80540A3632442EC256421BE0ED654F2401A5F"
+    },
+    {
+      "path": "docs/SPEC-template.md",
+      "bytes": 94621,
+      "sha256": "B0B69D96E86D509CDEB26775D1E1E2BB645D92C8909E15871569B717070205F7"
+    },
+    {
+      "path": "firebase/test/budget.test.mjs",
+      "bytes": 66446,
+      "sha256": "4FC5C2BFEDBD6C6D3E3464054468B55953D2575B4BB4407876E2B324B3B68CC0"
+    },
+    {
+      "path": "firebase/test/canary.test.mjs",
+      "bytes": 3601,
+      "sha256": "D4100C7DBB799328F217A617D81AFB8C7DB7D71BEB7BF96D8D5750C26A6993A2"
+    },
+    {
+      "path": "firebase/test/common.mjs",
+      "bytes": 46100,
+      "sha256": "3D643B776ADBCAF23E1A73B2F6A46685FE263F9019924034CD8CC920109ADC96"
+    },
+    {
+      "path": "firebase/test/contract.test.mjs",
+      "bytes": 75236,
+      "sha256": "DF44C1A70B378BA41EDAAD400D939A350DCD810C26E972AE29FCF16F1FD27E44"
+    },
+    {
+      "path": "firebase/test/differential-data.mjs",
+      "bytes": 17634,
+      "sha256": "4BD5CEBB776A33882BCCDBD4AA9219FA549ADD98198A3ACA712264530C4C6F80"
+    },
+    {
+      "path": "firebase/test/differential.test.mjs",
+      "bytes": 8449,
+      "sha256": "1FD14D67229644B0BE77E182FAC2DBFB5FFF42CFA871A5E3A480589A126ED25E"
+    },
+    {
+      "path": "firebase/test/digest-vectors.mjs",
+      "bytes": 1867,
+      "sha256": "5AAA863E2DF5708A1A883D1463D746246FD06878A5CB12C27EE6F57D72137EF2"
+    },
+    {
+      "path": "firebase/test/fixtures.mjs",
+      "bytes": 33716,
+      "sha256": "902D7E176413FC21A0B59CBB6C6955BBFBDDE231A7A466C96F5163A14FA035BC"
+    },
+    {
+      "path": "firebase/test/rev6.test.mjs",
+      "bytes": 38161,
+      "sha256": "5B2B30B6B457ACA7886076D726EAB210F9D5E9B6E98C6FA683E4B782939441E6"
+    },
+    {
+      "path": "firebase/test/rev61-aggregation.test.mjs",
+      "bytes": 2714,
+      "sha256": "3886BED2A08AB1C8A9A827E185C985B6B38BFA91F093C5E0AF170827CF141BD3"
+    },
+    {
+      "path": "firebase/test/rev61.test.mjs",
+      "bytes": 15966,
+      "sha256": "7E358E33CAB3132A07DD37F3D1086B3295A2C5404CE1B3FF5FD966EF3C390647"
+    },
+    {
+      "path": "firebase/test/rev62-migration.test.mjs",
+      "bytes": 18080,
+      "sha256": "3955F7A13D98ECD1BE36CC1518B9E53E88DA40D1B926D990CBA8FA7BBD98A860"
+    },
+    {
+      "path": "firebase/test/rev62-retirement.test.mjs",
+      "bytes": 19957,
+      "sha256": "DD31EC907AE3910329E8E16125737E3F6CA78B2A3A83B78FF905AA173D177DC3"
+    },
+    {
+      "path": "firebase/test/review-fix1.test.mjs",
+      "bytes": 7043,
+      "sha256": "1CC1C4B6082E8BF4D47D0EFB1DFFC436507B067AFC7CD432487EBE86E4AD4317"
+    },
+    {
+      "path": "firebase/test/source.test.mjs",
+      "bytes": 20022,
+      "sha256": "954E84C0DBCE074E69ACDD9E10C08237399827AFD748080741540DB2D403E8F9"
+    },
+    {
+      "path": "firebase/test/unicode-patterns.mjs",
+      "bytes": 2780,
+      "sha256": "8ABB15876D659ED9244BE575E0EBD5C391F61380B3BAED7128D9F2D465D2DC7A"
+    },
+    {
+      "path": "firebase/evidence/rev62-final-suite-exit.json",
+      "bytes": 59,
+      "sha256": "6F6432BB9A373348702AF50EBD3E04C85FD695C5800F1E6497015F6EC0363414"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix2/README.md",
+      "bytes": 124,
+      "sha256": "19288EDD610F4AA9A9329F379243152DF6DBFC5C5EE5AB682E745B4741FB2435"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix2/red-regressions.log",
+      "bytes": 6030,
+      "sha256": "A0A50639B5FAD7A6277627C8FE272943F78ED7D50AD028AC61F0DC350D46F547"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix2/focused-green.log",
+      "bytes": 112634,
+      "sha256": "DC3C19567D274C5A866C5510486D8C8D3872465201C929EFEC5D69E7B004196C"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix2/rev62-final-verification.json",
+      "bytes": 85227,
+      "sha256": "8BD551ACAD94A851EBA897F60E7ECD56C44DC7E03E565A6F4833364AF3AD50FD"
+    },
+    {
+      "path": "firebase/evidence/superseded/pre-fix2/root-mutants/README.md",
+      "bytes": 104,
+      "sha256": "CCC68BC4C647986D5684349B91937C87CC560EE8FEE6D9CA39A7F63BF7391119"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-backfill-rescan.json",
+      "bytes": 1107,
+      "sha256": "C818E73E0203E8CDC411868FDC6C332D63537247247A56ADA35FB542E6B6CA8D"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-single-join-before-coverage.json",
+      "bytes": 8454401,
+      "sha256": "1BC068453D9F12850A9DB5C9235D0EC16EBA167B75CA20D673578FAC163EC884"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-single-join-coverage.json",
+      "bytes": 9341318,
+      "sha256": "E01391BDE4AC1E3604AD74075E9187F893700A55B8E722C4E02069B0987D0C8C"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-single-join-quota-classification.json",
+      "bytes": 754,
+      "sha256": "FB10AD7E188D06EAFFCB56497A619BBF474E84B5BAB7D500A75EDA19DBD5DB36"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-withdrawal-before-coverage.json",
+      "bytes": 6274711,
+      "sha256": "0CBD3B021D1146A3E39629F448208448776B7DF29F97C35EBE66EA84AF39068C"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-withdrawal-coverage.json",
+      "bytes": 7149303,
+      "sha256": "080C6B66E2649313C0BF95F5E8CCCF6DDCB3D2DD390251255087E793B74253DD"
+    },
+    {
+      "path": "firebase/evidence/rev62-fix2-inconsistent-parent-withdrawal-quota-classification.json",
+      "bytes": 1917,
+      "sha256": "513CB66F6EC1D5B32FD4E05E6897C8FBD9BB24A3137E09FEC225DC899FCE4458"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/C24-clock-aligned-disabled-model-before-coverage.json",
+      "bytes": 1668185,
+      "sha256": "EFD6AEBA8AB2F5CA894794AA23C84AF7850CD8CF85A69E9E001C1F5E4A07E872"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/C24-clock-aligned-disabled-model-coverage.json",
+      "bytes": 2951536,
+      "sha256": "506CE57ADC2F8BE3B7443697BD26146050FDBF578B93F5CB6078F7CFFCFFD19E"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/C24-clock-aligned-frozen-before-coverage.json",
+      "bytes": 1668185,
+      "sha256": "EFD6AEBA8AB2F5CA894794AA23C84AF7850CD8CF85A69E9E001C1F5E4A07E872"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/C24-clock-aligned-frozen-coverage.json",
+      "bytes": 2951536,
+      "sha256": "7226AC0593D161C2FCB2E88A8E2B962911B5CD0DF865D5E2FB55ADD677F3089A"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-before-coverage.json",
+      "bytes": 1637896,
+      "sha256": "AE1E9DC08872E124713DF9AA20955A4745623510F344F8208213AADBE415B6B9"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-counter-before-coverage.json",
+      "bytes": 9008318,
+      "sha256": "C72E2B1BE59A04D12B2404D4F84024997CFC6A7E13E94F9C155B4B42372350DE"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-counter-coverage.json",
+      "bytes": 9912221,
+      "sha256": "1A874447F719CB71AE8E9B0808EB03476A265AB9DFDF7784476F7E75A5FB01A7"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-coverage.json",
+      "bytes": 9008318,
+      "sha256": "C72E2B1BE59A04D12B2404D4F84024997CFC6A7E13E94F9C155B4B42372350DE"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/classifier-final-quota-quota-classification.json",
+      "bytes": 503,
+      "sha256": "B1ED6DA65210A1764FAA4DE448E821D0989643F9CF6484BB5D08F341F5CB0D5F"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/evidence-routing-control-coverage.json",
+      "bytes": 94,
+      "sha256": "A5BC600812387098F9B32F416F6B1445995AE551E1595DD04EC9E79FA4F48D50"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/evidence-routing-control-quota-classification.json",
+      "bytes": 94,
+      "sha256": "A5BC600812387098F9B32F416F6B1445995AE551E1595DD04EC9E79FA4F48D50"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/evidence-routing-control.json",
+      "bytes": 94,
+      "sha256": "A5BC600812387098F9B32F416F6B1445995AE551E1595DD04EC9E79FA4F48D50"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/rev62-clock-aligned-retirement.json",
+      "bytes": 1500,
+      "sha256": "E2B109E7CFF8CD060E3F4A8B0448A1BA9938EF1529518140B2543EB0D14A72D9"
+    },
+    {
+      "path": "firebase/evidence/superseded/mutants/rev62-fix2-maintenance-barrier.json",
+      "bytes": 517,
+      "sha256": "0B2FAE812AFE48C4D7FD423AC518E614D51240926D0457A46CB25ED3778BF516"
+    },
+    {
+      "path": "firebase/evidence/rev62-final-hash-pin.log",
+      "bytes": 400,
+      "sha256": "D74CD60625BF65DD474CF4F6FB57CB6E505AB23EC46C0C94277C4AA4462D3333"
+    }
+  ],
+  "unavailablePriorCertificateArtifacts": [
+    {
+      "path": "firebase/evidence/superseded/pre-fix1/rev62-fix1-red-regressions.log",
+      "bytes": 8292,
+      "sha256": "55FC5F9BF7FA790B4C96A352E22D438120DD42EF7334F24B76CF928F54B1100F",
+      "status": "Historical reference only; absent in this checkout and excluded from current certification"
+    }
+  ],
+  "postIndexHashPinVerification": {
+    "command": "node --test --test-name-pattern=certified firebase/test/source.test.mjs",
+    "exitCode": 0,
+    "tests": {
+      "tests": 1,
+      "suites": 0,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 649.8378
+    },
+    "sourceHash": "FA8728D2FD5ECF51D77D7F85C7639AA239DC11EA361F9F7004442232D5753962"
+  }
+}

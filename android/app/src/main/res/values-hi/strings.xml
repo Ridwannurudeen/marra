@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retired_template">भरोसा वापस लिया गया है; Admin या योगदानकर्ताओं के आवश्यक समूह को फिर से भरोसा बहाल करना होगा।</string>
+    <string name="admin_retirement_warning">Admin का भरोसा वापस लेने का चिह्न इस योगदान को रोकता है। भरोसा बहाल करने के लिए Admin से कहें।</string>
+    <string name="library_refresh_incomplete">लाइब्रेरी पूरी तरह अपडेट नहीं हुई; पिछली सफल सिंक का समय सुरक्षित है।</string>
+    <string name="reader_setup">सेटअप</string>
+    <string name="reader_practice">अभ्यास</string>
+    <string name="reader_proof">प्रमाण</string>
+    <string name="reader_ready">सुनने के लिए तैयार</string>
+    <string name="reader_secret">गुप्त कोड</string>
+    <string name="reader_suspended">पढ़ना रोका गया</string>
+    <string name="reader_no_voice">ऑफ़लाइन आवाज़ नहीं है</string>
+    <string name="reader_check">यह सूचना जाँचें</string>
+    <string name="reader_sender_unchecked">भेजने वाले की पुष्टि नहीं हुई</string>
+    <string name="reader_credit">पैसे आए</string>
+    <string name="reader_debit">पैसे निकले</string>
+    <string name="reader_fee">शुल्क लगा</string>
+    <string name="reader_failed">भुगतान विफल रहा</string>
+    <string name="reader_reversal">लेनदेन पलटने की सूचना मिली</string>
+    <string name="reader_private">निजी संदेश</string>
+    <string name="reader_empty">कोई मददगार इस फ़ोन का सेटअप कर सकता है।</string>
+    <string name="reader_unknown_warning">यह सामान्य भेजने वाले से नहीं आया है।</string>
+    <string name="reader_balance_warning">शेष राशि पिछले संदेश से मेल नहीं खाती।</string>
+    <string name="reader_overlap_warning">इस सूचना को कई तरह से पढ़ा जा सकता है। किसी से मदद लें।</string>
+    <string name="reader_conflict_warning">इस भेजने वाले की सूचना के अर्थ अलग-अलग निकलते हैं। किसी से मदद लें।</string>
+    <string name="reader_replay">फिर सुनें</string>
+    <string name="setup_scan_or_paste">सेटअप कोड स्कैन या पेस्ट करें</string>
+    <string name="setup_try_practice">अभ्यास की सूचना आज़माएँ</string>
+    <string name="setup_code_label">सेटअप कोड या लिंक</string>
+    <string name="setup_use_code">सेटअप कोड इस्तेमाल करें</string>
+    <string name="setup_scan_camera">कैमरे से स्कैन करें</string>
+    <string name="setup_point_camera">कैमरा सेटअप के QR कोड की ओर करें।</string>
+    <string name="setup_cancel">रद्द करें</string>
+    <string name="setup_invalid_paste">सेटअप कोड अमान्य है। पूरा कोड या लिंक कॉपी करके फिर कोशिश करें।</string>
+    <string name="setup_invalid_qr">यह Marra का मान्य सेटअप QR कोड नहीं है।</string>
+    <string name="setup_camera_permission">स्कैन करने के लिए कैमरे की अनुमति दें या सेटअप कोड पेस्ट करें।</string>
+    <string name="setup_camera_failed">कैमरा सेटअप QR कोड नहीं पढ़ सका।</string>
+    <string name="setup_camera_unavailable">कैमरा उपलब्ध नहीं है। सेटअप कोड पेस्ट करें।</string>
+    <string name="clear_local_data">स्थानीय डेटा मिटाएँ</string>
+    <string name="clear_local_data_question">स्थानीय डेटा मिटाएँ?</string>
+    <string name="clear_local_data_detail">इस फ़ोन से सहेजी गई सूचनाएँ, भेजने वालों से जुड़े विवरण, प्राथमिकताएँ, ऑफ़लाइन लाइब्रेरी और आवाज़ की क्लिप मिट जाएँगी।</string>
+    <string name="clear_data_confirm">डेटा मिटाएँ</string>
+</resources>

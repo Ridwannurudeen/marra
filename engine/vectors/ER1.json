@@ -1,0 +1,1923 @@
+{
+  "family": "ER1",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "ER1-CONFIRMATION",
+      "spec": "web/ENGINE-REQUESTS.md#er1",
+      "description": "Pasted existing-hash confirmation retains all teaching checks and no observed identity",
+      "cases": [
+        {
+          "name": "matching-existing-preimage",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "hash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001ePublic bank debit \u001f to \u001f balance \u001f end",
+            "anchors": [
+              "Public bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "source": "paste",
+            "observedSource": false
+          }
+        },
+        {
+          "name": "wrong-hash",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "hash"
+          }
+        },
+        {
+          "name": "lowercase-hash",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5f5d780bae27af1e1bde0be9d2180a2ac7f06b6c6338036c68ef136e42ed0dd0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "hash"
+          }
+        },
+        {
+          "name": "three-samples",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sample-count"
+          }
+        },
+        {
+          "name": "repeated-samples",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sample-count"
+          }
+        },
+        {
+          "name": "invalid-verified-name",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "verifiedInstitutionNames": [
+              "Invalid7"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sender-name"
+          }
+        },
+        {
+          "name": "blocked-category",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": false,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "category"
+          }
+        },
+        {
+          "name": "unverified-inference",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": false
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "otp-signal",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "otpSignal": true
+          },
+          "expected": {
+            "ok": false,
+            "stage": "otp"
+          }
+        },
+        {
+          "name": "unsafe-composite",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": true,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "unsupported-composite"
+          }
+        },
+        {
+          "name": "unverified-extraction",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": false,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "typing-mismatch",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "99",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "listener-not-paste",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "empty-negative-corpus",
+          "operation": "prepareConfirmation",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "negativeCorpus": []
+          },
+          "expected": {
+            "ok": false,
+            "stage": "negative-corpus"
+          }
+        },
+        {
+          "name": "paste-cannot-start",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "existingHash": "5F5D780BAE27AF1E1BDE0BE9D2180A2AC7F06B6C6338036C68EF136E42ED0DD0",
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null,
+                    "direction": "debit"
+                  }
+                }
+              }
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        }
+      ]
+    }
+  ]
+}

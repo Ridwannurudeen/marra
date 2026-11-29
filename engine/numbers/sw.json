@@ -1,0 +1,271 @@
+{
+  "version": "NUMBERS-A",
+  "language": "sw",
+  "units": [
+    "sifuri",
+    "moja",
+    "mbili",
+    "tatu",
+    "nne",
+    "tano",
+    "sita",
+    "saba",
+    "nane",
+    "tisa"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "tisini",
+      "join": " na "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "themanini",
+      "join": " na "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "sabini",
+      "join": " na "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "sitini",
+      "join": " na "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "hamsini",
+      "join": " na "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "arobaini",
+      "join": " na "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "thelathini",
+      "join": " na "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "ishirini",
+      "join": " na "
+    },
+    {
+      "value": 10,
+      "base": 10,
+      "words": "kumi",
+      "join": " na "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "bilioni",
+      "plural": "bilioni",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": ", ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "milioni",
+      "plural": "milioni",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": ", ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "elfu",
+      "plural": "elfu",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": ", ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "mia",
+      "plural": "mia",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " na ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " na ",
+    "order": "currency-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira",
+        "naira"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    },
+    "KES": {
+      "major": [
+        "shilingi",
+        "shilingi"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "shilingi",
+        "shilingi"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "INR": {
+      "major": [
+        "rupia",
+        "rupia"
+      ],
+      "minor": [
+        "paisa",
+        "paisa"
+      ]
+    },
+    "USD": {
+      "major": [
+        "dola",
+        "dola"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "yuro",
+        "yuro"
+      ],
+      "minor": [
+        "senti",
+        "senti"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "pauni",
+        "pauni"
+      ],
+      "minor": [
+        "peni",
+        "peni"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "kwacha",
+        "kwacha"
+      ],
+      "minor": [
+        "ngwee",
+        "ngwee"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "faranga CFA",
+        "faranga CFA"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "metikali ya Msumbiji",
+        "metikali za Msumbiji"
+      ],
+      "minor": [
+        "centavo",
+        "centavo"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "rupiah ya Indonesia",
+        "rupiah za Indonesia"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "riyal ya Saudia",
+        "riyal za Saudia"
+      ],
+      "minor": [
+        "halala",
+        "halala"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "cedi ya Ghana",
+        "cedi za Ghana"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewa"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "Integer words, scale-before-coefficient order, na within hundreds/tens and comma group boundaries follow ICU. Short currency nouns are used before the count; KES/TZS share shilingi. Foreign minor loanwords and joined amounts require a native review. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/sw.txt",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/sw.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html",
+      "https://www.boz.zm/currency/overview",
+      "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3158",
+      "https://www.bot.go.tz/Currency?lang=en",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

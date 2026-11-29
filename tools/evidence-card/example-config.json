@@ -1,0 +1,11 @@
+{
+  "receipts": [
+    { "kind": "p1", "file": "fixtures/p1-stable.json" },
+    { "kind": "teaching-gate", "file": "fixtures/teaching-gate-results.json" },
+    { "kind": "reading-gate", "file": "fixtures/reading-gate-run2.json" },
+    { "kind": "reading-gate", "file": "fixtures/reading-gate-run3-busy.json" },
+    { "kind": "p1-replay", "file": "fixtures/p1-replay.json" },
+    { "kind": "b2", "file": "fixtures/unknown-b2.json" },
+    { "kind": "release-audit", "file": "fixtures/release-audit.json" }
+  ]
+}

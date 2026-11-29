@@ -1,0 +1,153 @@
+{
+  "version": "NUMBERS-A",
+  "language": "am",
+  "demoProfile": "ETB_DOT",
+  "units": [
+    "ባዶ",
+    "አንድ",
+    "ሁለት",
+    "ሦስት",
+    "አራት",
+    "አምስት",
+    "ስድስት",
+    "ሰባት",
+    "ስምንት",
+    "ዘጠኝ"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "ዘጠና",
+      "join": " "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "ሰማንያ",
+      "join": " "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "ሰባ",
+      "join": " "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "ስልሳ",
+      "join": " "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "ሃምሳ",
+      "join": " "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "አርባ",
+      "join": " "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "ሰላሳ",
+      "join": " "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "ሃያ",
+      "join": " "
+    },
+    {
+      "value": 10,
+      "base": 10,
+      "words": "አስራ",
+      "exactWords": "አስር",
+      "join": " "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "ቢሊዮን",
+      "plural": "ቢሊዮን",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "ሚሊዮን",
+      "plural": "ሚሊዮን",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "ሺህ",
+      "plural": "ሺህ",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "መቶ",
+      "plural": "መቶ",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " ከ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "ETB": {
+      "major": [
+        "ብር",
+        "ብር"
+      ],
+      "minor": [
+        "ሳንቲም",
+        "ሳንቲም"
+      ]
+    }
+  },
+  "nativeQuestions": [
+    "Confirm the selected modern tens ሃያ, ሰላሳ, ሃምሳ, ስልሳ and the teen form አስራ; should the banking register prefer alternate spellings such as ሠላሳ, አምሳ or ስድሳ?",
+    "Are retained አንድ before ሺህ/ሚሊዮን/ቢሊዮን, omitted one before መቶ, and space-only integer joins natural and unambiguous in amounts?",
+    "Is ከ attached to the minor numeral the preferred join between ብር and ሳንቲም, rather than እና? Confirm both noun forms and zero-major/nonzero-minor amounts."
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Modern lexical tens and አስራ teens; መቶ/ሺህ groups; birr/santim with the attested ከ amount join.",
+    "note": "Modern lexical tens follow written Amharic grammars, deliberately differing from ICU's compositional multiple-of-ten output. Keep one before thousand/million/billion for explicit amounts, and use the full ሺህ spelling instead of ICU ሺ. The birr/santim amount join follows the written shopping exercise's ብር ከ... ሳንቲም construction. Orthographic variants and long financial readings require native approval; this is not an audio release.",
+    "sources": [
+      "https://e-learning.tsu.ge/pluginfile.php/6767/mod_resource/content/0/Colloquial_Ahmaric.pdf",
+      "https://e-learning.tsu.ge/pluginfile.php/6774/mod_resource/content/0/amharic_rg.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Grammer_of_the_Amharic_Language_%28IA_dli.granth.41167%29.pdf",
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/am.txt",
+      "https://nbe.gov.et/about-us/bank-notes/"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

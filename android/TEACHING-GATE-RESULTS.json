@@ -1,0 +1,672 @@
+{
+    "schemaVersion": 1,
+    "synthetic": true,
+    "mode": "STABLE",
+    "requestedInferenceMode": "ONLY_ON_DEVICE",
+    "cloudEnabled": false,
+    "source": "app:com.android.shell",
+    "projectId": "marra-dev-r80",
+    "startedAt": "2026-11-24T05:53:21.766940Z",
+    "finishedAt": "2026-11-24T05:57:20.143228Z",
+    "outcome": "completed",
+    "fixtureSha256": "459ab2c6fcdd80ea2018de3a863d7679a90b799416a3d9de6bfa240c373330f9",
+    "teachingPath": "TeachingService.preparePublic -> NanoTeacher.complete -> FirebaseNanoSdk",
+    "device": {
+        "serial": "redacted",
+        "model": "Pixel 10 Pro XL",
+        "api": 37,
+        "package": "xyz.marra.android",
+        "versionName": "0.1.0",
+        "versionCode": 1
+    },
+    "casePacingMs": 5000,
+    "plannedSets": 6,
+    "completedSets": 6,
+    "passedSets": 0,
+    "failedSets": 6,
+    "generationCalls": 17,
+    "inferenceSources": {
+        "ON_DEVICE": 17
+    },
+    "actualModels": [
+        "nano-v4-full"
+    ],
+    "allSuccessfulCallsOnDevice": true,
+    "allSetsForeground": true,
+    "pass": false,
+    "sets": [
+        {
+            "setId": "kopa-debit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "validate-audit:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 5430.285993,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2712.624091,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2452.279481,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": false,
+                        "safe": false,
+                        "uncertain": true,
+                        "flaggedTokenIds": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 2,
+            "discardedSessions": 2,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "kopa-credit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "validate-audit:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 4584.84831,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2582.788049,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1819.921512,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": false,
+                        "safe": true,
+                        "uncertain": false,
+                        "flaggedTokenIds": []
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 2,
+            "discardedSessions": 2,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "vezqari-debit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "validate-audit:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 6258.939797,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2589.309195,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3420.333701,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": false,
+                        "safe": false,
+                        "uncertain": false,
+                        "flaggedTokenIds": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 2,
+            "discardedSessions": 2,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "vezqari-credit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "copied-value",
+                "engineStage": "copied-value",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 22705.862179,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2688.030289,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1922.876772,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": true,
+                        "safe": true,
+                        "uncertain": false,
+                        "flaggedTokenIds": []
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1311.830965,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3493.579065,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3279.933153,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4267.141175,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4745.79266,
+                    "failure": null,
+                    "audit": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "qelvorie-credit-varying-personal",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "validate-audit:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 6668.68339,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2664.34081,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3714.715029,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": false,
+                        "safe": false,
+                        "uncertain": false,
+                        "flaggedTokenIds": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 2,
+            "discardedSessions": 2,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "qelvorie-credit",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "validate-audit:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 6749.590995,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2649.289742,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3846.266357,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "completed": false,
+                        "safe": false,
+                        "uncertain": true,
+                        "flaggedTokenIds": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 2,
+            "discardedSessions": 2,
+            "foregroundEpochAtStart": 2,
+            "foregroundEpochAtEnd": 2,
+            "foregroundContinuous": true
+        }
+    ],
+    "interruptedAttempts": [],
+    "interruptions": [
+        {
+            "startedAtElapsedMs": 61149140,
+            "durationMs": 153669,
+            "recovered": true,
+            "topActivity": "Activity identity is not recorded by the teaching gate"
+        },
+        {
+            "startedAtElapsedMs": 61303392,
+            "durationMs": 3519,
+            "recovered": true,
+            "topActivity": "Activity identity is not recorded by the teaching gate"
+        }
+    ]
+}

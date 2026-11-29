@@ -1,0 +1,834 @@
+{
+  "family": "P1-FIX5",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "P1-FIX5-ALIASES",
+      "spec": "../ts/src/typing.ts",
+      "description": "Invented alias amounts; strict grouping and profile identity; Ushs stays unsupported by the fixed typing profile contract.",
+      "cases": [
+        {
+          "name": "Kshs-glued",
+          "operation": "money",
+          "input": {
+            "text": "Kshs843.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "Kshs-space",
+          "operation": "money",
+          "input": {
+            "text": "Kshs 843.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "Kshs-suffix",
+          "operation": "money",
+          "input": {
+            "text": "843.25 Kshs",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "Kshs-currency",
+          "operation": "capture",
+          "input": {
+            "text": "Kshs",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "Kshs-wrong-profile",
+          "operation": "money",
+          "input": {
+            "text": "Kshs843.25",
+            "profile": "USD_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Kshs-bad-group",
+          "operation": "money",
+          "input": {
+            "text": "Kshs84,3.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KSH-glued",
+          "operation": "money",
+          "input": {
+            "text": "KSH843.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KSH-space",
+          "operation": "money",
+          "input": {
+            "text": "KSH 843.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KSH-suffix",
+          "operation": "money",
+          "input": {
+            "text": "843.25 KSH",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KSH-currency",
+          "operation": "capture",
+          "input": {
+            "text": "KSH",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "KSH-wrong-profile",
+          "operation": "money",
+          "input": {
+            "text": "KSH843.25",
+            "profile": "USD_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KSH-bad-group",
+          "operation": "money",
+          "input": {
+            "text": "KSH84,3.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Tshs-glued",
+          "operation": "money",
+          "input": {
+            "text": "Tshs843.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "Tshs-space",
+          "operation": "money",
+          "input": {
+            "text": "Tshs 843.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "Tshs-suffix",
+          "operation": "money",
+          "input": {
+            "text": "843.25 Tshs",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "Tshs-currency",
+          "operation": "capture",
+          "input": {
+            "text": "Tshs",
+            "profile": "TZS_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "TZS"
+          }
+        },
+        {
+          "name": "Tshs-wrong-profile",
+          "operation": "money",
+          "input": {
+            "text": "Tshs843.25",
+            "profile": "USD_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Tshs-bad-group",
+          "operation": "money",
+          "input": {
+            "text": "Tshs84,3.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TSH-glued",
+          "operation": "money",
+          "input": {
+            "text": "TSH843.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TSH-space",
+          "operation": "money",
+          "input": {
+            "text": "TSH 843.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TSH-suffix",
+          "operation": "money",
+          "input": {
+            "text": "843.25 TSH",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "84325",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TSH-currency",
+          "operation": "capture",
+          "input": {
+            "text": "TSH",
+            "profile": "TZS_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "TZS"
+          }
+        },
+        {
+          "name": "TSH-wrong-profile",
+          "operation": "money",
+          "input": {
+            "text": "TSH843.25",
+            "profile": "USD_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TSH-bad-group",
+          "operation": "money",
+          "input": {
+            "text": "TSH84,3.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-NGN_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-KES_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "KES_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-TZS_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "TZS_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-INR_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "INR_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-USD_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "USD_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-EUR_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "EUR_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-EUR_COMMA",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "EUR_COMMA"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-GBP_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "GBP_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-ZMW_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "ZMW_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-XOF_COMMA",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "XOF_COMMA"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-MZN_COMMA",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "MZN_COMMA"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-IDR_COMMA",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "IDR_COMMA"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-SAR_ARABIC",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "SAR_ARABIC"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ushs-unsupported-GHS_DOT",
+          "operation": "money",
+          "input": {
+            "text": "Ushs 843.25",
+            "profile": "GHS_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-FIX5-REVERSAL",
+      "spec": "../ts/src/lexicon.ts",
+      "description": "Prescribed words from cited public sources; invented tokens and boundaries, never held-out alerts.",
+      "cases": [
+        {
+          "name": "0-plain",
+          "operation": "detect",
+          "input": {
+            "text": "estornado"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "0-upper",
+          "operation": "detect",
+          "input": {
+            "text": "ESTORNADO"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "0-capture-refused",
+          "operation": "capture",
+          "input": {
+            "text": "estornado",
+            "profile": "NONE",
+            "slot": "other"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "0-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xestornadox"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "1-plain",
+          "operation": "detect",
+          "input": {
+            "text": "estorno"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "1-upper",
+          "operation": "detect",
+          "input": {
+            "text": "ESTORNO"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "1-capture-refused",
+          "operation": "capture",
+          "input": {
+            "text": "estorno",
+            "profile": "NONE",
+            "slot": "other"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "1-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xestornox"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "3-plain",
+          "operation": "detect",
+          "input": {
+            "text": "pengembalian dana"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "3-upper",
+          "operation": "detect",
+          "input": {
+            "text": "PENGEMBALIAN DANA"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "3-capture-refused",
+          "operation": "capture",
+          "input": {
+            "text": "pengembalian dana",
+            "profile": "NONE",
+            "slot": "other"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "3-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xpengembalian danax"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "4-plain",
+          "operation": "detect",
+          "input": {
+            "text": "استرداد"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "4-upper",
+          "operation": "detect",
+          "input": {
+            "text": "استرداد"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "4-capture-refused",
+          "operation": "capture",
+          "input": {
+            "text": "استرداد",
+            "profile": "NONE",
+            "slot": "other"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "4-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xاستردادx"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "5-plain",
+          "operation": "detect",
+          "input": {
+            "text": "عكس"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "5-upper",
+          "operation": "detect",
+          "input": {
+            "text": "عكس"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "5-capture-refused",
+          "operation": "capture",
+          "input": {
+            "text": "عكس",
+            "profile": "NONE",
+            "slot": "other"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "5-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xعكسx"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-FIX6-CANCELLATION",
+      "spec": "../ts/src/lexicon.ts",
+      "description": "Indonesian cancellation is not reversal evidence; a cancelled alert without an amount must not acquire reversal evidence.",
+      "cases": [
+        {
+          "name": "cancelled-plain",
+          "operation": "detect",
+          "input": {
+            "text": "dibatalkan"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "cancelled-upper",
+          "operation": "detect",
+          "input": {
+            "text": "DIBATALKAN"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "cancelled-alert-no-amount",
+          "operation": "detect",
+          "input": {
+            "text": "Transaksi dibatalkan. Silakan coba lagi."
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "cancelled-substring-control",
+          "operation": "detect",
+          "input": {
+            "text": "xdibatalkanx"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "version": "NUMBERS-A",
+  "language": "so",
+  "demoProfile": "SOS_DOT",
+  "units": [
+    "eber",
+    "kow",
+    "laba",
+    "saddex",
+    "afar",
+    "shan",
+    "lix",
+    "toddoba",
+    "siddeed",
+    "sagaal",
+    "toban",
+    "kow iyo toban",
+    "laba iyo toban",
+    "saddex iyo toban",
+    "afar iyo toban",
+    "shan iyo toban",
+    "lix iyo toban",
+    "toddoba iyo toban",
+    "siddeed iyo toban",
+    "sagaal iyo toban",
+    "labaatan",
+    "kow iyo labaatan",
+    "laba iyo labaatan",
+    "saddex iyo labaatan",
+    "afar iyo labaatan",
+    "shan iyo labaatan",
+    "lix iyo labaatan",
+    "toddoba iyo labaatan",
+    "siddeed iyo labaatan",
+    "sagaal iyo labaatan",
+    "soddon",
+    "kow iyo soddon",
+    "laba iyo soddon",
+    "saddex iyo soddon",
+    "afar iyo soddon",
+    "shan iyo soddon",
+    "lix iyo soddon",
+    "toddoba iyo soddon",
+    "siddeed iyo soddon",
+    "sagaal iyo soddon",
+    "afartan",
+    "kow iyo afartan",
+    "laba iyo afartan",
+    "saddex iyo afartan",
+    "afar iyo afartan",
+    "shan iyo afartan",
+    "lix iyo afartan",
+    "toddoba iyo afartan",
+    "siddeed iyo afartan",
+    "sagaal iyo afartan",
+    "konton",
+    "kow iyo konton",
+    "laba iyo konton",
+    "saddex iyo konton",
+    "afar iyo konton",
+    "shan iyo konton",
+    "lix iyo konton",
+    "toddoba iyo konton",
+    "siddeed iyo konton",
+    "sagaal iyo konton",
+    "lixdan",
+    "kow iyo lixdan",
+    "laba iyo lixdan",
+    "saddex iyo lixdan",
+    "afar iyo lixdan",
+    "shan iyo lixdan",
+    "lix iyo lixdan",
+    "toddoba iyo lixdan",
+    "siddeed iyo lixdan",
+    "sagaal iyo lixdan",
+    "toddobaatan",
+    "kow iyo toddobaatan",
+    "laba iyo toddobaatan",
+    "saddex iyo toddobaatan",
+    "afar iyo toddobaatan",
+    "shan iyo toddobaatan",
+    "lix iyo toddobaatan",
+    "toddoba iyo toddobaatan",
+    "siddeed iyo toddobaatan",
+    "sagaal iyo toddobaatan",
+    "siddeetan",
+    "kow iyo siddeetan",
+    "laba iyo siddeetan",
+    "saddex iyo siddeetan",
+    "afar iyo siddeetan",
+    "shan iyo siddeetan",
+    "lix iyo siddeetan",
+    "toddoba iyo siddeetan",
+    "siddeed iyo siddeetan",
+    "sagaal iyo siddeetan",
+    "sagaashan",
+    "kow iyo sagaashan",
+    "laba iyo sagaashan",
+    "saddex iyo sagaashan",
+    "afar iyo sagaashan",
+    "shan iyo sagaashan",
+    "lix iyo sagaashan",
+    "toddoba iyo sagaashan",
+    "siddeed iyo sagaashan",
+    "sagaal iyo sagaashan"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "bilyan",
+      "plural": "bilyan",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " iyo ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "hal"
+      }
+    },
+    {
+      "value": 1000000,
+      "singular": "milyan",
+      "plural": "milyan",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " iyo ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "1": "hal"
+      }
+    },
+    {
+      "value": 1000,
+      "singular": "kun",
+      "plural": "kun",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " iyo ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "boqol",
+      "plural": "boqol",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " iyo ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " iyo ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ],
+    "componentWords": {
+      "1": "hal"
+    }
+  },
+  "currencies": {
+    "SOS": {
+      "major": [
+        "shilin Soomaali",
+        "shilin Soomaali"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Northern/common Somali units-before-tens compounds with iyo, coefficient-first boqol/kun/milyan/bilyan, hal for one counted shilling; Somali-shilling major-only demo.",
+    "note": "University of Gothenburg grammar verifies 0–90 and the northern units-before-tens option. Harvard ELIAS directly attests high currency groups including shan bilyan shilin soomaali, with iyo joining high additive groups. Laba/toddoba are selected variants of labo/toddobo. This demo omits the alternative associative oo linker in nested coefficients, following ELIAS's seddex boqol kun example; appropriateness in formal alerts needs review. SOS_DOT deliberately speaks whole Somali shillings only; this is a demo speech policy, not a claim that SOS has no historical subunit.",
+    "sources": [
+      "https://www.morgannilsson.se/BeginnersSomaliGrammar.2021.pdf",
+      "https://elias.unix.fas.harvard.edu/languages/somali/beginning/5/numbers",
+      "https://arcadia.sba.uniroma3.it/bitstream/2307/5859/3/Somali%20Grammar_Vol.1_Warner.pdf",
+      "https://centralbank.gov.so/so/kooxda-siyaasadda-lacagta-xeer-dejinta/"
+    ]
+  },
+  "nativeQuestions": [
+    "Confirm northern kow iyo labaatan versus the tens-first variant for the intended audience, and laba/toddoba versus labo/toddobo.",
+    "Confirm milyan/bilyan spellings, whether hal is required for one million/billion, and when nested coefficients require oo before kun.",
+    "Is iyo natural at every high-group remainder boundary and is its pronunciation distinct in all supplied amounts?",
+    "Confirm hal shilin Soomaali and invariant shilin after other numerals; confirm the requested whole-shilling-only demo without minor-unit speech."
+  ]
+}
+

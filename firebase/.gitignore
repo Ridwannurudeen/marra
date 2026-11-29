@@ -1,0 +1,6 @@
+evidence/*
+!evidence/rev62-final-verification.json
+!evidence/superseded/
+evidence/superseded/*
+!evidence/superseded/pre-redacted-current/
+!evidence/superseded/pre-redacted-current/**

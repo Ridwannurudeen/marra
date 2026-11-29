@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "enum": [
+        "debit",
+        "credit",
+        "failed",
+        "reversal",
+        "fee",
+        "loan_due",
+        "token",
+        "unknown"
+      ],
+      "title": "kind"
+    },
+    "moneyProfile": {
+      "enum": [
+        "NGN_DOT",
+        "KES_DOT",
+        "TZS_DOT",
+        "INR_DOT",
+        "USD_DOT",
+        "EUR_DOT",
+        "EUR_COMMA",
+        "GBP_DOT",
+        "ZMW_DOT",
+        "GHS_DOT",
+        "XOF_COMMA",
+        "MZN_COMMA",
+        "IDR_COMMA",
+        "SAR_ARABIC",
+        "NONE"
+      ],
+      "title": "moneyProfile"
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "none",
+          "amount",
+          "currency",
+          "counterparty",
+          "balance",
+          "date",
+          "reference",
+          "account",
+          "holderName",
+          "time",
+          "fee",
+          "availableBalance",
+          "phone",
+          "branch",
+          "other"
+        ]
+      },
+      "title": "slots"
+    },
+    "phraseIds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "money-left",
+          "money-in",
+          "failed",
+          "reversal",
+          "fee-charged",
+          "loan-private",
+          "token-private",
+          "private-message"
+        ]
+      },
+      "title": "phraseIds"
+    }
+  },
+  "required": [
+    "kind",
+    "moneyProfile",
+    "slots",
+    "phraseIds"
+  ]
+}

@@ -1,0 +1,819 @@
+{
+  "family": "P1-MONEY",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "P1-MONEY-PROFILES",
+      "spec": "../ts/src/typing.ts",
+      "description": "P1 teaching money profiles preserve strict grouping, currency identity and exact minor-unit speech; existing whole-rupiah speech is unchanged.",
+      "cases": [
+        {
+          "name": "xof-space",
+          "operation": "money",
+          "input": {
+            "text": "15 000",
+            "profile": "XOF_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "15000",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "xof-fcfa-prefix",
+          "operation": "money",
+          "input": {
+            "text": "FCFA 15 000",
+            "profile": "XOF_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "15000",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "xof-fcfa-suffix",
+          "operation": "money",
+          "input": {
+            "text": "15 000 FCFA",
+            "profile": "XOF_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "15000",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "xof-fcfa-currency",
+          "operation": "capture",
+          "input": {
+            "text": "FCFA",
+            "profile": "XOF_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "XOF"
+          }
+        },
+        {
+          "name": "mzn-space",
+          "operation": "money",
+          "input": {
+            "text": "6 500,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "650000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "mzn-short-fraction",
+          "operation": "money",
+          "input": {
+            "text": "1 350,5",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "135050",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "mzn-prefix",
+          "operation": "money",
+          "input": {
+            "text": "MZN 4 235,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "423500",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "mzn-fee",
+          "operation": "money",
+          "input": {
+            "text": "20,00 MZN",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "2000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "mzn-negative-balance",
+          "operation": "money",
+          "input": {
+            "text": "-6 500,25",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "-650025",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "idr-dot-group",
+          "operation": "money",
+          "input": {
+            "text": "185.000,00",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "18500000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "idr-three-groups",
+          "operation": "money",
+          "input": {
+            "text": "9.000.000,00",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "900000000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "idr-prefix",
+          "operation": "money",
+          "input": {
+            "text": "IDR 4.535.000,25",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "453500025",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "idr-no-group",
+          "operation": "money",
+          "input": {
+            "text": "2500,5",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "250050",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "sar-arabic",
+          "operation": "money",
+          "input": {
+            "text": "١٬٢٥٠٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "sar-balance",
+          "operation": "money",
+          "input": {
+            "text": "١٩٬٦٦٣٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1966300",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "sar-prefix",
+          "operation": "money",
+          "input": {
+            "text": "SAR ١٬٢٥٠٫٥",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125050",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "sar-ascii-digits-arabic-separators",
+          "operation": "money",
+          "input": {
+            "text": "1٬250٫25",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125025",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "sar-negative-balance",
+          "operation": "money",
+          "input": {
+            "text": "-٢٬٤٠٠٫٠١",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "-240001",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "mzn-wrong-group",
+          "operation": "money",
+          "input": {
+            "text": "6.500,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-wrong-decimal",
+          "operation": "money",
+          "input": {
+            "text": "6 500.00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-bad-group-width",
+          "operation": "money",
+          "input": {
+            "text": "65 00,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-excess-precision",
+          "operation": "money",
+          "input": {
+            "text": "6 500,001",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-negative-amount",
+          "operation": "money",
+          "input": {
+            "text": "-6 500,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-mixed-digit-blocks",
+          "operation": "money",
+          "input": {
+            "text": "6 ٥٠٠,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-fcfa-is-not-alias",
+          "operation": "money",
+          "input": {
+            "text": "FCFA 6 500,00",
+            "profile": "MZN_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "idr-wrong-group",
+          "operation": "money",
+          "input": {
+            "text": "185,000.00",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "idr-bad-group-width",
+          "operation": "money",
+          "input": {
+            "text": "18.50,00",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "idr-excess-precision",
+          "operation": "money",
+          "input": {
+            "text": "185.000,001",
+            "profile": "IDR_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sar-wrong-decimal",
+          "operation": "money",
+          "input": {
+            "text": "١٬٢٥٠.٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sar-bad-group-width",
+          "operation": "money",
+          "input": {
+            "text": "١٢٬٥٠٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sar-excess-precision",
+          "operation": "money",
+          "input": {
+            "text": "١٬٢٥٠٫٠٠١",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sar-mixed-digit-blocks",
+          "operation": "money",
+          "input": {
+            "text": "١٬250٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "xof-excess-precision",
+          "operation": "money",
+          "input": {
+            "text": "15 000,00",
+            "profile": "XOF_COMMA",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "mzn-english-one-minor",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "en",
+            "profile": "MZN_COMMA",
+            "minorUnits": "101"
+          },
+          "expected": "one Mozambican metical and one centavo"
+        },
+        {
+          "name": "idr-english-one-minor",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "en",
+            "profile": "IDR_COMMA",
+            "minorUnits": "101"
+          },
+          "expected": "one Indonesian rupiah and one sen"
+        },
+        {
+          "name": "sar-english-one-minor",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "en",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "101"
+          },
+          "expected": "one Saudi riyal and one halala"
+        },
+        {
+          "name": "mzn-portuguese",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "pt",
+            "profile": "MZN_COMMA",
+            "minorUnits": "650000"
+          },
+          "expected": "seis mil e quinhentos meticais"
+        },
+        {
+          "name": "mzn-portuguese-fraction",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "pt",
+            "profile": "MZN_COMMA",
+            "minorUnits": "101"
+          },
+          "expected": "um metical e um centavo"
+        },
+        {
+          "name": "idr-indonesian",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "id",
+            "profile": "IDR_COMMA",
+            "minorUnits": "18500000"
+          },
+          "expected": "seratus delapan puluh lima ribu rupiah"
+        },
+        {
+          "name": "idr-indonesian-fraction",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "id",
+            "profile": "IDR_COMMA",
+            "minorUnits": "101"
+          },
+          "expected": "satu rupiah satu sen"
+        },
+        {
+          "name": "idr-existing-whole-profile",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "id",
+            "profile": "IDR_DOT",
+            "minorUnits": "101"
+          },
+          "expected": "seratus satu rupiah"
+        },
+        {
+          "name": "sar-arabic-major",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "125000"
+          },
+          "expected": "ألف ومائتان وخمسون ريالا سعوديا"
+        },
+        {
+          "name": "sar-arabic-one",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "101"
+          },
+          "expected": "ريال سعودي واحد وهللة واحدة"
+        },
+        {
+          "name": "sar-arabic-two",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "202"
+          },
+          "expected": "ريالان سعوديان وهللتان"
+        },
+        {
+          "name": "sar-arabic-three",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "303"
+          },
+          "expected": "ثلاثة ريالات سعودية وثلاث هللات"
+        },
+        {
+          "name": "sar-arabic-eleven",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "1111"
+          },
+          "expected": "أحد عشر ريالا سعوديا وإحدى عشرة هللة"
+        },
+        {
+          "name": "sar-arabic-twelve",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "1212"
+          },
+          "expected": "اثنا عشر ريالا سعوديا واثنتا عشرة هللة"
+        },
+        {
+          "name": "sar-arabic-thirteen",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "1313"
+          },
+          "expected": "ثلاثة عشر ريالا سعوديا وثلاث عشرة هللة"
+        },
+        {
+          "name": "sar-arabic-twenty-one",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "2121"
+          },
+          "expected": "واحد وعشرون ريالا سعوديا وإحدى وعشرون هللة"
+        },
+        {
+          "name": "sar-arabic-twenty-two",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "2222"
+          },
+          "expected": "اثنان وعشرون ريالا سعوديا واثنتان وعشرون هللة"
+        },
+        {
+          "name": "sar-arabic-twenty-three",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ar",
+            "profile": "SAR_ARABIC",
+            "minorUnits": "2323"
+          },
+          "expected": "ثلاثة وعشرون ريالا سعوديا وثلاث وعشرون هللة"
+        },
+        {
+          "name": "ghs-group",
+          "operation": "money",
+          "input": {
+            "text": "3,473.50",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "347350",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "ghs-prefix",
+          "operation": "money",
+          "input": {
+            "text": "GHS 125.00",
+            "profile": "GHS_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "12500",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "ghs-currency",
+          "operation": "capture",
+          "input": {
+            "text": "GHS",
+            "profile": "GHS_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "GHS"
+          }
+        },
+        {
+          "name": "ghs-wrong-group",
+          "operation": "money",
+          "input": {
+            "text": "3 473.50",
+            "profile": "GHS_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ghs-excess-precision",
+          "operation": "money",
+          "input": {
+            "text": "1.001",
+            "profile": "GHS_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ghs-k-is-not-alias",
+          "operation": "money",
+          "input": {
+            "text": "K125.00",
+            "profile": "GHS_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "kes-ksh-prefix",
+          "operation": "money",
+          "input": {
+            "text": "Ksh1,250.00",
+            "profile": "KES_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "kes-ksh-currency",
+          "operation": "capture",
+          "input": {
+            "text": "Ksh",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "zmw-k-prefix",
+          "operation": "money",
+          "input": {
+            "text": "K1,020.75",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "102075",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "zmw-k-currency",
+          "operation": "capture",
+          "input": {
+            "text": "K",
+            "profile": "ZMW_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "ZMW"
+          }
+        },
+        {
+          "name": "kes-k-is-not-alias",
+          "operation": "money",
+          "input": {
+            "text": "K125.00",
+            "profile": "KES_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "zmw-ksh-is-not-alias",
+          "operation": "money",
+          "input": {
+            "text": "Ksh125.00",
+            "profile": "ZMW_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ghs-english-one-minor",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "en",
+            "profile": "GHS_DOT",
+            "minorUnits": "101"
+          },
+          "expected": "one Ghanaian cedi and one pesewa"
+        },
+        {
+          "name": "ghs-existing-twi-speech",
+          "operation": "spellAmount",
+          "input": {
+            "lang": "ak",
+            "profile": "GHS_DOT",
+            "minorUnits": "101"
+          },
+          "expected": "sidi baako ne pesewa baako"
+        }
+      ]
+    }
+  ]
+}

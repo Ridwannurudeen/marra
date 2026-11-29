@@ -1,0 +1,793 @@
+{
+  "family": "S",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "S01",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Exact D captures and fifteen-slot semantic output",
+      "cases": [
+        {
+          "name": "captures",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to Ada balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "10",
+              "Ada",
+              "100"
+            ]
+          }
+        },
+        {
+          "name": "typed",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "Ada",
+              "100"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": "Ada",
+              "balance": "10000",
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Full matching rejects prefix, trailing suffix and missing final anchor",
+      "cases": [
+        {
+          "name": "prefix",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "XKite Bank debit 10 to Ada balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "prefix"
+          }
+        },
+        {
+          "name": "suffix",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to Ada balance 100 end!",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "suffix"
+          }
+        },
+        {
+          "name": "missing-end",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to Ada balance 100",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "missing-anchor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "A normalized empty party cannot become a nonempty valid capture",
+      "cases": [
+        {
+          "name": "empty-party",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to  balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "missing-anchor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "A failed first capture never searches a later delimiter",
+      "cases": [
+        {
+          "name": "bad-first-amount",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit bad to 10 to Ada balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Second final delimiter rejects before any trailing-text suffix check",
+      "cases": [
+        {
+          "name": "repeated-final",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to Ada balance 100 end additional text end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Empty edges capture exact prefix and remainder without sentinels",
+      "cases": [
+        {
+          "name": "prefix-remainder",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "",
+              " Public bank notice ",
+              ""
+            ],
+            "text": "REFX Public bank notice local text",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "reference",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "REFX",
+              "local text"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Conflicting eligible matches refuse regardless of library order",
+      "cases": [
+        {
+          "name": "forward",
+          "operation": "selectMatch",
+          "input": {
+            "matches": [
+              {
+                "kind": "debit",
+                "captures": [
+                  "10",
+                  "Ada",
+                  "100"
+                ]
+              },
+              {
+                "kind": "credit",
+                "captures": [
+                  "10",
+                  "Ada",
+                  "100"
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguous-reading"
+          }
+        },
+        {
+          "name": "reverse",
+          "operation": "selectMatch",
+          "input": {
+            "matches": [
+              {
+                "kind": "credit",
+                "captures": [
+                  "10",
+                  "Ada",
+                  "100"
+                ]
+              },
+              {
+                "kind": "debit",
+                "captures": [
+                  "10",
+                  "Ada",
+                  "100"
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguous-reading"
+          }
+        },
+        {
+          "name": "different-captures",
+          "operation": "selectMatch",
+          "input": {
+            "matches": [
+              {
+                "kind": "debit",
+                "captures": [
+                  "10",
+                  "Ada",
+                  "100"
+                ]
+              },
+              {
+                "kind": "debit",
+                "captures": [
+                  "10",
+                  "Bo",
+                  "100"
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguous-reading"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Repeated middle delimiter rejects after the first valid text capture",
+      "cases": [
+        {
+          "name": "duplicate-for",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Bank payment to ",
+              " for ",
+              " posted successfully"
+            ],
+            "text": "Bank payment to Alice for lunch for Bob posted successfully",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "counterparty",
+                "other"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Overlapping KMP occurrences count; repeated valid suffixes are ambiguous",
+      "cases": [
+        {
+          "name": "overlap",
+          "operation": "kmp",
+          "input": {
+            "pattern": "aba",
+            "text": "ababa"
+          },
+          "expected": [
+            0,
+            2
+          ]
+        },
+        {
+          "name": "valid-suffix-repeat",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Public bank notice ",
+              " end"
+            ],
+            "text": "Public bank notice Ada end extra end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "counterparty"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Admitted P end-to-end positive with exact selected reading digest",
+      "cases": [
+        {
+          "name": "structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank posted debit 10 to Ada balance 100 end",
+              "Kite Bank posted debit 20 to Bo balance 110 end",
+              "Kite Bank posted debit 30 to Cy balance 120 end",
+              "Kite Bank posted debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank posted debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "admit",
+          "operation": "admit",
+          "input": {
+            "anchors": [
+              "Kite Bank posted debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "negativeCorpus": [
+              "Kite Bank offers a loan today",
+              "Kite Bank advert: save more now",
+              "Your account statement is ready",
+              "Maintenance tonight; services resume tomorrow",
+              "Happy birthday Ada",
+              "Kite Bank debit offer to everyone balance your life end"
+            ]
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "canonical",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank posted debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank posted debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20706F73746564206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 81,
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          }
+        },
+        {
+          "name": "scan",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank posted debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank posted debit 10 to Ada balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "10",
+              "Ada",
+              "100"
+            ]
+          }
+        },
+        {
+          "name": "extract",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "Ada",
+              "100"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": "Ada",
+              "balance": "10000",
+              "date": null,
+              "reference": null,
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            }
+          }
+        },
+        {
+          "name": "confirmed-selection",
+          "operation": "readingSelection",
+          "input": {
+            "plan": {
+              "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none"
+            },
+            "confirmedReadings": [
+              {
+                "digest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2",
+                "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+                "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+                "kind": "debit",
+                "effect": "debit",
+                "feeMode": "none"
+              }
+            ],
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          },
+          "expected": {
+            "ok": true,
+            "readingDigest": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2"
+          }
+        },
+        {
+          "name": "arrival",
+          "operation": "speech",
+          "input": {
+            "kind": "debit",
+            "senderKnown": true,
+            "sender": "Kite Bank",
+            "action": "arrival",
+            "amount": "1000",
+            "currency": "NGN",
+            "balance": "10000",
+            "counterparty": "Ada",
+            "offlineNameVoice": false,
+            "verified": true
+          },
+          "expected": {
+            "senderFirst": true,
+            "money": true,
+            "balance": false,
+            "code": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Capture validators never trim invalid empty/space edges",
+      "cases": [
+        {
+          "name": "''",
+          "operation": "capture",
+          "input": {
+            "text": "",
+            "slot": "counterparty",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "capture"
+          }
+        },
+        {
+          "name": "' Ada'",
+          "operation": "capture",
+          "input": {
+            "text": " Ada",
+            "slot": "counterparty",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "capture"
+          }
+        },
+        {
+          "name": "'Ada '",
+          "operation": "capture",
+          "input": {
+            "text": "Ada ",
+            "slot": "counterparty",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "capture"
+          }
+        },
+        {
+          "name": "'Ada'",
+          "operation": "capture",
+          "input": {
+            "text": "Ada",
+            "slot": "counterparty",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": true,
+            "value": "Ada"
+          }
+        },
+        {
+          "name": "scanner-adjacent-space",
+          "operation": "scanRaw",
+          "input": {
+            "anchors": [
+              "Public bank notice ",
+              " end"
+            ],
+            "text": "Public bank notice  Ada end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "counterparty"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "capture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "The pinned first anchor receives no duplicate-occurrence lookahead",
+      "cases": [
+        {
+          "name": "repeated-pinned-prefix",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Public bank notice ",
+              " end"
+            ],
+            "text": "Public bank notice Public bank notice Ada end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "counterparty"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "Public bank notice Ada"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

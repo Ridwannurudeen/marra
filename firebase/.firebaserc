@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "demo-marra-rules"
+  },
+  "targets": {
+    "<PROJECT_ID>": {
+      "hosting": {
+        "reader": ["<READER_SITE_ID>"],
+        "unknown": ["<COMPANION_SITE_ID>"]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-unknown/
+dist.nginx.conf
+dist-unknown.nginx.conf
+test-results/
+playwright-report/
+.firebase/
+*.log
+.env
+.env.*
+!.env.example

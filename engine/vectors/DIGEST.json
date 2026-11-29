@@ -1,0 +1,453 @@
+{
+  "family": "DIGEST",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "C01-D",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 74,
+            "hash": "EB4A00043B6AAA4FC10444A5614E23A233A264B2765FD94C8694962DCD040454"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 74,
+            "hash": "EB4A00043B6AAA4FC10444A5614E23A233A264B2765FD94C8694962DCD040454"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U03-CAFE",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E436166C3A92042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 75,
+            "hash": "3296E39D39DDE061019DE4EA9A2EC8C4D8E4606BA8DBED83139CD1D07EF2C3FA"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Caf\u00e9 Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eCaf\u00e9 Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E436166C3A92042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 75,
+            "hash": "3296E39D39DDE061019DE4EA9A2EC8C4D8E4606BA8DBED83139CD1D07EF2C3FA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U04-EMOJI",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20F09F91A9E2808DF09F92BB206465626974201F20746F201F2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 86,
+            "hash": "CE4C0DDA1FC445696069716ED38C2631618E653B2ABB7EFEF30B3C5ADA500F13"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank \ud83d\udc69\u200d\ud83d\udcbb debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank \ud83d\udc69\u200d\ud83d\udcbb debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20F09F91A9E2808DF09F92BB206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 86,
+            "hash": "CE4C0DDA1FC445696069716ED38C2631618E653B2ABB7EFEF30B3C5ADA500F13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02-CREDIT",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20637265646974201F20746F201F2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 75,
+            "hash": "20423FFAC5366F8672B27E4D66F5FB3A23D61F5D1D37F147E65E1000C98546A4"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank credit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank credit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20637265646974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 75,
+            "hash": "20423FFAC5366F8672B27E4D66F5FB3A23D61F5D1D37F147E65E1000C98546A4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03-BRACES",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B206465626974207B201F207D2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 73,
+            "hash": "727FF17A886769BFBDA18D9BE01304404D6DF5D5594EFD7E157DAD653FA1A961"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank debit { ",
+              " } balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank debit { \u001f } balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B206465626974207B201F207D2062616C616E6365201F20656E64",
+            "byteLength": 73,
+            "hash": "727FF17A886769BFBDA18D9BE01304404D6DF5D5594EFD7E157DAD653FA1A961"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S10-P",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20706F73746564206465626974201F20746F201F2062616C616E6365201F20656E64"
+          },
+          "expected": {
+            "byteLength": 81,
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank posted debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank posted debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20706F73746564206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 81,
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGEST-TYPING-P",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "545950494E472D411F64656269741F4E474E5F444F541E616D6F756E741F636F756E74657270617274791F62616C616E6365"
+          },
+          "expected": {
+            "byteLength": 50,
+            "hash": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "typingDigest",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "canonical": "TYPING-A\u001fdebit\u001fNGN_DOT\u001eamount\u001fcounterparty\u001fbalance",
+            "hex": "545950494E472D411F64656269741F4E474E5F444F541E616D6F756E741F636F756E74657270617274791F62616C616E6365",
+            "byteLength": 50,
+            "hash": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGEST-READING-P",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "52454144494E472D411F393533414235373233344346334237323645464630383941413132313244393435433132443443373030364539443237443335374135383437363636433043321F384637394234304446333543343237353737323842443736343530413241304533354530343934463835373743424542363844423731443136453545323246331F6578706C61696E2D611F504852415345424F4F4B2D411F666978747572652D6D6F64656C1F666978747572652D762D6F6E651F5A45524F1F64656269741F64656269741F6E6F6E651F6E6F6E651F301E6D6F6E65792D6C6566743D616D6F756E741F70617274792D707269766174653D636F756E74657270617274791F62616C616E63652D707269766174653D62616C616E6365"
+          },
+          "expected": {
+            "byteLength": 288,
+            "hash": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "readingDigest",
+          "input": {
+            "reading": {
+              "version": "READING-A",
+              "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+              "typingDigest": "8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3",
+              "promptVersion": "explain-a",
+              "phrasebookVersion": "PHRASEBOOK-A",
+              "modelKey": "fixture-model",
+              "modelVersion": "fixture-v-one",
+              "temperature": 0,
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "tariffId": "none",
+              "tariffPage": 0,
+              "steps": [
+                {
+                  "phrase": "money-left",
+                  "slot": "amount"
+                },
+                {
+                  "phrase": "party-private",
+                  "slot": "counterparty"
+                },
+                {
+                  "phrase": "balance-private",
+                  "slot": "balance"
+                }
+              ]
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "canonical": "READING-A\u001f953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2\u001f8F79B40DF35C42757728BD76450A2A0E35E0494F8577CBEB68DB71D16E5E22F3\u001fexplain-a\u001fPHRASEBOOK-A\u001ffixture-model\u001ffixture-v-one\u001fZERO\u001fdebit\u001fdebit\u001fnone\u001fnone\u001f0\u001emoney-left=amount\u001fparty-private=counterparty\u001fbalance-private=balance",
+            "hex": "52454144494E472D411F393533414235373233344346334237323645464630383941413132313244393435433132443443373030364539443237443335374135383437363636433043321F384637394234304446333543343237353737323842443736343530413241304533354530343934463835373743424542363844423731443136453545323246331F6578706C61696E2D611F504852415345424F4F4B2D411F666978747572652D6D6F64656C1F666978747572652D762D6F6E651F5A45524F1F64656269741F64656269741F6E6F6E651F6E6F6E651F301E6D6F6E65792D6C6566743D616D6F756E741F70617274792D707269766174653D636F756E74657270617274791F62616C616E63652D707269766174653D62616C616E6365",
+            "byteLength": 288,
+            "hash": "D117F7946E39D642DA5B2095511C0792FF3D6ABF68E7AB9A195CCA5DD3633AC2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGEST-PROPOSER-P-A",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D52454144494E472D411E393533414235373233344346334237323645464630383941413132313244393435433132443443373030364539443237443335374135383437363636433043321E73796E7468657469632D746561636865722D61"
+          },
+          "expected": {
+            "byteLength": 100,
+            "hash": "028A8C7A78563B2D341E803DBA1D005BBCC43C43D57F648DBCFC3C6FFAD2F1B2"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "accountTag",
+          "input": {
+            "hash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+            "uid": "synthetic-teacher-a"
+          },
+          "expected": {
+            "hash": "028A8C7A78563B2D341E803DBA1D005BBCC43C43D57F648DBCFC3C6FFAD2F1B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGEST-SENDER-KITE",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D53454E4445522D411E6170703A636F6D2E6B6974652E62616E6B"
+          },
+          "expected": {
+            "byteLength": 32,
+            "hash": "BF1BC49636CB2F4386CA5A11D149D5E3ABC8B8B2C24B58CF697CD7BB983A237D"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "senderDigest",
+          "input": {
+            "key": "app:com.kite.bank"
+          },
+          "expected": {
+            "hash": "BF1BC49636CB2F4386CA5A11D149D5E3ABC8B8B2C24B58CF697CD7BB983A237D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGEST-BEHAVIOUR-P-A",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "4D415252412D4245484156494F55522D411E424631424334393633364342324634333836434135413131443134394435453341424338423842324332344235384346363937434437424239383341323337441E393533414235373233344346334237323645464630383941413132313244393435433132443443373030364539443237443335374135383437363636433043321E73796E7468657469632D746561636865722D61"
+          },
+          "expected": {
+            "byteLength": 167,
+            "hash": "EF4129A83840898FB2E3EFF4F1643EC42631D03978EF5D210D847F90738EC157"
+          }
+        },
+        {
+          "name": "construct-preimage",
+          "operation": "behaviourDigest",
+          "input": {
+            "senderHash": "BF1BC49636CB2F4386CA5A11D149D5E3ABC8B8B2C24B58CF697CD7BB983A237D",
+            "candidateHash": "953AB57234CF3B726EFF089AA1212D945C12D4C7006E9D27D357A5847666C0C2",
+            "uid": "synthetic-teacher-a"
+          },
+          "expected": {
+            "hash": "EF4129A83840898FB2E3EFF4F1643EC42631D03978EF5D210D847F90738EC157"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SEPARATOR-US",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "1F"
+          },
+          "expected": {
+            "byteLength": 1,
+            "hash": "FFE679BB831C95B67DC17819C63C5090D221AAC6F4C7BF530F594AB43D21FA1E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SEPARATOR-RS",
+      "spec": "docs/SPEC-template.md#digest-check",
+      "description": "Exact constructed preimage from both Digest check appendices",
+      "cases": [
+        {
+          "name": "exact-preimage",
+          "operation": "sha256",
+          "input": {
+            "hex": "1E"
+          },
+          "expected": {
+            "byteLength": 1,
+            "hash": "9652595F37EDD08C51DFA26567E6CD76E6FA2709C3E578478CA398D316837A7A"
+          }
+        }
+      ]
+    }
+  ]
+}

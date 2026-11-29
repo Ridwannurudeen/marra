@@ -1,0 +1,969 @@
+{
+    "schemaVersion": 3,
+    "synthetic": true,
+    "mode": "STABLE",
+    "requestedInferenceMode": "ONLY_ON_DEVICE",
+    "cloudEnabled": false,
+    "source": "app:com.android.shell",
+    "projectId": "marra-dev-r80",
+    "startedAt": "2026-11-24T14:12:06.526567Z",
+    "finishedAt": "2026-11-24T14:14:51.265495Z",
+    "outcome": "completed",
+    "fixtureSha256": "459ab2c6fcdd80ea2018de3a863d7679a90b799416a3d9de6bfa240c373330f9",
+    "teachingPath": "TeachingService.preparePublic -> NanoTeacher.complete -> FirebaseNanoSdk",
+    "device": {
+        "serial": "redacted",
+        "model": "Pixel 10 Pro XL",
+        "api": 37,
+        "package": "xyz.marra.android",
+        "versionName": "0.1.0",
+        "versionCode": 1
+    },
+    "casePacingMs": 5000,
+    "plannedSets": 6,
+    "completedSets": 6,
+    "requiredPassedSets": 5,
+    "passedSets": 0,
+    "failedSets": 6,
+    "setsRetainingPersonalValues": 0,
+    "generationCalls": 36,
+    "inferenceSources": {
+        "ON_DEVICE": 30,
+        "unresolved": 6
+    },
+    "actualModels": [
+        "nano-v4-full"
+    ],
+    "allSuccessfulCallsOnDevice": true,
+    "allSetsForeground": true,
+    "pass": false,
+    "sets": [
+        {
+            "setId": "kopa-debit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 20652.90788,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5398.92365,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3254.104586,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3385.467867,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3403.785393,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4051.812972,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 66.925183,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 2
+        },
+        {
+            "setId": "kopa-credit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 20285.81775,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5404.684432,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3611.832294,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3265.223362,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3371.103493,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3475.171539,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 61.369271,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 2
+        },
+        {
+            "setId": "vezqari-debit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 21342.665303,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5365.526722,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4056.65003,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3656.753389,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3607.921904,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3490.642346,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 78.987865,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 5,
+            "fallbackBlankCount": 6
+        },
+        {
+            "setId": "vezqari-credit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 23149.234679,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5426.716228,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3759.120003,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5156.16279,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3955.116305,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3621.981409,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 81.218958,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 4,
+            "fallbackBlankCount": 5
+        },
+        {
+            "setId": "qelvorie-credit-varying-personal",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 23866.026945,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5327.734717,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5907.084484,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3791.301487,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3797.646019,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3726.084898,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 67.617761,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 3
+        },
+        {
+            "setId": "qelvorie-credit",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.UnknownException",
+                "reason": null,
+                "stage": "TYPING",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "java.lang.IllegalArgumentException",
+                    "java.lang.ClassNotFoundException",
+                    "java.lang.ClassNotFoundException"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 24316.585357,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5344.340525,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5685.679093,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3755.43331,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4080.804847,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4007.920992,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 67.653073,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.UnknownException",
+                        "reason": null,
+                        "stage": "TYPING",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": null,
+                        "aiCoreErrorCode": null,
+                        "aiCoreErrorType": null,
+                        "causes": [
+                            "java.lang.IllegalArgumentException",
+                            "java.lang.ClassNotFoundException",
+                            "java.lang.ClassNotFoundException"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 1,
+            "foregroundEpochAtEnd": 1,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 3
+        }
+    ],
+    "interruptedAttempts": [],
+    "interruptions": [
+        {
+            "startedAtElapsedMs": 24017992,
+            "durationMs": 643,
+            "recovered": true,
+            "topActivity": "topResumedActivity not observed during interruption"
+        }
+    ]
+}

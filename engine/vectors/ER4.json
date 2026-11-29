@@ -1,0 +1,748 @@
+{
+  "family": "ER4",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "ER4-PASTED-PROVENANCE",
+      "spec": "engine/README.md#synthetic-practice-and-pasted-message-speech",
+      "description": "Paste caveat plus private speech, without sender or numeric capability; OTP and redaction first",
+      "cases": [
+        {
+          "name": "library-match",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "Kite Bank posted credit 10 from Ada balance 100 end"
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "unknown-format",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "A local personal message 1250"
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "synthetic-match",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "Kite Practice Bank credit 12.50 from Ada balance 100 end"
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "unicode",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\u0915\u093f\u0930\u0923 \u0915\u094b \u0967\u0968.\u096b\u0966 \u092a\u094d\u0930\u093e\u092a\u094d\u0924"
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "ui-cannot-promote",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "Kite Bank posted credit 10 from Ada balance 100 end",
+            "verified": true,
+            "sender": "REAL BANK",
+            "kind": "credit",
+            "fields": {
+              "amount": "1000",
+              "balance": "10000"
+            },
+            "independentNonOtpEvidence": true
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "otp-en",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "passcode 123456",
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otp-fr",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "mot de passe 123456",
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otp-ha",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "lambar sirri 123456",
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otp-sw",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "msimbo 123456",
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otp-hi",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\u0915\u094b\u0921 123456",
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-true",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "otpSignal": true,
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-1",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "otpSignal": 1,
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-\"yes\"",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "otpSignal": "yes",
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-{}",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "otpSignal": {},
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-[]",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "otpSignal": [],
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "otpSignal-missing-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "otpSignal": true
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-true",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "uncertainCode": true,
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-1",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "uncertainCode": 1,
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-\"yes\"",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "uncertainCode": "yes",
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-{}",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "uncertainCode": {},
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-[]",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "uncertainCode": [],
+            "redacted": true,
+            "sender": "MUST NOT SPEAK"
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "uncertainCode-missing-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "uncertainCode": true
+          },
+          "expected": [
+            {
+              "phrase": "secret-code",
+              "value": "Secret code. Tell no one."
+            }
+          ]
+        },
+        {
+          "name": "redacted",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800",
+            "redacted": true
+          },
+          "expected": [
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "redacted-no-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "redacted": true
+          },
+          "expected": [
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "false-signals",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "Kite Bank credit 10 end",
+            "otpSignal": false,
+            "uncertainCode": false,
+            "redacted": false
+          },
+          "expected": [
+            {
+              "phrase": "pasted-message",
+              "value": "This message was pasted. Its sender cannot be checked."
+            },
+            {
+              "phrase": "private-message"
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": ""
+          },
+          "expected": {
+            "ok": false,
+            "stage": "normalized-limit"
+          }
+        },
+        {
+          "name": "unpaired",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "\ud800"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "bom",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "x\ufeff"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "raw-too-long",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "raw-limit"
+          }
+        },
+        {
+          "name": "too-many-tokens",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "token-limit"
+          }
+        },
+        {
+          "name": "missing-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "input"
+          }
+        },
+        {
+          "name": "null-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": null
+          },
+          "expected": {
+            "ok": false,
+            "stage": "input"
+          }
+        },
+        {
+          "name": "number-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "paste"
+            },
+            "text": 10
+          },
+          "expected": {
+            "ok": false,
+            "stage": "input"
+          }
+        },
+        {
+          "name": "reject-source-missing",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-null",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": null
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-string",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": "paste"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-number",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": 1
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-array",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": []
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-empty-object",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": {}
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-wrong-case",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": {
+              "kind": "Paste"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-share",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": {
+              "kind": "share"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-app-listener",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": {
+              "kind": "app",
+              "package": "com.synthetic.bank"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-sms-listener",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "text": "Kite Bank credit 10 from Ada balance 100 end",
+            "source": {
+              "kind": "sms",
+              "originatingAddress": "SYNTHETIC"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-before-otp-flags",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.synthetic.bank"
+            },
+            "otpSignal": true,
+            "uncertainCode": true,
+            "redacted": true,
+            "text": "\ud800"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        },
+        {
+          "name": "reject-source-before-missing-text",
+          "operation": "pastedSpeechEvents",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.synthetic.bank"
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "source"
+          }
+        }
+      ]
+    }
+  ]
+}

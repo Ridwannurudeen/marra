@@ -1,0 +1,3645 @@
+{
+  "family": "TYPING-FIX2",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "TYPING-FIX2",
+      "spec": "docs/SPEC-template.md#8-the-15-slots-and-their-votes",
+      "description": "Named typing refusals, truth-source six-fixture teaching, and value-free redacted constants.",
+      "cases": [
+        {
+          "name": "plan-shape",
+          "operation": "validateTyping",
+          "input": {
+            "typing": {
+              "version": "bad",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:plan-shape"
+          }
+        },
+        {
+          "name": "blank-count",
+          "operation": "validateTyping",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            },
+            "blankCount": 2
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:blank-count"
+          }
+        },
+        {
+          "name": "slot",
+          "operation": "validateTyping",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "bad"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:slot"
+          }
+        },
+        {
+          "name": "money-profile-required",
+          "operation": "validateTyping",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NONE",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-profile-required"
+          }
+        },
+        {
+          "name": "digit",
+          "operation": "money",
+          "input": {
+            "text": "x",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:digit"
+          }
+        },
+        {
+          "name": "mixed-digits",
+          "operation": "money",
+          "input": {
+            "text": "1١",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:mixed-digits"
+          }
+        },
+        {
+          "name": "money-profile",
+          "operation": "money",
+          "input": {
+            "text": "1",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-profile"
+          }
+        },
+        {
+          "name": "money-sign",
+          "operation": "money",
+          "input": {
+            "text": "-1",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-sign"
+          }
+        },
+        {
+          "name": "money-decimal",
+          "operation": "money",
+          "input": {
+            "text": "1.2.3",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-decimal"
+          }
+        },
+        {
+          "name": "money-fraction",
+          "operation": "money",
+          "input": {
+            "text": "1.123",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-fraction"
+          }
+        },
+        {
+          "name": "money-indian-grouping",
+          "operation": "money",
+          "input": {
+            "text": "123,456",
+            "profile": "INR_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-indian-grouping"
+          }
+        },
+        {
+          "name": "money-grouping",
+          "operation": "money",
+          "input": {
+            "text": "1,23",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-grouping"
+          }
+        },
+        {
+          "name": "time12-shape",
+          "operation": "time",
+          "input": {
+            "text": "123:45pm"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:time12-shape"
+          }
+        },
+        {
+          "name": "time12-range",
+          "operation": "time",
+          "input": {
+            "text": "13:45pm"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:time12-range"
+          }
+        },
+        {
+          "name": "time24-shape",
+          "operation": "time",
+          "input": {
+            "text": "1:45"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:time24-shape"
+          }
+        },
+        {
+          "name": "time24-range",
+          "operation": "time",
+          "input": {
+            "text": "24:00"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:time24-range"
+          }
+        },
+        {
+          "name": "currency-shape",
+          "operation": "capture",
+          "input": {
+            "text": "GBP",
+            "slot": "currency",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:currency-shape"
+          }
+        },
+        {
+          "name": "date-shape",
+          "operation": "capture",
+          "input": {
+            "text": "Monday",
+            "slot": "date",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:date-shape"
+          }
+        },
+        {
+          "name": "identifier-length",
+          "operation": "capture",
+          "input": {
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "slot": "reference",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:identifier-length"
+          }
+        },
+        {
+          "name": "phone-shape",
+          "operation": "capture",
+          "input": {
+            "text": "+123x",
+            "slot": "phone",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:phone-shape"
+          }
+        },
+        {
+          "name": "phone-length",
+          "operation": "capture",
+          "input": {
+            "text": "+12",
+            "slot": "phone",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:phone-length"
+          }
+        },
+        {
+          "name": "text-length",
+          "operation": "capture",
+          "input": {
+            "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "slot": "counterparty",
+            "profile": "NONE"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:text-length"
+          }
+        },
+        {
+          "name": "duplicate-slot",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "20"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:duplicate-slot"
+          }
+        },
+        {
+          "name": "copied-money-profile",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Bank debit ",
+              " end"
+            ],
+            "copiedValues": [],
+            "profile": "INVALID"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:copied-money-profile"
+          }
+        },
+        {
+          "name": "derivation-shape",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": []
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:derivation-shape"
+          }
+        },
+        {
+          "name": "derivation-money-profile",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "10"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "BAD"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:derivation-money-profile"
+          }
+        },
+        {
+          "name": "derivation-fields",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "10"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10"
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:derivation-fields"
+          }
+        },
+        {
+          "name": "derivation-field-shape",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "10"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": null,
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:derivation-field-shape"
+          }
+        },
+        {
+          "name": "extraction-fields",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-fields"
+          }
+        },
+        {
+          "name": "extraction-other-shape",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": []
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-other-shape"
+          }
+        },
+        {
+          "name": "extraction-field-shape",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": "",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-field-shape"
+          }
+        },
+        {
+          "name": "extraction-mismatch",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "99",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        },
+        {
+          "name": "extraction-list-mismatch",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "other",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Fictional"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Bo"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Cy"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Eko"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-list-mismatch"
+          }
+        },
+        {
+          "name": "unmatched-varying",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "other",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 branch Mystery0 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 branch Mystery1 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 branch Mystery2 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 branch Mystery3 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:unmatched-varying"
+          }
+        },
+        {
+          "name": "redacted-mismatch",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "redacted",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:redacted-mismatch"
+          }
+        },
+        {
+          "name": "redacted-constant",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted",
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Fictional Institution Public bank debit 10 to Ada balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Ada",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Fictional Institution Public bank debit 11 to Bo balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Bo",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Fictional Institution Public bank debit 12 to Cy balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Cy",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Fictional Institution Public bank debit 13 to Eko balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Eko",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "anchors": [
+              "",
+              " Public bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "typing": {
+              "slots": [
+                "redacted",
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          }
+        },
+        {
+          "name": "host-kopa-debit",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "POS/HALVERN STORES",
+                    "balance": "84,210.55",
+                    "date": "12-11-2026",
+                    "reference": "KP88213",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,200.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "AIRTIME/QUILLTEL MOBILE",
+                    "balance": "231,010.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88402",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "45,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "WEB/LUMENFIELD ELECTRIC",
+                    "balance": "185,260.55",
+                    "date": "15-11-2026",
+                    "reference": "KP88655",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "7,300.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "POS/TANDEM HARDWARE",
+                    "balance": "177,960.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88811",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "t1:kopa:1",
+            "t1:kopa:3",
+            "t1:kopa:4",
+            "t1:kopa:1"
+          ],
+          "derivedSampleIndices": [
+            3
+          ]
+        },
+        {
+          "name": "host-kopa-credit",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN150,000.00 | CR | Desc: TRF FROM BELLAMY OKORO-FENN | Bal: NGN234,210.55 | Date: 13-11-2026 | Ref: KP88347",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "150,000.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM BELLAMY OKORO-FENN",
+                    "balance": "234,210.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88347",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN8,400.00 | CR | Desc: TRF FROM TEMPERANCE ADU-WREN | Bal: NGN193,660.55 | Date: 16-11-2026 | Ref: KP88790",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "8,400.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM TEMPERANCE ADU-WREN",
+                    "balance": "193,660.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88790",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN62,300.00 | CR | Desc: TRF FROM ZELDEN QUILL-MORROW | Bal: NGN255,960.55 | Date: 17-11-2026 | Ref: KP88923",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "62,300.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM ZELDEN QUILL-MORROW",
+                    "balance": "255,960.55",
+                    "date": "17-11-2026",
+                    "reference": "KP88923",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN14,650.00 | CR | Desc: TRF FROM FERNAVEN LIND-VALE | Bal: NGN270,610.55 | Date: 18-11-2026 | Ref: KP89041",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "14,650.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM FERNAVEN LIND-VALE",
+                    "balance": "270,610.55",
+                    "date": "18-11-2026",
+                    "reference": "KP89041",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "t1:kopa:2",
+            "t1:kopa:5",
+            "t1:kopa:2",
+            "t1:kopa:5"
+          ],
+          "derivedSampleIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "host-vezqari-debit",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "amount",
+                "fee",
+                "other",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date",
+                "time"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 4,500.00 | Fee: NGN 25.00 | Total: NGN 4,525.00\nTo: MELQO SUPPLIES\nLedger balance: NGN 55,475.00 | Available balance: NGN 54,225.00\nDate: 21/11/26 | Time: 12:36",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "4,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "MELQO SUPPLIES",
+                    "balance": "55,475.00",
+                    "date": "21/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "12:36",
+                    "fee": "25.00",
+                    "availableBalance": "54,225.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": [
+                      "4,525.00"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 875.50 | Fee: NGN 9.50 | Total: NGN 885.00\nTo: VORILA TEA\nLedger balance: NGN 54,590.00 | Available balance: NGN 53,340.00\nDate: 22/11/26 | Time: 17:42",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "875.50",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "VORILA TEA",
+                    "balance": "54,590.00",
+                    "date": "22/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "17:42",
+                    "fee": "9.50",
+                    "availableBalance": "53,340.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": [
+                      "885.00"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 1,230.00 | Fee: NGN 15.00 | Total: NGN 1,245.00\nTo: TALVERN GLASS\nLedger balance: NGN 53,345.00 | Available balance: NGN 52,095.00\nDate: 25/11/26 | Time: 09:28",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,230.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "TALVERN GLASS",
+                    "balance": "53,345.00",
+                    "date": "25/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "09:28",
+                    "fee": "15.00",
+                    "availableBalance": "52,095.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": [
+                      "1,245.00"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 2,760.00 | Fee: NGN 30.00 | Total: NGN 2,790.00\nTo: FERULI PAPER\nLedger balance: NGN 50,555.00 | Available balance: NGN 49,305.00\nDate: 26/11/26 | Time: 15:47",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,760.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "FERULI PAPER",
+                    "balance": "50,555.00",
+                    "date": "26/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "15:47",
+                    "fee": "30.00",
+                    "availableBalance": "49,305.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": [
+                      "2,790.00"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "amount",
+                "fee",
+                "other",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date",
+                "time"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "heldout:h01:2",
+            "heldout:h01:4",
+            "heldout:h01:2",
+            "heldout:h01:4"
+          ],
+          "derivedSampleIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "host-vezqari-credit",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date",
+                "time"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 3,450.00\nFrom: ELVORA DUSKEL\nLedger balance: NGN 58,000.00 | Available balance: NGN 56,750.00\nDate: 24/11/26 | Time: 13:19",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,450.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "ELVORA DUSKEL",
+                    "balance": "58,000.00",
+                    "date": "24/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "13:19",
+                    "fee": null,
+                    "availableBalance": "56,750.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 7,830.00\nFrom: VELDRON QALEN\nLedger balance: NGN 65,830.00 | Available balance: NGN 64,580.00\nDate: 25/11/26 | Time: 08:43",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "7,830.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "VELDRON QALEN",
+                    "balance": "65,830.00",
+                    "date": "25/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "08:43",
+                    "fee": null,
+                    "availableBalance": "64,580.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 2,170.00\nFrom: MOLERI TAVEN\nLedger balance: NGN 68,000.00 | Available balance: NGN 66,750.00\nDate: 26/11/26 | Time: 16:32",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,170.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "MOLERI TAVEN",
+                    "balance": "68,000.00",
+                    "date": "26/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "16:32",
+                    "fee": null,
+                    "availableBalance": "66,750.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 9,260.00\nFrom: FERULI QUEN\nLedger balance: NGN 77,260.00 | Available balance: NGN 76,010.00\nDate: 27/11/26 | Time: 11:57",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "9,260.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "FERULI QUEN",
+                    "balance": "77,260.00",
+                    "date": "27/11/26",
+                    "reference": null,
+                    "account": "XXXX4821",
+                    "holderName": "ZELORI VASKEN",
+                    "time": "11:57",
+                    "fee": null,
+                    "availableBalance": "76,010.00",
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date",
+                "time"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "heldout:h01:8",
+            "heldout:h01:8",
+            "heldout:h01:8",
+            "heldout:h01:8"
+          ],
+          "derivedSampleIndices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "host-qelvorie-credit-varying-personal",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [
+              "Banque Qelvorie"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "XOF_COMMA",
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "reference",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Banque Qelvorie\nBonjour NOLÉRI TAVEN — agence de Vérulane.\nCompte : XX-**6139 | Référence : QV/2111/13\nOpération : virement reçu\nMontant : 36 200 XOF\nÉmetteur : VÉLORA TUNEN\nSolde comptable : 236 200 XOF | Solde disponible : 226 200 XOF\nLe 21.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "36 200",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "VÉLORA TUNEN",
+                    "balance": "236 200",
+                    "date": "21.11.2026",
+                    "reference": "QV/2111/13",
+                    "account": "XX-**6139",
+                    "holderName": "NOLÉRI TAVEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "226 200",
+                    "phone": null,
+                    "branch": "Vérulane",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour FÉRULA QIVEN — agence de Talévore.\nCompte : XX-**2947 | Référence : QV/2211/14\nOpération : virement reçu\nMontant : 8 450 XOF\nÉmetteur : NORÉVA QALEN\nSolde comptable : 168 450 XOF | Solde disponible : 158 450 XOF\nLe 22.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "8 450",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "NORÉVA QALEN",
+                    "balance": "168 450",
+                    "date": "22.11.2026",
+                    "reference": "QV/2211/14",
+                    "account": "XX-**2947",
+                    "holderName": "FÉRULA QIVEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "158 450",
+                    "phone": null,
+                    "branch": "Talévore",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour MÉLORI SAVEN — agence de Qérulane.\nCompte : XX-**5873 | Référence : QV/2511/15\nOpération : virement reçu\nMontant : 21 700 XOF\nÉmetteur : TALÉRI VASQU\nSolde comptable : 321 700 XOF | Solde disponible : 311 700 XOF\nLe 25.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "21 700",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "TALÉRI VASQU",
+                    "balance": "321 700",
+                    "date": "25.11.2026",
+                    "reference": "QV/2511/15",
+                    "account": "XX-**5873",
+                    "holderName": "MÉLORI SAVEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "311 700",
+                    "phone": null,
+                    "branch": "Qérulane",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour VORÉLI NALQU — agence de Félarive.\nCompte : XX-**7614 | Référence : QV/2611/16\nOpération : virement reçu\nMontant : 59 300 XOF\nÉmetteur : MÉRAVA NOLQU\nSolde comptable : 459 300 XOF | Solde disponible : 449 300 XOF\nLe 26.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "59 300",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "MÉRAVA NOLQU",
+                    "balance": "459 300",
+                    "date": "26.11.2026",
+                    "reference": "QV/2611/16",
+                    "account": "XX-**7614",
+                    "holderName": "VORÉLI NALQU",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "449 300",
+                    "phone": null,
+                    "branch": "Félarive",
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "reference",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "heldout:h04:1",
+            "heldout:h04:4",
+            "heldout:h04:1",
+            "heldout:h04:4"
+          ],
+          "derivedSampleIndices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "host-qelvorie-credit",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [
+              "Banque Qelvorie"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "XOF_COMMA",
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "reference",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2111/01\nOpération : virement reçu\nMontant : 45 000 XOF\nÉmetteur : MÉRIVA QOLEN\nSolde comptable : 330 000 XOF | Solde disponible : 320 000 XOF\nLe 21.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "45 000",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "MÉRIVA QOLEN",
+                    "balance": "330 000",
+                    "date": "21.11.2026",
+                    "reference": "QV/2111/01",
+                    "account": "XX-**8425",
+                    "holderName": "ÉLORI VASQUEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "320 000",
+                    "phone": null,
+                    "branch": "Néravelle",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2211/04\nOpération : virement reçu\nMontant : 12 000 XOF\nÉmetteur : VÉLUNE DARQO\nSolde comptable : 323 250 XOF | Solde disponible : 313 250 XOF\nLe 22.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12 000",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "VÉLUNE DARQO",
+                    "balance": "323 250",
+                    "date": "22.11.2026",
+                    "reference": "QV/2211/04",
+                    "account": "XX-**8425",
+                    "holderName": "ÉLORI VASQUEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "313 250",
+                    "phone": null,
+                    "branch": "Néravelle",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2511/09\nOpération : virement reçu\nMontant : 26 400 XOF\nÉmetteur : NOLÉRA TAVU\nSolde comptable : 349 650 XOF | Solde disponible : 339 650 XOF\nLe 25.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "26 400",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "NOLÉRA TAVU",
+                    "balance": "349 650",
+                    "date": "25.11.2026",
+                    "reference": "QV/2511/09",
+                    "account": "XX-**8425",
+                    "holderName": "ÉLORI VASQUEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "339 650",
+                    "phone": null,
+                    "branch": "Néravelle",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2611/10\nOpération : virement reçu\nMontant : 8 750 XOF\nÉmetteur : FÉRULI QAVEN\nSolde comptable : 358 400 XOF | Solde disponible : 348 400 XOF\nLe 26.11.2026",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "8 750",
+                    "currency": "XOF",
+                    "direction": "credit",
+                    "counterparty": "FÉRULI QAVEN",
+                    "balance": "358 400",
+                    "date": "26.11.2026",
+                    "reference": "QV/2611/10",
+                    "account": "XX-**8425",
+                    "holderName": "ÉLORI VASQUEN",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": "348 400",
+                    "phone": null,
+                    "branch": "Néravelle",
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "slots": [
+                "holderName",
+                "branch",
+                "account",
+                "reference",
+                "amount",
+                "counterparty",
+                "balance",
+                "availableBalance",
+                "date"
+              ]
+            }
+          },
+          "sourceCaseIds": [
+            "heldout:h04:1",
+            "heldout:h04:4",
+            "heldout:h04:1",
+            "heldout:h04:4"
+          ],
+          "derivedSampleIndices": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "constant-partial-copy-is-not-redacted",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Taluvin mystery"
+                ],
+                [
+                  "Taluvin mystery"
+                ],
+                [
+                  "Taluvin mystery"
+                ],
+                [
+                  "Taluvin mystery"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "constant-one-sample-copy-is-not-redacted",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Taluvin"
+                ],
+                [
+                  "Taluvin"
+                ],
+                [
+                  "Taluvin"
+                ],
+                [
+                  "Taluvin"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "holder-unknown-suffix-is-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Fictional 0!"
+                ],
+                [
+                  "Fictional 1!"
+                ],
+                [
+                  "Fictional 2!"
+                ],
+                [
+                  "Fictional 3!"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Fictional 0",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Fictional 1",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Fictional 2",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": "Fictional 3",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "branch-extra-word-is-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Taluvin extra"
+                ],
+                [
+                  "Taluvin extra"
+                ],
+                [
+                  "Taluvin extra"
+                ],
+                [
+                  "Taluvin extra"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "routing-prefix-needs-retained-anchor",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Fictional Party 0"
+                ],
+                [
+                  "Fictional Party 1"
+                ],
+                [
+                  "Fictional Party 2"
+                ],
+                [
+                  "Fictional Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "TRF FROM Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "TRF FROM Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "TRF FROM Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "TRF FROM Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "unknown-routing-prefix-is-unresolved",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Bank debit ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "Fictional Party 0"
+                ],
+                [
+                  "Fictional Party 1"
+                ],
+                [
+                  "Fictional Party 2"
+                ],
+                [
+                  "Fictional Party 3"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "10",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "ROUTE FROM Fictional Party 0",
+                  "balance": "100",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "11",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "ROUTE FROM Fictional Party 1",
+                  "balance": "101",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "12",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "ROUTE FROM Fictional Party 2",
+                  "balance": "102",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "13",
+                  "currency": null,
+                  "direction": "debit",
+                  "counterparty": "ROUTE FROM Fictional Party 3",
+                  "balance": "103",
+                  "date": null,
+                  "reference": null,
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "matched-constant-cannot-be-redacted",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "redacted",
+                "balance"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank debit 10 to Fictional balance 100 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "10",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Fictional",
+                    "balance": "100",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 11 to Fictional balance 101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "11",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Fictional",
+                    "balance": "101",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 12 to Fictional balance 102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Fictional",
+                    "balance": "102",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank debit 13 to Fictional balance 103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "13",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "Fictional",
+                    "balance": "103",
+                    "date": null,
+                    "reference": null,
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:redacted-mismatch"
+          }
+        },
+        {
+          "name": "redacted-discriminator-still-refused",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "credit"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "redacted"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator",
+            "validationCheck": "discriminator"
+          }
+        },
+        {
+          "name": "retained-personal-suffix-still-vetoed",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "verifiedInstitutionNames": [],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN150,000.00 | CR | Desc: TRF FROM BELLAMY OKORO-FENN From | Bal: NGN234,210.55 | Date: 13-11-2026 | Ref: KP88347",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "150,000.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM BELLAMY OKORO-FENN From",
+                    "balance": "234,210.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88347",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN8,400.00 | CR | Desc: TRF FROM TEMPERANCE ADU-WREN From | Bal: NGN193,660.55 | Date: 16-11-2026 | Ref: KP88790",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "8,400.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM TEMPERANCE ADU-WREN From",
+                    "balance": "193,660.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88790",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN62,300.00 | CR | Desc: TRF FROM ZELDEN QUILL-MORROW From | Bal: NGN255,960.55 | Date: 17-11-2026 | Ref: KP88923",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "62,300.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM ZELDEN QUILL-MORROW From",
+                    "balance": "255,960.55",
+                    "date": "17-11-2026",
+                    "reference": "KP88923",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN14,650.00 | CR | Desc: TRF FROM FERNAVEN LIND-VALE From | Bal: NGN270,610.55 | Date: 18-11-2026 | Ref: KP89041",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "14,650.00",
+                    "currency": "NGN",
+                    "direction": "credit",
+                    "counterparty": "TRF FROM FERNAVEN LIND-VALE From",
+                    "balance": "270,610.55",
+                    "date": "18-11-2026",
+                    "reference": "KP89041",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value",
+            "validationCheck": "copied-value"
+          }
+        },
+        {
+          "name": "redacted-extraction-is-value-free",
+          "operation": "extract",
+          "input": {
+            "captures": [
+              "10",
+              "Fictional Institution"
+            ],
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "redacted"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "result": {
+              "amount": "1000",
+              "counterparty": null,
+              "other": null
+            }
+          }
+        },
+        {
+          "name": "redacted-raw-capture-ambiguity-is-still-refused",
+          "operation": "matchLibrary",
+          "input": {
+            "frames": [
+              {
+                "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001ePublic bank debit \u001f | to \u001f end",
+                "hash": "F15749497665999C42AE7C7993F1360CAAF28FCA8E461CDCA339FFCA1289A269",
+                "typing": {
+                  "version": "TYPING-A",
+                  "direction": "debit",
+                  "moneyProfile": "NGN_DOT",
+                  "slots": [
+                    "amount",
+                    "redacted"
+                  ]
+                },
+                "kind": "debit"
+              },
+              {
+                "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001ePublic bank debit \u001f | \u001f end",
+                "hash": "080AA41EE41CA73A5F79CB0D01C26992CA1688B8FF68902CE89B6BD41F7795AF",
+                "typing": {
+                  "version": "TYPING-A",
+                  "direction": "debit",
+                  "moneyProfile": "NGN_DOT",
+                  "slots": [
+                    "amount",
+                    "redacted"
+                  ]
+                },
+                "kind": "debit"
+              }
+            ],
+            "text": "Public bank debit 10 | to Ada end"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "ambiguous-reading",
+            "validationCheck": "ambiguous-reading"
+          }
+        },
+        {
+          "name": "redacted-cannot-be-a-reading-slot",
+          "operation": "readingDigest",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "redacted"
+              ]
+            },
+            "reading": {
+              "version": "READING-A",
+              "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "typingDigest": "27BBE58DA068FA6853C11744EEC2C54EA33B48C6C519A119B57F69DFE169BA51",
+              "promptVersion": "explain-a",
+              "phrasebookVersion": "PHRASEBOOK-A",
+              "modelKey": "synthetic",
+              "modelVersion": "1",
+              "temperature": 0,
+              "kind": "debit",
+              "effect": "debit",
+              "feeMode": "none",
+              "steps": [
+                {
+                  "phrase": "money-left",
+                  "slot": "amount"
+                },
+                {
+                  "phrase": "party-private",
+                  "slot": "redacted"
+                }
+              ],
+              "tariffId": "none",
+              "tariffPage": 0
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "reading",
+            "validationCheck": "reading"
+          }
+        }
+      ]
+    }
+  ],
+  "truthSources": [
+    {
+      "path": "android/app/src/androidTest/assets/p1-cases.json",
+      "sha256": "b29787f52f28387f7c8cd7fc5324efdbea39ca8a6d6f302d3d53bb0e6aa11eba"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/teaching-gate-cases.json",
+      "sha256": "459ab2c6fcdd80ea2018de3a863d7679a90b799416a3d9de6bfa240c373330f9"
+    }
+  ]
+}

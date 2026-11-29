@@ -1,0 +1,309 @@
+{
+  "debit": {
+    "effects": [
+      "debit"
+    ],
+    "feeModes": {
+      "withFee": [
+        "additional",
+        "included",
+        "unknown"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "money-left",
+        "slot": "amount"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      },
+      {
+        "phrase": "fee-charged",
+        "slot": "fee"
+      },
+      {
+        "phrase": "tariff-note",
+        "slot": "none"
+      },
+      {
+        "phrase": "balance-private",
+        "slot": "balance"
+      },
+      {
+        "phrase": "available-private",
+        "slot": "availableBalance"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "money-left": "money-left=amount",
+      "party-private": "party-private=counterparty",
+      "fee-charged": "fee-charged=fee",
+      "tariff-note": "tariff-note=none",
+      "balance-private": "balance-private=balance",
+      "available-private": "available-private=availableBalance"
+    },
+    "patterns": {
+      "additional": "money-left=amount(\u001fparty-private=counterparty)?\u001ffee-charged=fee(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "included": "money-left=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "unknown": "money-left=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "none": "money-left=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?"
+    }
+  },
+  "credit": {
+    "effects": [
+      "credit"
+    ],
+    "feeModes": {
+      "withFee": [
+        "additional",
+        "included",
+        "unknown"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "money-in",
+        "slot": "amount"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      },
+      {
+        "phrase": "fee-charged",
+        "slot": "fee"
+      },
+      {
+        "phrase": "tariff-note",
+        "slot": "none"
+      },
+      {
+        "phrase": "balance-private",
+        "slot": "balance"
+      },
+      {
+        "phrase": "available-private",
+        "slot": "availableBalance"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "money-in": "money-in=amount",
+      "party-private": "party-private=counterparty",
+      "fee-charged": "fee-charged=fee",
+      "tariff-note": "tariff-note=none",
+      "balance-private": "balance-private=balance",
+      "available-private": "available-private=availableBalance"
+    },
+    "patterns": {
+      "additional": "money-in=amount(\u001fparty-private=counterparty)?\u001ffee-charged=fee(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "included": "money-in=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "unknown": "money-in=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "none": "money-in=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?"
+    }
+  },
+  "failed": {
+    "effects": [
+      "none"
+    ],
+    "feeModes": {
+      "withFee": [
+        "none"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "failed",
+        "slot": "none"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "failed": "failed=none",
+      "party-private": "party-private=counterparty"
+    },
+    "patterns": {
+      "none": "failed=none(\u001fparty-private=counterparty)?"
+    }
+  },
+  "reversal": {
+    "effects": [
+      "none",
+      "debit",
+      "credit"
+    ],
+    "feeModes": {
+      "withFee": [
+        "additional",
+        "included",
+        "unknown"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "reversal",
+        "slot": "amount"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      },
+      {
+        "phrase": "fee-charged",
+        "slot": "fee"
+      },
+      {
+        "phrase": "tariff-note",
+        "slot": "none"
+      },
+      {
+        "phrase": "balance-private",
+        "slot": "balance"
+      },
+      {
+        "phrase": "available-private",
+        "slot": "availableBalance"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "reversal": "reversal=amount",
+      "party-private": "party-private=counterparty",
+      "fee-charged": "fee-charged=fee",
+      "tariff-note": "tariff-note=none",
+      "balance-private": "balance-private=balance",
+      "available-private": "available-private=availableBalance"
+    },
+    "patterns": {
+      "additional": "reversal=amount(\u001fparty-private=counterparty)?\u001ffee-charged=fee(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "included": "reversal=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "unknown": "reversal=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?",
+      "none": "reversal=amount(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?"
+    }
+  },
+  "fee": {
+    "effects": [
+      "debit"
+    ],
+    "feeModes": {
+      "withFee": [
+        "none"
+      ],
+      "withoutFee": []
+    },
+    "steps": [
+      {
+        "phrase": "fee-charged",
+        "slot": "fee"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      },
+      {
+        "phrase": "tariff-note",
+        "slot": "none"
+      },
+      {
+        "phrase": "balance-private",
+        "slot": "balance"
+      },
+      {
+        "phrase": "available-private",
+        "slot": "availableBalance"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "fee-charged": "fee-charged=fee",
+      "party-private": "party-private=counterparty",
+      "tariff-note": "tariff-note=none",
+      "balance-private": "balance-private=balance",
+      "available-private": "available-private=availableBalance"
+    },
+    "patterns": {
+      "none": "fee-charged=fee(\u001fparty-private=counterparty)?(\u001ftariff-note=none)?(\u001fbalance-private=balance)?(\u001favailable-private=availableBalance)?"
+    }
+  },
+  "loan_due": {
+    "effects": [
+      "none"
+    ],
+    "feeModes": {
+      "withFee": [
+        "none"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "loan-private",
+        "slot": "none"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "loan-private": "loan-private=none",
+      "party-private": "party-private=counterparty"
+    },
+    "patterns": {
+      "none": "loan-private=none(\u001fparty-private=counterparty)?"
+    }
+  },
+  "token": {
+    "effects": [
+      "none"
+    ],
+    "feeModes": {
+      "withFee": [
+        "none"
+      ],
+      "withoutFee": [
+        "none"
+      ]
+    },
+    "steps": [
+      {
+        "phrase": "token-private",
+        "slot": "none"
+      },
+      {
+        "phrase": "party-private",
+        "slot": "counterparty"
+      }
+    ],
+    "wires": {
+      "none": "",
+      "token-private": "token-private=none",
+      "party-private": "party-private=counterparty"
+    },
+    "patterns": {
+      "none": "token-private=none(\u001fparty-private=counterparty)?"
+    }
+  }
+}

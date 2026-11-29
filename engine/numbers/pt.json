@@ -1,0 +1,242 @@
+{
+  "version": "NUMBERS-A",
+  "language": "pt",
+  "demoProfile": "BRL_COMMA",
+  "units": [
+    "zero",
+    "um",
+    "dois",
+    "três",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "dez",
+    "onze",
+    "doze",
+    "treze",
+    "catorze",
+    "quinze",
+    "dezesseis",
+    "dezessete",
+    "dezoito",
+    "dezenove",
+    "vinte",
+    "vinte e um",
+    "vinte e dois",
+    "vinte e três",
+    "vinte e quatro",
+    "vinte e cinco",
+    "vinte e seis",
+    "vinte e sete",
+    "vinte e oito",
+    "vinte e nove",
+    "trinta",
+    "trinta e um",
+    "trinta e dois",
+    "trinta e três",
+    "trinta e quatro",
+    "trinta e cinco",
+    "trinta e seis",
+    "trinta e sete",
+    "trinta e oito",
+    "trinta e nove",
+    "quarenta",
+    "quarenta e um",
+    "quarenta e dois",
+    "quarenta e três",
+    "quarenta e quatro",
+    "quarenta e cinco",
+    "quarenta e seis",
+    "quarenta e sete",
+    "quarenta e oito",
+    "quarenta e nove",
+    "cinquenta",
+    "cinquenta e um",
+    "cinquenta e dois",
+    "cinquenta e três",
+    "cinquenta e quatro",
+    "cinquenta e cinco",
+    "cinquenta e seis",
+    "cinquenta e sete",
+    "cinquenta e oito",
+    "cinquenta e nove",
+    "sessenta",
+    "sessenta e um",
+    "sessenta e dois",
+    "sessenta e três",
+    "sessenta e quatro",
+    "sessenta e cinco",
+    "sessenta e seis",
+    "sessenta e sete",
+    "sessenta e oito",
+    "sessenta e nove",
+    "setenta",
+    "setenta e um",
+    "setenta e dois",
+    "setenta e três",
+    "setenta e quatro",
+    "setenta e cinco",
+    "setenta e seis",
+    "setenta e sete",
+    "setenta e oito",
+    "setenta e nove",
+    "oitenta",
+    "oitenta e um",
+    "oitenta e dois",
+    "oitenta e três",
+    "oitenta e quatro",
+    "oitenta e cinco",
+    "oitenta e seis",
+    "oitenta e sete",
+    "oitenta e oito",
+    "oitenta e nove",
+    "noventa",
+    "noventa e um",
+    "noventa e dois",
+    "noventa e três",
+    "noventa e quatro",
+    "noventa e cinco",
+    "noventa e seis",
+    "noventa e sete",
+    "noventa e oito",
+    "noventa e nove",
+    "cem"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "bilhão",
+      "plural": "bilhões",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 100,
+          "join": " e "
+        },
+        {
+          "divisibleBy": 100,
+          "join": " e "
+        }
+      ]
+    },
+    {
+      "value": 1000000,
+      "singular": "milhão",
+      "plural": "milhões",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 100,
+          "join": " e "
+        },
+        {
+          "divisibleBy": 100,
+          "join": " e "
+        }
+      ]
+    },
+    {
+      "value": 1000,
+      "singular": "mil",
+      "plural": "mil",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 100,
+          "join": " e "
+        },
+        {
+          "divisibleBy": 100,
+          "join": " e "
+        }
+      ]
+    },
+    {
+      "value": 100,
+      "singular": "cento",
+      "plural": "centos",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " e ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "cento",
+        "2": "duzentos",
+        "3": "trezentos",
+        "4": "quatrocentos",
+        "5": "quinhentos",
+        "6": "seiscentos",
+        "7": "setecentos",
+        "8": "oitocentos",
+        "9": "novecentos"
+      }
+    }
+  ],
+  "amount": {
+    "join": " e ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ],
+    "ofScale": 1000000,
+    "ofJoin": " de "
+  },
+  "currencies": {
+    "BRL": {
+      "major": [
+        "real",
+        "reais"
+      ],
+      "minor": [
+        "centavo",
+        "centavos"
+      ]
+    },
+    "MZN": {
+      "major": [
+        "metical",
+        "meticais"
+      ],
+      "minor": [
+        "centavo",
+        "centavos"
+      ]
+    }
+  },
+  "nativeQuestions": [
+    "Are milhão/milhões and Brazilian bilhão/bilhões the appropriate group words and short scale for this profile?",
+    "Confirm e at 1,001 and 1,100, no e at 1,101, and the same round-remainder convention at million/billion boundaries.",
+    "Should the selected catorze be retained, or is quatorze preferred for Brazilian banking/radio speech?",
+    "Are real/reais and centavo/centavos correct, including de reais at exact million multiples and dropping the zero centavo component?"
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Brazilian Portuguese; cem versus cento; irregular hundreds; bilhão short scale; conditional e group connectors; real/reais and de reais at exact million multiples.",
+    "note": "Brazilian forms catorze, dezesseis, dezessete and dezenove follow ICU. Yale Bom Dia, Brasil lesson 2 supplies the conditional e convention. The demo chooses BRL with a comma display profile and real/reais plus centavo/centavos. Written-rule verification does not approve spoken amounts. P1 MZN_COMMA uses metical/meticais and centavo/centavos from Banco de Moçambique; joined amounts remain pending native review.",
+    "sources": [
+      "https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300116311_Bom_dia_excerpt.pdf",
+      "https://sme.goiania.go.gov.br/conexaoescola/ensino_fundamental/contando-o-dinheiro-do-cofrinho/",
+      "https://www12.senado.leg.br/manualdecomunicacao/estilos/dinheiro",
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/pt.txt",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

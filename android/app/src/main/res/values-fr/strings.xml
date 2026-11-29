@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retired_template">Retiré ; un Admin ou le quorum doit rétablir la confiance.</string>
+    <string name="admin_retirement_warning">Un marqueur de retrait Admin bloque cette participation. Demandez à un Admin de rétablir la confiance.</string>
+    <string name="library_refresh_incomplete">Actualisation incomplète ; dernière synchronisation réussie conservée.</string>
+    <string name="reader_setup">Configuration</string>
+    <string name="reader_practice">Essai</string>
+    <string name="reader_proof">Preuve</string>
+    <string name="reader_ready">Prêt à écouter</string>
+    <string name="reader_secret">Code secret</string>
+    <string name="reader_suspended">Lecture suspendue</string>
+    <string name="reader_no_voice">Aucune voix hors ligne</string>
+    <string name="reader_check">Vérifiez cette alerte</string>
+    <string name="reader_sender_unchecked">Expéditeur non vérifié</string>
+    <string name="reader_credit">Argent reçu</string>
+    <string name="reader_debit">Argent sorti</string>
+    <string name="reader_fee">Frais prélevés</string>
+    <string name="reader_failed">Paiement échoué</string>
+    <string name="reader_reversal">Annulation signalée</string>
+    <string name="reader_private">Message privé</string>
+    <string name="reader_empty">Une personne peut vous aider à configurer ce téléphone.</string>
+    <string name="reader_unknown_warning">Ce message ne vient pas de l’expéditeur habituel.</string>
+    <string name="reader_balance_warning">Le solde ne correspond pas à l’alerte précédente.</string>
+    <string name="reader_overlap_warning">Plusieurs lectures sont possibles. Demandez de l’aide.</string>
+    <string name="reader_conflict_warning">Les lectures divergent pour cet expéditeur. Demandez de l’aide.</string>
+    <string name="reader_replay">Réécouter</string>
+    <string name="setup_scan_or_paste">Scanner ou coller le code de configuration</string>
+    <string name="setup_try_practice">Essayer une alerte</string>
+    <string name="setup_code_label">Code ou lien de configuration</string>
+    <string name="setup_use_code">Utiliser ce code</string>
+    <string name="setup_scan_camera">Scanner avec l’appareil photo</string>
+    <string name="setup_point_camera">Pointez l’appareil photo vers le code QR de configuration.</string>
+    <string name="setup_cancel">Annuler</string>
+    <string name="setup_invalid_paste">Code de configuration invalide. Copiez le code ou le lien en entier et réessayez.</string>
+    <string name="setup_invalid_qr">Ce code QR n’est pas un code de configuration Marra valide.</string>
+    <string name="setup_camera_permission">Autorisez l’accès à l’appareil photo pour scanner ou collez le code de configuration.</string>
+    <string name="setup_camera_failed">L’appareil photo n’a pas pu lire le code QR de configuration.</string>
+    <string name="setup_camera_unavailable">L’appareil photo est indisponible. Collez le code de configuration.</string>
+    <string name="clear_local_data">Effacer les données locales</string>
+    <string name="clear_local_data_question">Effacer les données locales ?</string>
+    <string name="clear_local_data_detail">Les alertes enregistrées, les associations d’expéditeurs, les préférences, la bibliothèque hors ligne et les extraits audio seront effacés de ce téléphone.</string>
+    <string name="clear_data_confirm">Effacer les données</string>
+</resources>

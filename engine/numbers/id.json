@@ -1,0 +1,155 @@
+{
+  "version": "NUMBERS-A",
+  "language": "id",
+  "demoProfile": "IDR_DOT",
+  "units": [
+    "nol",
+    "satu",
+    "dua",
+    "tiga",
+    "empat",
+    "lima",
+    "enam",
+    "tujuh",
+    "delapan",
+    "sembilan",
+    "sepuluh",
+    "sebelas",
+    "dua belas",
+    "tiga belas",
+    "empat belas",
+    "lima belas",
+    "enam belas",
+    "tujuh belas",
+    "delapan belas",
+    "sembilan belas"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "sembilan puluh",
+      "join": " "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "delapan puluh",
+      "join": " "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "tujuh puluh",
+      "join": " "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "enam puluh",
+      "join": " "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "lima puluh",
+      "join": " "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "empat puluh",
+      "join": " "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "tiga puluh",
+      "join": " "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "dua puluh",
+      "join": " "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "miliar",
+      "plural": "miliar",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "juta",
+      "plural": "juta",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "seribu",
+      "plural": "ribu",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "seratus",
+      "plural": "ratus",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "IDR": {
+      "major": [
+        "rupiah",
+        "rupiah"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ]
+    }
+  },
+  "nativeQuestions": [
+    "Confirm juta and miliar as the preferred modern Indonesian group names, and seratus/seribu for exactly one hundred/thousand.",
+    "Confirm that integer groups and the rupiah noun join without dan, including long amounts and zero rupiah.",
+    "The requested demo profile speaks whole rupiah only. Confirm that no sen or decimal fraction should be spoken; this is a profile policy, not a claim that rupiah has no legal subdivision."
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "sebelas/belas teens; puluh tens; seratus/seribu allomorphs; juta/miliar; rupiah-only profile.",
+    "note": "Number grammar follows ICU4J 79.1, including nol, sebelas, seratus, seribu, juta and miliar. IDR_DOT is deliberately a zero-spoken-minor-unit demo profile, even though Indonesian law defines 100 sen to one rupiah. No rounding or suppression of an accepted fractional input occurs: this profile counts input units directly as rupiah. The separate IDR_COMMA alert profile accepts two minor digits and speaks nonzero sen explicitly; IDR_DOT remains a whole-rupiah speech profile.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/id.txt",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Konsolidasi-UU-No.7-Tahun-2011-Mata%20Uang.pdf",
+      "https://www.bi.go.id/id/publikasi/peraturan/pages/pbi_183916.aspx",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

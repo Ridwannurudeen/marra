@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R1",
+    "element": "Visible Replay word on the disc",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R2",
+    "element": "36px sentence headline on the reader",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R3",
+    "element": "Private display label",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4a",
+    "element": "Amber practice badge on the reader",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4b",
+    "element": "Amber emulator notice on Library",
+    "before": "before/library-360.png",
+    "after": "library-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4c",
+    "element": "Amber emulator notice on Proof",
+    "before": "before/proof-360.png",
+    "after": "proof-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4d",
+    "element": "Amber emulator notice beside setup QR",
+    "before": "before/setup-360.png",
+    "after": "setup-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4e",
+    "element": "Amber practice badge on Practice",
+    "before": "before/practice-360.png",
+    "after": "practice-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4f",
+    "element": "Amber notices on practice-created screen",
+    "before": "before/practice-created-360.png",
+    "after": "practice-created-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R4g",
+    "element": "Amber practice notice on setup preview",
+    "before": "before/setup-preview-360.png",
+    "after": "setup-preview-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R5",
+    "element": "Solid Refresh library button",
+    "before": "before/library-360.png",
+    "after": "library-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R6",
+    "element": "Redundant Open reader toolbar button on Teach",
+    "before": "before/teacher-ready-360.png",
+    "after": "teacher-ready-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7a",
+    "element": "Teach tagline heading",
+    "before": "before/teacher-360.png",
+    "after": "teacher-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7b",
+    "element": "Library tagline heading",
+    "before": "before/library-360.png",
+    "after": "library-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7c",
+    "element": "Proof tagline heading",
+    "before": "before/proof-360.png",
+    "after": "proof-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7d",
+    "element": "Practice tagline heading",
+    "before": "before/practice-360.png",
+    "after": "practice-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7e",
+    "element": "Setup tagline heading",
+    "before": "before/setup-360.png",
+    "after": "setup-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7f",
+    "element": "Scan tagline heading",
+    "before": "before/qr-360.png",
+    "after": "qr-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R7g",
+    "element": "Alert-intake tagline heading",
+    "before": "before/reader-input-360.png",
+    "after": "reader-input-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R8",
+    "element": "Visible Reader language select",
+    "before": "before/setup-360.png",
+    "after": "setup-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R9",
+    "element": "Scan setup link at the bottom of helper setup",
+    "before": "before/setup-360.png",
+    "after": "setup-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R10",
+    "element": "Currency row in private teacher fields",
+    "before": "before/teacher-private-360.png",
+    "after": "teacher-private-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R11",
+    "element": "Original alert and sync footer below reader result",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  },
+  {
+    "id": "R12",
+    "element": "Atkinson font and plum app icon",
+    "before": "before/reader-360.png",
+    "after": "reader-360.png",
+    "decision": "pending-owner"
+  }
+]

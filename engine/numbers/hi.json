@@ -1,0 +1,307 @@
+{
+  "version": "NUMBERS-A",
+  "language": "hi",
+  "units": [
+    "शून्य",
+    "एक",
+    "दो",
+    "तीन",
+    "चार",
+    "पाँच",
+    "छह",
+    "सात",
+    "आठ",
+    "नौ",
+    "दस",
+    "ग्यारह",
+    "बारह",
+    "तेरह",
+    "चौदह",
+    "पन्द्रह",
+    "सोलह",
+    "सत्रह",
+    "अठारह",
+    "उन्नीस",
+    "बीस",
+    "इक्कीस",
+    "बाईस",
+    "तेईस",
+    "चौबीस",
+    "पच्चीस",
+    "छब्बीस",
+    "सत्ताईस",
+    "अट्ठाईस",
+    "उनतीस",
+    "तीस",
+    "इकतीस",
+    "बत्तीस",
+    "तैंतीस",
+    "चौंतीस",
+    "पैंतीस",
+    "छत्तीस",
+    "सैंतीस",
+    "अड़तीस",
+    "उनतालीस",
+    "चालीस",
+    "इकतालीस",
+    "बयालीस",
+    "तैंतालीस",
+    "चौवालीस",
+    "पैंतालीस",
+    "छियालीस",
+    "सैंतालीस",
+    "अड़तालीस",
+    "उनचास",
+    "पचास",
+    "इक्यावन",
+    "बावन",
+    "तिरेपन",
+    "चौवन",
+    "पचपन",
+    "छप्पन",
+    "सत्तावन",
+    "अट्ठावन",
+    "उनसठ",
+    "साठ",
+    "इकसठ",
+    "बासठ",
+    "तिरेसठ",
+    "चौंसठ",
+    "पैंसठ",
+    "छियासठ",
+    "सड़सठ",
+    "अड़सठ",
+    "उनहत्तर",
+    "सत्तर",
+    "इकहत्तर",
+    "बहत्तर",
+    "तिहत्तर",
+    "चौहत्तर",
+    "पचहत्तर",
+    "छिहत्तर",
+    "सतहत्तर",
+    "अठहत्तर",
+    "उनासी",
+    "अस्सी",
+    "इक्यासी",
+    "बयासी",
+    "तिरासी",
+    "चौरासी",
+    "पचासी",
+    "छियासी",
+    "सत्तासी",
+    "अट्ठासी",
+    "नवासी",
+    "नब्बे",
+    "इक्यानबे",
+    "बानबे",
+    "तिरानबे",
+    "चौरानबे",
+    "पंचानबे",
+    "छियानबे",
+    "सत्तानबे",
+    "अट्ठानबे",
+    "निन्यानबे"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 10000000,
+      "singular": "करोड़",
+      "plural": "करोड़",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100000,
+      "singular": "लाख",
+      "plural": "लाख",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "हज़ार",
+      "plural": "हज़ार",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "सौ",
+      "plural": "सौ",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " और ",
+    "order": "number-first",
+    "singularValues": [
+      0,
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "नाइरा",
+        "नाइरा"
+      ],
+      "minor": [
+        "कोबो",
+        "कोबो"
+      ]
+    },
+    "KES": {
+      "major": [
+        "केन्याई शिलिंग",
+        "केन्याई शिलिंग"
+      ],
+      "minor": [
+        "सेंट",
+        "सेंट"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "तंज़ानियाई शिलिंग",
+        "तंज़ानियाई शिलिंग"
+      ],
+      "minor": [
+        "सेंट",
+        "सेंट"
+      ]
+    },
+    "INR": {
+      "major": [
+        "रुपया",
+        "रुपए"
+      ],
+      "minor": [
+        "पैसा",
+        "पैसे"
+      ]
+    },
+    "USD": {
+      "major": [
+        "यूएस डॉलर",
+        "यूएस डॉलर"
+      ],
+      "minor": [
+        "सेंट",
+        "सेंट"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "यूरो",
+        "यूरो"
+      ],
+      "minor": [
+        "सेंट",
+        "सेंट"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "ब्रिटिश पाउंड",
+        "ब्रिटिश पाउंड"
+      ],
+      "minor": [
+        "पेनी",
+        "पेंस"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "क्वाचा",
+        "क्वाचा"
+      ],
+      "minor": [
+        "न्ग्वी",
+        "न्ग्वी"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "सीएफ़ए फ़्रैंक",
+        "सीएफ़ए फ़्रैंक"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "मोज़ाम्बिकन मेटिकल",
+        "मोज़ाम्बिकन मेटिकल"
+      ],
+      "minor": [
+        "सेंटावो",
+        "सेंटावो"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "इंडोनेशियाई रुपिया",
+        "इंडोनेशियाई रुपिये"
+      ],
+      "minor": [
+        "सेन",
+        "सेन"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "सउदी रियाल",
+        "सउदी रियाल"
+      ],
+      "minor": [
+        "हलाला",
+        "हलाला"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "घानियन सेडी",
+        "घानियन सेडी"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewa"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "Irregular 0–99 atoms follow ICU. Indian grouping uses hazaar (हज़ार), lakh (लाख), crore (करोड़), recursively expressing values above crore rather than replacing them with arab/kharab. Loanword transliterations for foreign minor units are provisional. Joined amounts require native approval. Zero and one take singular currency nouns, following the CLDR integer cardinal rule. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/hi.txt",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/hi.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html",
+      "https://www.boz.zm/currency/overview",
+      "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3158",
+      "https://www.bot.go.tz/Currency?lang=en",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

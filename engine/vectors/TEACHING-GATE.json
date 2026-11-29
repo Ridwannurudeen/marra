@@ -1,0 +1,602 @@
+{
+  "family": "TEACHING-GATE",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "TEACHING-GATE-KOPA",
+      "spec": "engine/ts/src/builder.ts",
+      "description": "Fictional full-teaching regression: the same masked account is a private capture in every sample, even without an audit flag.",
+      "cases": [
+        {
+          "name": "stable-masked-account-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811"
+            ],
+            "verifiedInstitutionNames": [
+              "Kopa Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        },
+        {
+          "name": "stable-masked-account-full-preparation",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN12,500.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/HALVERN STORES",
+                    "balance": "NGN84,210.55",
+                    "date": "12-11-2026",
+                    "reference": "KP88213",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN3,200.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "AIRTIME/QUILLTEL MOBILE",
+                    "balance": "NGN231,010.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88402",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN45,750.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "WEB/LUMENFIELD ELECTRIC",
+                    "balance": "NGN185,260.55",
+                    "date": "15-11-2026",
+                    "reference": "KP88655",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN7,300.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/TANDEM HARDWARE",
+                    "balance": "NGN177,960.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88811",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Kopa Bank"
+            ]
+          },
+          "expected": {
+            "anchors": [
+              "Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        },
+        {
+          "name": "stable-masked-account-scan",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ],
+            "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "XX4821",
+              "NGN12,500.00",
+              "POS/HALVERN STORES",
+              "NGN84,210.55",
+              "12-11-2026",
+              "KP88213"
+            ]
+          }
+        },
+        {
+          "name": "unverified-institution-is-another-private-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+              "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "",
+              " Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        },
+        {
+          "name": "unverified-institution-full-preparation",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "other",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN12,500.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/HALVERN STORES",
+                    "balance": "NGN84,210.55",
+                    "date": "12-11-2026",
+                    "reference": "KP88213",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Kopa"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN3,200.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "AIRTIME/QUILLTEL MOBILE",
+                    "balance": "NGN231,010.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88402",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Kopa"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN45,750.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "WEB/LUMENFIELD ELECTRIC",
+                    "balance": "NGN185,260.55",
+                    "date": "15-11-2026",
+                    "reference": "KP88655",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Kopa"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN7,300.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/TANDEM HARDWARE",
+                    "balance": "NGN177,960.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88811",
+                    "account": "XX4821",
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": [
+                      "Kopa"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "anchors": [
+              "",
+              " Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TEACHING-GATE-CONSTANTS",
+      "spec": "engine/ts/src/builder.ts",
+      "description": "Fictional repeated holder, branch and letter-only identifiers must be blanked or refused before public preparation.",
+      "cases": [
+        {
+          "name": "holder-and-branch-whole-token-blanking",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Branch: Temrava | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+              "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Branch: Temrava | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+              "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Branch: Temrava | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+              "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Branch: Temrava | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811"
+            ],
+            "verifiedInstitutionNames": [
+              "Kopa Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Dear ",
+              " Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Branch: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        },
+        {
+          "name": "holder-and-branch-full-preparation",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.android.shell"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "holderName",
+                "account",
+                "amount",
+                "counterparty",
+                "branch",
+                "balance",
+                "date",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Branch: Temrava | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN12,500.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/HALVERN STORES",
+                    "balance": "NGN84,210.55",
+                    "date": "12-11-2026",
+                    "reference": "KP88213",
+                    "account": "XX4821",
+                    "holderName": "Neruli Vosken,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Temrava",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Branch: Temrava | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN3,200.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "AIRTIME/QUILLTEL MOBILE",
+                    "balance": "NGN231,010.55",
+                    "date": "13-11-2026",
+                    "reference": "KP88402",
+                    "account": "XX4821",
+                    "holderName": "Neruli Vosken,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Temrava",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Branch: Temrava | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN45,750.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "WEB/LUMENFIELD ELECTRIC",
+                    "balance": "NGN185,260.55",
+                    "date": "15-11-2026",
+                    "reference": "KP88655",
+                    "account": "XX4821",
+                    "holderName": "Neruli Vosken,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Temrava",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Dear Neruli Vosken, Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Branch: Temrava | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN7,300.00",
+                    "currency": null,
+                    "direction": "debit",
+                    "counterparty": "POS/TANDEM HARDWARE",
+                    "balance": "NGN177,960.55",
+                    "date": "16-11-2026",
+                    "reference": "KP88811",
+                    "account": "XX4821",
+                    "holderName": "Neruli Vosken,",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Temrava",
+                    "other": null
+                  }
+                }
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Kopa Bank"
+            ]
+          },
+          "expected": {
+            "anchors": [
+              "Dear ",
+              " Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Branch: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        },
+        {
+          "name": "letter-only-account-identifier-blanked",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kopa Bank Alert: Acct: MULVORA | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+              "Kopa Bank Alert: Acct: MULVORA | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+              "Kopa Bank Alert: Acct: MULVORA | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+              "Kopa Bank Alert: Acct: MULVORA | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811"
+            ],
+            "verifiedInstitutionNames": [
+              "Kopa Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kopa Bank Alert: Acct: ",
+              " | Amt: ",
+              " | DR | Desc: ",
+              " | Bal: ",
+              " | Date: ",
+              " | Ref: ",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

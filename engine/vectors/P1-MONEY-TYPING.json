@@ -1,0 +1,4821 @@
+{
+  "family": "P1-MONEY-TYPING",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "P1-MONEY-TYPING",
+      "spec": "docs/SPEC-template.md#8-the-15-slots-and-their-votes",
+      "description": "Profile-specific verbatim money edges, sentence punctuation and conflicting-marker refusals.",
+      "cases": [
+        {
+          "name": "NGN_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "NGN 12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00NGN",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 NGN",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 NGN.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "NGN",
+            "profile": "NGN_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "₦12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "₦ 12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00₦",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ₦",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ₦.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "₦",
+            "profile": "NGN_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "N12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "N 12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00N",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 N",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 N.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-2-currency",
+          "operation": "capture",
+          "input": {
+            "text": "N",
+            "profile": "NGN_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "NGN"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "NGN_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "KES 12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00KES",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 KES",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 KES.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "KES",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "Ksh12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "Ksh 12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00Ksh",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 Ksh",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 Ksh.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "Ksh",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "KSh12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "KSh 12,500.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00KSh",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 KSh",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 KSh.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-2-currency",
+          "operation": "capture",
+          "input": {
+            "text": "KSh",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "KES"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "KES_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "TZS 12,500.00",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00TZS",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 TZS",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 TZS.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "TZS",
+            "profile": "TZS_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "TZS"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "TZS_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "TZS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "INR 12,500.00",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00INR",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 INR",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 INR.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "INR",
+            "profile": "INR_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "₹12,500.00",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "₹ 12,500.00",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00₹",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ₹",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ₹.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "₹",
+            "profile": "INR_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "INR"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "INR_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "INR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "USD 12,500.00",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00USD",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 USD",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 USD.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "USD",
+            "profile": "USD_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "$12,500.00",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "$ 12,500.00",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00$",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 $",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 $.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "$",
+            "profile": "USD_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "USD"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "USD_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "USD_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "EUR 12,500.00",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00EUR",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 EUR",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 EUR.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "EUR",
+            "profile": "EUR_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "€12,500.00",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "€ 12,500.00",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00€",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 €",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 €.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "€",
+            "profile": "EUR_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "EUR"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "EUR_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "EUR12 500,00",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "EUR 12 500,00",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00EUR",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 EUR",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 EUR.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "EUR",
+            "profile": "EUR_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "€12 500,00",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "€ 12 500,00",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00€",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 €",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 €.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "€",
+            "profile": "EUR_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "EUR"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "EUR_COMMA-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12 500,00.",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "GBP 12,500.00",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00GBP",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 GBP",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 GBP.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "GBP",
+            "profile": "GBP_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "£12,500.00",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "£ 12,500.00",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00£",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 £",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 £.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "£",
+            "profile": "GBP_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "GBP"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GBP_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "GBP_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "ZMW 12,500.00",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00ZMW",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ZMW",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 ZMW.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "ZMW",
+            "profile": "ZMW_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "K12,500.00",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "K 12,500.00",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00K",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 K",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 K.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "K",
+            "profile": "ZMW_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "ZMW"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ZMW_DOT-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00.",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "XOF212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "XOF 212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "212 450XOF",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "212 450 XOF",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "212 450 XOF.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "XOF",
+            "profile": "XOF_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "FCFA212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "FCFA 212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "212 450FCFA",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "212 450 FCFA",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-sentence",
+          "operation": "money",
+          "input": {
+            "text": "212 450 FCFA.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-1-currency",
+          "operation": "capture",
+          "input": {
+            "text": "FCFA",
+            "profile": "XOF_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "CFA212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "CFA 212 450",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "212 450CFA",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "212 450 CFA",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-sentence",
+          "operation": "money",
+          "input": {
+            "text": "212 450 CFA.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-2-currency",
+          "operation": "capture",
+          "input": {
+            "text": "CFA",
+            "profile": "XOF_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "XOF"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "XOF_COMMA-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS212 450.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "MZN12 500,00",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "MZN 12 500,00",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00MZN",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 MZN",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12 500,00 MZN.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "MZN",
+            "profile": "MZN_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "MZN"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "MZN_COMMA-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12 500,00.",
+            "profile": "MZN_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "IDR12.500,00",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "IDR 12.500,00",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12.500,00IDR",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12.500,00 IDR",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12.500,00 IDR.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "IDR",
+            "profile": "IDR_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "IDR"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "IDR_COMMA-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS12.500,00.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "SAR١٢٬٥٠٠٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "SAR ١٢٬٥٠٠٫٠٠",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "١٢٬٥٠٠٫٠٠SAR",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "١٢٬٥٠٠٫٠٠ SAR",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "١٢٬٥٠٠٫٠٠ SAR.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "SAR",
+            "profile": "SAR_ARABIC",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "SAR"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "SAR_ARABIC-reject-GHS",
+          "operation": "money",
+          "input": {
+            "text": "GHS١٢٬٥٠٠٫٠٠.",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-prefix-glued",
+          "operation": "money",
+          "input": {
+            "text": "GHS12,500.00",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-prefix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "GHS 12,500.00",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-suffix-glued",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00GHS",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-suffix-spaced",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 GHS",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-sentence",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00 GHS.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-0-currency",
+          "operation": "capture",
+          "input": {
+            "text": "GHS",
+            "profile": "GHS_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": true,
+            "value": "GHS"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-NGN",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-KES",
+          "operation": "money",
+          "input": {
+            "text": "KES12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-TZS",
+          "operation": "money",
+          "input": {
+            "text": "TZS12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-INR",
+          "operation": "money",
+          "input": {
+            "text": "INR12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-USD",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-EUR",
+          "operation": "money",
+          "input": {
+            "text": "EUR12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-GBP",
+          "operation": "money",
+          "input": {
+            "text": "GBP12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-ZMW",
+          "operation": "money",
+          "input": {
+            "text": "ZMW12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-XOF",
+          "operation": "money",
+          "input": {
+            "text": "XOF12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-MZN",
+          "operation": "money",
+          "input": {
+            "text": "MZN12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-IDR",
+          "operation": "money",
+          "input": {
+            "text": "IDR12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "GHS_DOT-reject-SAR",
+          "operation": "money",
+          "input": {
+            "text": "SAR12,500.00.",
+            "profile": "GHS_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sentence-0",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "1250000",
+            "currency": "NGN"
+          }
+        },
+        {
+          "name": "sentence-1",
+          "operation": "money",
+          "input": {
+            "text": "Ksh4,310.20",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "431020",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-2",
+          "operation": "money",
+          "input": {
+            "text": "212 450 FCFA.",
+            "profile": "XOF_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "212450",
+            "currency": "XOF"
+          }
+        },
+        {
+          "name": "sentence-3",
+          "operation": "money",
+          "input": {
+            "text": "K350.00",
+            "profile": "ZMW_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "35000",
+            "currency": "ZMW"
+          }
+        },
+        {
+          "name": "sentence-4",
+          "operation": "money",
+          "input": {
+            "text": "1,250.00,",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-5",
+          "operation": "money",
+          "input": {
+            "text": "1,250.00;",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-6",
+          "operation": "money",
+          "input": {
+            "text": "1,250.00:",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-7",
+          "operation": "money",
+          "input": {
+            "text": "1,250.00!",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-8",
+          "operation": "money",
+          "input": {
+            "text": "1,250.00?",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "KES"
+          }
+        },
+        {
+          "name": "sentence-9",
+          "operation": "money",
+          "input": {
+            "text": "١٬٢٥٠٫٠٠؛",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "sentence-10",
+          "operation": "money",
+          "input": {
+            "text": "١٬٢٥٠٫٠٠؟",
+            "profile": "SAR_ARABIC",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": true,
+            "value": "125000",
+            "currency": "SAR"
+          }
+        },
+        {
+          "name": "fail-closed-0",
+          "operation": "money",
+          "input": {
+            "text": "USD12,500.00 NGN.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-1",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00USD.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-2",
+          "operation": "money",
+          "input": {
+            "text": "NGN12,500.00NGN.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-3",
+          "operation": "money",
+          "input": {
+            "text": "NN12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-4",
+          "operation": "money",
+          "input": {
+            "text": "n12,500.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-5",
+          "operation": "money",
+          "input": {
+            "text": "12,50.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-6",
+          "operation": "money",
+          "input": {
+            "text": "12,500.001.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-7",
+          "operation": "money",
+          "input": {
+            "text": "12.500.00.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-8",
+          "operation": "money",
+          "input": {
+            "text": "12,500..00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-9",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00.00",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-10",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00/",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-11",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00%",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-12",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00-",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-13",
+          "operation": "money",
+          "input": {
+            "text": "12.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-14",
+          "operation": "money",
+          "input": {
+            "text": "12,500.",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-15",
+          "operation": "money",
+          "input": {
+            "text": "12,500,",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-16",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00..",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "fail-closed-17",
+          "operation": "money",
+          "input": {
+            "text": "12,500.00!?",
+            "profile": "NGN_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ambiguous-0",
+          "operation": "money",
+          "input": {
+            "text": "12,",
+            "profile": "EUR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ambiguous-1",
+          "operation": "money",
+          "input": {
+            "text": "12.500.",
+            "profile": "IDR_COMMA",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "ambiguous-2",
+          "operation": "money",
+          "input": {
+            "text": "K350.00",
+            "profile": "KES_DOT",
+            "slot": "balance"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "currency-punctuation-N.",
+          "operation": "capture",
+          "input": {
+            "text": "N.",
+            "profile": "NGN_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "currency-punctuation-KSh.",
+          "operation": "capture",
+          "input": {
+            "text": "KSh.",
+            "profile": "KES_DOT",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "currency-punctuation-CFA.",
+          "operation": "capture",
+          "input": {
+            "text": "CFA.",
+            "profile": "XOF_COMMA",
+            "slot": "currency"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "sessionsPerCase": 10,
+  "cases": [
+    {
+      "id": "debit",
+      "anchors": [
+        "Kopa Bank debited ",
+        " to ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "debit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "debit",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "credit",
+      "anchors": [
+        "Vezqari Bank credited ",
+        " from ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "credit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "credit",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "failed",
+      "anchors": [
+        "Qelvorie Bank transaction failed ",
+        " reference ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "none",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "counterparty",
+          "reference"
+        ]
+      },
+      "decision": {
+        "kind": "failed",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "reversal",
+      "anchors": [
+        "Kopa Bank reversal ",
+        " to ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "none",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "reversal",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "fee",
+      "anchors": [
+        "Vezqari Bank fee debited ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "debit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "fee",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "fee",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "loan_due",
+      "anchors": [
+        "Qelvorie Bank loan repayment overdue ",
+        " reference ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "none",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "counterparty",
+          "reference"
+        ]
+      },
+      "decision": {
+        "kind": "loan_due",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "token",
+      "anchors": [
+        "Kopa Bank electricity voucher ",
+        " reference ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "none",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "counterparty",
+          "reference"
+        ]
+      },
+      "decision": {
+        "kind": "token",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "kopa-slice",
+      "anchors": [
+        "",
+        " Bank Alert: Acct: ",
+        " | Amt: ",
+        " | DR | Desc: ",
+        " | Bal: ",
+        " | Date: ",
+        " | Ref: ",
+        ""
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "debit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "redacted",
+          "account",
+          "amount",
+          "counterparty",
+          "balance",
+          "date",
+          "reference"
+        ]
+      },
+      "decision": {
+        "kind": "debit",
+        "feeMode": "none"
+      }
+    },
+    {
+      "id": "debit-additional",
+      "anchors": [
+        "Kopa Bank debited ",
+        " to ",
+        " plus a separate fee of ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "debit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "fee",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "debit",
+        "feeMode": "unknown"
+      }
+    },
+    {
+      "id": "debit-included",
+      "anchors": [
+        "Vezqari Bank debited a total amount of ",
+        " including the fee of ",
+        " to ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "debit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "fee",
+          "counterparty",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "debit",
+        "feeMode": "unknown"
+      }
+    },
+    {
+      "id": "credit-included",
+      "anchors": [
+        "Qelvorie Bank credited a total amount of ",
+        " including the fee of ",
+        " from ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "credit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "fee",
+          "counterparty",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "credit",
+        "feeMode": "unknown"
+      }
+    },
+    {
+      "id": "credit-unknown",
+      "anchors": [
+        "Vezqari Bank credited ",
+        " from ",
+        " | listed fee ",
+        " | fee treatment unspecified | balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "credit",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "fee",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "credit",
+        "feeMode": "unknown"
+      }
+    },
+    {
+      "id": "reversal-additional",
+      "anchors": [
+        "Kopa Bank reversal amount ",
+        " to ",
+        " plus a separate fee of ",
+        " balance ",
+        " end"
+      ],
+      "typing": {
+        "version": "TYPING-A",
+        "direction": "none",
+        "moneyProfile": "NGN_DOT",
+        "slots": [
+          "amount",
+          "counterparty",
+          "fee",
+          "balance"
+        ]
+      },
+      "decision": {
+        "kind": "reversal",
+        "feeMode": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parameters": {
+    "contributions_enabled": { "defaultValue": { "value": "true" }, "valueType": "STRING", "description": "Teaching kill switch" },
+    "blocked_sender_keys": { "defaultValue": { "value": "[]" }, "valueType": "JSON", "description": "Public sender keys blocked from teaching" }
+  }
+}

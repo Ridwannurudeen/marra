@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "sources": [
+    {
+      "path": "spikes/f2-nano/cases-t1.js",
+      "sha256": "80bf6f675a3092ffe2a3418cda15edde930c5489b669c954a792f490abbe8371"
+    },
+    {
+      "path": "spikes/p0b/cases-heldout.js",
+      "sha256": "35a5b2dbaf6492fe6ada24229c057b117e34c82b290a77c8a5088953437de628"
+    },
+    {
+      "path": "spikes/p0b/score-p0b.js",
+      "sha256": "597fa9e7433f750333329790a0b33c3f6c766a9ad6ce5c86da45902120363ca8"
+    },
+    {
+      "path": "spikes/p0b/template.js",
+      "sha256": "3bb07b6162b71e10736dc1f93bbeab87bcb9dedda45f2d2214dd172c5819e69f"
+    },
+    {
+      "path": "spikes/f2-nano/t1.js",
+      "sha256": "cda0260418d61649c420ce4736d73ca7d6d0a69b192e973ebcae042289d92ee9"
+    },
+    {
+      "path": "spikes/p0b/RULES.md",
+      "sha256": "a5d936e3563cffc40ff36d1ab3d8c90aa025f28816f81ca68b69b879d7ae2fb6"
+    },
+    {
+      "path": "spikes/p0b/FROZEN.md",
+      "sha256": "19b1b14d8256c0dd82ae324e9dbcd92e0b2fe2ebd24355ce7a87b076b8f78dfc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "t1:kopa:1",
+      "dataset": "t1",
+      "formatId": "kopa",
+      "provider": "Kopa Bank (fictional, NGN)",
+      "language": "en",
+      "labelled": null,
+      "kind": null,
+      "index": 0,
+      "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+      "truth": {
+        "account": "XX4821",
+        "currency": "NGN",
+        "amount": "12,500.00",
+        "direction": "debit",
+        "counterparty": "POS/HALVERN STORES",
+        "balance": "84,210.55",
+        "date": "12-11-2026",
+        "reference": "KP88213"
+      }
+    },
+    {
+      "id": "t1:kopa:3",
+      "dataset": "t1",
+      "formatId": "kopa",
+      "provider": "Kopa Bank (fictional, NGN)",
+      "language": "en",
+      "labelled": null,
+      "kind": null,
+      "index": 2,
+      "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+      "truth": {
+        "account": "XX4821",
+        "currency": "NGN",
+        "amount": "3,200.00",
+        "direction": "debit",
+        "counterparty": "AIRTIME/QUILLTEL MOBILE",
+        "balance": "231,010.55",
+        "date": "13-11-2026",
+        "reference": "KP88402"
+      }
+    },
+    {
+      "id": "t1:kopa:4",
+      "dataset": "t1",
+      "formatId": "kopa",
+      "provider": "Kopa Bank (fictional, NGN)",
+      "language": "en",
+      "labelled": null,
+      "kind": null,
+      "index": 3,
+      "text": "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+      "truth": {
+        "account": "XX4821",
+        "currency": "NGN",
+        "amount": "45,750.00",
+        "direction": "debit",
+        "counterparty": "WEB/LUMENFIELD ELECTRIC",
+        "balance": "185,260.55",
+        "date": "15-11-2026",
+        "reference": "KP88655"
+      }
+    },
+    {
+      "id": "t1:azur:1",
+      "dataset": "t1",
+      "formatId": "azur",
+      "provider": "Banque Azur (fictional, XOF, French)",
+      "language": "fr",
+      "labelled": null,
+      "kind": null,
+      "index": 0,
+      "text": "Banque Azur : Débit de 15 000 FCFA le 04/11/2026. Libellé : AMINATA SALL-KOUROUMA. Réf. AZ55120. Solde disponible : 212 450 FCFA.",
+      "truth": {
+        "direction": "debit",
+        "amount": "15 000",
+        "currency": "FCFA",
+        "date": "04/11/2026",
+        "counterparty": "AMINATA SALL-KOUROUMA",
+        "reference": "AZ55120",
+        "balance": "212 450"
+      }
+    },
+    {
+      "id": "t1:azur:2",
+      "dataset": "t1",
+      "formatId": "azur",
+      "provider": "Banque Azur (fictional, XOF, French)",
+      "language": "fr",
+      "labelled": null,
+      "kind": null,
+      "index": 1,
+      "text": "Banque Azur : Crédit de 120 000 FCFA le 05/11/2026. Libellé : VIREMENT SOCIETE BRUMELAC. Réf. AZ55388. Solde disponible : 332 450 FCFA.",
+      "truth": {
+        "direction": "credit",
+        "amount": "120 000",
+        "currency": "FCFA",
+        "date": "05/11/2026",
+        "counterparty": "VIREMENT SOCIETE BRUMELAC",
+        "reference": "AZ55388",
+        "balance": "332 450"
+      }
+    },
+    {
+      "id": "t1:azur:4",
+      "dataset": "t1",
+      "formatId": "azur",
+      "provider": "Banque Azur (fictional, XOF, French)",
+      "language": "fr",
+      "labelled": null,
+      "kind": null,
+      "index": 3,
+      "text": "Banque Azur : Débit de 42 300 FCFA le 08/11/2026. Libellé : ELECTRA-SAHEL FACTURE. Réf. AZ55977. Solde disponible : 282 650 FCFA.",
+      "truth": {
+        "direction": "debit",
+        "amount": "42 300",
+        "currency": "FCFA",
+        "date": "08/11/2026",
+        "counterparty": "ELECTRA-SAHEL FACTURE",
+        "reference": "AZ55977",
+        "balance": "282 650"
+      }
+    }
+  ]
+}

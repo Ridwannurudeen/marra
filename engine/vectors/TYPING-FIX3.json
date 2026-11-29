@@ -1,0 +1,5066 @@
+{
+  "family": "TYPING-FIX3",
+  "version": 1,
+  "sourceNote": "Synthetic fictional device-style extraction-defect classes. Prior gate evidence does not contain copied fields, so these are not raw recorded device outputs.",
+  "vectors": [
+    {
+      "id": "TYPING-FIX3",
+      "spec": "docs/SPEC-template.md#8-the-15-slots-and-their-votes",
+      "description": "Format tolerance with existing parseSlot normalization and unchanged preparation refusals.",
+      "cases": [
+        {
+          "name": "format-one-amount-ungrouped-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "format-one-amount-ungrouped-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            }
+          }
+        },
+        {
+          "name": "format-one-balance-currency-and-spacing-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "NGN 8750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "format-one-balance-currency-and-spacing-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "NGN 8750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            }
+          }
+        },
+        {
+          "name": "format-one-amount-currency-prefix-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "NGN1250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "format-one-amount-currency-prefix-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "NGN1250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            }
+          }
+        },
+        {
+          "name": "identifier-only-existing-whitespace-normalization-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "  FX101  ",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "identifier-only-existing-whitespace-normalization-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "  FX101  ",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            }
+          }
+        },
+        {
+          "name": "missing-one-counterparty-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              null,
+              "balance",
+              "reference"
+            ],
+            "unresolved": [
+              1
+            ]
+          }
+        },
+        {
+          "name": "missing-one-counterparty-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        },
+        {
+          "name": "wrong-span-one-reference-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              null
+            ],
+            "unresolved": [
+              3
+            ]
+          }
+        },
+        {
+          "name": "wrong-span-one-reference-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        },
+        {
+          "name": "swapped-field-one-amount-and-balance-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "8,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "1,250.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null,
+              "counterparty",
+              null,
+              "reference"
+            ],
+            "unresolved": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "name": "swapped-field-one-amount-and-balance-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "8,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "1,250.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        },
+        {
+          "name": "missing-two-counterparties-no-consensus-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              null,
+              "balance",
+              "reference"
+            ],
+            "unresolved": [
+              1
+            ]
+          }
+        },
+        {
+          "name": "missing-two-counterparties-no-consensus-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        },
+        {
+          "name": "missing-all-counterparties-no-consensus-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              null,
+              "balance",
+              "reference"
+            ],
+            "unresolved": [
+              1
+            ]
+          }
+        },
+        {
+          "name": "missing-all-counterparties-no-consensus-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:unmatched-varying"
+          }
+        },
+        {
+          "name": "wrong-span-invalid-money-grouping-is-not-tolerated-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "12,50.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              null,
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": [
+              0
+            ]
+          }
+        },
+        {
+          "name": "wrong-span-invalid-money-grouping-is-not-tolerated-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "12,50.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:money-grouping"
+          }
+        },
+        {
+          "name": "extra-personal-public-surface-refuses-unchanged-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Qavara",
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": "Public",
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              "counterparty",
+              "balance",
+              "reference"
+            ],
+            "unresolved": []
+          }
+        },
+        {
+          "name": "extra-personal-public-surface-refuses-unchanged-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Qavara",
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": "Public",
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value",
+            "validationCheck": "copied-value"
+          }
+        },
+        {
+          "name": "two-competing-all-but-one-roles-no-repair-derive",
+          "operation": "deriveTyping",
+          "input": {
+            "structure": {
+              "anchors": [
+                "Public bank posted debit ",
+                " to ",
+                " balance ",
+                " reference ",
+                " end"
+              ],
+              "captures": [
+                [
+                  "NGN1,250.00",
+                  "Qavara",
+                  "NGN8,750.00",
+                  "FX101"
+                ],
+                [
+                  "NGN2,500.00",
+                  "Neruli",
+                  "NGN10,000.00",
+                  "FX102"
+                ],
+                [
+                  "NGN3,750.00",
+                  "Taluvin",
+                  "NGN11,250.00",
+                  "FX103"
+                ],
+                [
+                  "NGN5,000.00",
+                  "Zelori",
+                  "NGN12,500.00",
+                  "FX104"
+                ]
+              ]
+            },
+            "extractions": [
+              {
+                "fields": {
+                  "amount": "1,250.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": null,
+                  "balance": "8,750.00",
+                  "date": null,
+                  "reference": "FX101",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Qavara",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "2,500.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Neruli",
+                  "balance": "10,000.00",
+                  "date": null,
+                  "reference": "FX102",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": null,
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "3,750.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Taluvin",
+                  "balance": "11,250.00",
+                  "date": null,
+                  "reference": "FX103",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Taluvin",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              },
+              {
+                "fields": {
+                  "amount": "5,000.00",
+                  "currency": "NGN",
+                  "direction": "debit",
+                  "counterparty": "Zelori",
+                  "balance": "12,500.00",
+                  "date": null,
+                  "reference": "FX104",
+                  "account": null,
+                  "holderName": null,
+                  "time": null,
+                  "fee": null,
+                  "availableBalance": null,
+                  "phone": null,
+                  "branch": "Zelori",
+                  "other": null
+                },
+                "moneyProfile": "NGN_DOT"
+              }
+            ]
+          },
+          "expected": {
+            "direction": "debit",
+            "moneyProfile": "NGN_DOT",
+            "slots": [
+              "amount",
+              null,
+              "balance",
+              "reference"
+            ],
+            "unresolved": [
+              1
+            ]
+          }
+        },
+        {
+          "name": "two-competing-all-but-one-roles-no-repair-prepare",
+          "operation": "prepareTeaching",
+          "input": {
+            "source": {
+              "kind": "app",
+              "package": "com.public.bank"
+            },
+            "context": {
+              "classificationAvailable": true,
+              "categoryAllowed": true,
+              "remoteBlocked": false,
+              "typingSourceVerified": true
+            },
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance",
+                "reference"
+              ]
+            },
+            "samples": [
+              {
+                "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "1,250.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": null,
+                    "balance": "8,750.00",
+                    "date": null,
+                    "reference": "FX101",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Qavara",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "2,500.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Neruli",
+                    "balance": "10,000.00",
+                    "date": null,
+                    "reference": "FX102",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": null,
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "3,750.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Taluvin",
+                    "balance": "11,250.00",
+                    "date": null,
+                    "reference": "FX103",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Taluvin",
+                    "other": null
+                  }
+                }
+              },
+              {
+                "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+                "extraction": {
+                  "sourceVerified": true,
+                  "unsupportedComposite": false,
+                  "fields": {
+                    "amount": "5,000.00",
+                    "currency": "NGN",
+                    "direction": "debit",
+                    "counterparty": "Zelori",
+                    "balance": "12,500.00",
+                    "date": null,
+                    "reference": "FX104",
+                    "account": null,
+                    "holderName": null,
+                    "time": null,
+                    "fee": null,
+                    "availableBalance": null,
+                    "phone": null,
+                    "branch": "Zelori",
+                    "other": null
+                  }
+                }
+              }
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing",
+            "validationCheck": "typing:extraction-mismatch"
+          }
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "name": "format-one-amount-ungrouped",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": []
+    },
+    {
+      "name": "format-one-balance-currency-and-spacing",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "NGN 8750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": []
+    },
+    {
+      "name": "format-one-amount-currency-prefix",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "NGN1250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": []
+    },
+    {
+      "name": "identifier-only-existing-whitespace-normalization",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "  FX101  ",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": []
+    },
+    {
+      "name": "missing-one-counterparty",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        null,
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [
+        0
+      ],
+      "refusal": "typing:extraction-mismatch"
+    },
+    {
+      "name": "wrong-span-one-reference",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        null
+      ],
+      "repairSamples": [
+        0
+      ],
+      "refusal": "typing:extraction-mismatch"
+    },
+    {
+      "name": "swapped-field-one-amount-and-balance",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "8,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "1,250.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        null,
+        "counterparty",
+        null,
+        "reference"
+      ],
+      "repairSamples": [
+        0
+      ],
+      "refusal": "typing:extraction-mismatch"
+    },
+    {
+      "name": "missing-two-counterparties-no-consensus",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        null,
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [],
+      "refusal": "typing:extraction-mismatch"
+    },
+    {
+      "name": "missing-all-counterparties-no-consensus",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        null,
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [],
+      "refusal": "typing:unmatched-varying"
+    },
+    {
+      "name": "wrong-span-invalid-money-grouping-is-not-tolerated",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "12,50.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        null,
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [
+        0
+      ],
+      "refusal": "typing:money-grouping"
+    },
+    {
+      "name": "extra-personal-public-surface-refuses-unchanged",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Qavara",
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": "Public",
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        "counterparty",
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [],
+      "refusal": "copied-value"
+    },
+    {
+      "name": "two-competing-all-but-one-roles-no-repair",
+      "input": {
+        "source": {
+          "kind": "app",
+          "package": "com.public.bank"
+        },
+        "context": {
+          "classificationAvailable": true,
+          "categoryAllowed": true,
+          "remoteBlocked": false,
+          "typingSourceVerified": true
+        },
+        "typing": {
+          "version": "TYPING-A",
+          "direction": "debit",
+          "moneyProfile": "NGN_DOT",
+          "slots": [
+            "amount",
+            "counterparty",
+            "balance",
+            "reference"
+          ]
+        },
+        "samples": [
+          {
+            "text": "Public bank posted debit NGN1,250.00 to Qavara balance NGN8,750.00 reference FX101 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "1,250.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": null,
+                "balance": "8,750.00",
+                "date": null,
+                "reference": "FX101",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": "Qavara",
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN2,500.00 to Neruli balance NGN10,000.00 reference FX102 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "2,500.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Neruli",
+                "balance": "10,000.00",
+                "date": null,
+                "reference": "FX102",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": null,
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN3,750.00 to Taluvin balance NGN11,250.00 reference FX103 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "3,750.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Taluvin",
+                "balance": "11,250.00",
+                "date": null,
+                "reference": "FX103",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": "Taluvin",
+                "other": null
+              }
+            }
+          },
+          {
+            "text": "Public bank posted debit NGN5,000.00 to Zelori balance NGN12,500.00 reference FX104 end",
+            "extraction": {
+              "sourceVerified": true,
+              "unsupportedComposite": false,
+              "fields": {
+                "amount": "5,000.00",
+                "currency": "NGN",
+                "direction": "debit",
+                "counterparty": "Zelori",
+                "balance": "12,500.00",
+                "date": null,
+                "reference": "FX104",
+                "account": null,
+                "holderName": null,
+                "time": null,
+                "fee": null,
+                "availableBalance": null,
+                "phone": null,
+                "branch": "Zelori",
+                "other": null
+              }
+            }
+          }
+        ]
+      },
+      "expectedSlots": [
+        "amount",
+        null,
+        "balance",
+        "reference"
+      ],
+      "repairSamples": [],
+      "refusal": "typing:extraction-mismatch"
+    }
+  ],
+  "fallbackCases": [
+    {
+      "name": "digits-exclude-occupied-and-name-roles",
+      "structure": {
+        "anchors": [
+          "Bank debited ",
+          " | Ref: ",
+          " | Bal: ",
+          " end"
+        ],
+        "captures": [
+          [
+            "10",
+            "1234",
+            "20"
+          ],
+          [
+            "11",
+            "5678",
+            "21"
+          ],
+          [
+            "12",
+            "9012",
+            "22"
+          ],
+          [
+            "13",
+            "3456",
+            "23"
+          ]
+        ]
+      },
+      "slots": [
+        "amount",
+        null,
+        "balance"
+      ],
+      "blankIndex": 1,
+      "moneyProfile": "NGN_DOT",
+      "expected": {
+        "before": [
+          "Ref"
+        ],
+        "after": [
+          "Bal"
+        ],
+        "availableRoles": [
+          "date",
+          "reference",
+          "account",
+          "fee",
+          "availableBalance",
+          "phone",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "only-individually-allowlisted-anchor-tokens",
+      "structure": {
+        "anchors": [
+          "Neruli Bal: Foo42 an mayar | ",
+          " Qavara Solde! 42 Fee: an ki"
+        ],
+        "captures": [
+          [
+            "1250"
+          ],
+          [
+            "2500"
+          ],
+          [
+            "3750"
+          ],
+          [
+            "5000"
+          ]
+        ]
+      },
+      "slots": [
+        null
+      ],
+      "blankIndex": 0,
+      "moneyProfile": "NGN_DOT",
+      "expected": {
+        "before": [
+          "Bal"
+        ],
+        "after": [
+          "Solde",
+          "Fee"
+        ],
+        "availableRoles": [
+          "amount",
+          "balance",
+          "date",
+          "reference",
+          "account",
+          "fee",
+          "availableBalance",
+          "phone",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "occupied-singletons-excluded-other-repeatable",
+      "structure": {
+        "anchors": [
+          "Dear ",
+          " | Branch: ",
+          " end"
+        ],
+        "captures": [
+          [
+            "Qavara",
+            "Neruli"
+          ],
+          [
+            "Taluvin",
+            "Zelori"
+          ],
+          [
+            "Melqo",
+            "Elvora"
+          ],
+          [
+            "Velora",
+            "Noleri"
+          ]
+        ]
+      },
+      "slots": [
+        "holderName",
+        null
+      ],
+      "blankIndex": 1,
+      "moneyProfile": "NGN_DOT",
+      "expected": {
+        "before": [
+          "Branch"
+        ],
+        "after": [
+          "end"
+        ],
+        "availableRoles": [
+          "counterparty",
+          "reference",
+          "account",
+          "branch",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "currency-money-shape-excludes-name-roles",
+      "structure": {
+        "anchors": [
+          "Amount: ",
+          " end"
+        ],
+        "captures": [
+          [
+            "NGN1,250.00"
+          ],
+          [
+            "NGN2,500.00"
+          ],
+          [
+            "NGN3,750.00"
+          ],
+          [
+            "NGN5,000.00"
+          ]
+        ]
+      },
+      "slots": [
+        null
+      ],
+      "blankIndex": 0,
+      "moneyProfile": "NGN_DOT",
+      "expected": {
+        "before": [
+          "Amount"
+        ],
+        "after": [
+          "end"
+        ],
+        "availableRoles": [
+          "amount",
+          "balance",
+          "date",
+          "reference",
+          "account",
+          "fee",
+          "availableBalance",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "none-profile-no-money-roles",
+      "structure": {
+        "anchors": [
+          "Bank failed Ref: ",
+          " end"
+        ],
+        "captures": [
+          [
+            "1234"
+          ],
+          [
+            "5678"
+          ],
+          [
+            "9012"
+          ],
+          [
+            "3456"
+          ]
+        ]
+      },
+      "slots": [
+        null
+      ],
+      "blankIndex": 0,
+      "moneyProfile": "NONE",
+      "expected": {
+        "before": [
+          "Bank",
+          "failed",
+          "Ref"
+        ],
+        "after": [
+          "end"
+        ],
+        "availableRoles": [
+          "date",
+          "reference",
+          "account",
+          "phone",
+          "other"
+        ]
+      }
+    }
+  ]
+}

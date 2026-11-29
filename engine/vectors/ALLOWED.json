@@ -1,0 +1,774 @@
+{
+  "family": "ALLOWED",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "ALLOWED-TYPING",
+      "spec": "docs/SPEC-template.md#10-sender-binding-kinds-and-speech",
+      "description": "Hand-written ordered structural decisions. Anchor evidence is checked separately.",
+      "cases": [
+        {
+          "name": "gate-debit",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-credit",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "credit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-failed",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "counterparty",
+                "reference"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-reversal",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-fee",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "fee",
+                "balance"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "fee",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-loan_due",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "counterparty",
+                "reference"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-token",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "counterparty",
+                "reference"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "gate-kopa-slice",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted",
+                "account",
+                "amount",
+                "counterparty",
+                "balance",
+                "date",
+                "reference"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "debit-neither",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted"
+              ]
+            }
+          },
+          "expected": []
+        },
+        {
+          "name": "debit-amount-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "debit-fee-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "fee"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "fee",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "debit-amount-fee",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "fee"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "fee",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "credit-neither",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted"
+              ]
+            }
+          },
+          "expected": []
+        },
+        {
+          "name": "credit-amount-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "credit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "credit-fee-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "fee"
+              ]
+            }
+          },
+          "expected": []
+        },
+        {
+          "name": "credit-amount-fee",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "fee"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "credit",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            }
+          ]
+        },
+        {
+          "name": "none-neither",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "redacted"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "none-amount-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "none-fee-only",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "fee"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "none-amount-fee",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "fee"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "all-fifteen-slots",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "EUR_COMMA",
+              "slots": [
+                "amount",
+                "currency",
+                "counterparty",
+                "balance",
+                "date",
+                "reference",
+                "account",
+                "holderName",
+                "time",
+                "fee",
+                "availableBalance",
+                "phone",
+                "branch",
+                "other",
+                "redacted"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "fee",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "none-with-all-optionals",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "fee",
+                "balance",
+                "availableBalance"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "duplicate-slots",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "fee",
+                "amount",
+                "fee",
+                "amount"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "debit",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "unknown"
+            },
+            {
+              "kind": "fee",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "reordered-optionals",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "credit",
+              "moneyProfile": "KES_DOT",
+              "slots": [
+                "availableBalance",
+                "balance",
+                "counterparty",
+                "amount"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "credit",
+              "feeMode": "none"
+            },
+            {
+              "kind": "reversal",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "no-money-profile",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "reference"
+              ]
+            }
+          },
+          "expected": [
+            {
+              "kind": "failed",
+              "feeMode": "none"
+            },
+            {
+              "kind": "loan_due",
+              "feeMode": "none"
+            },
+            {
+              "kind": "token",
+              "feeMode": "none"
+            }
+          ]
+        },
+        {
+          "name": "empty-slots-invalid",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": []
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "money-without-profile-invalid",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NONE",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "direction-invalid",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "other",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "sixteen-slots-invalid",
+          "operation": "allowedDecisions",
+          "input": {
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "none",
+              "moneyProfile": "NONE",
+              "slots": [
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted",
+                "redacted"
+              ]
+            }
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        }
+      ]
+    }
+  ]
+}

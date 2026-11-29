@@ -1,0 +1,165 @@
+{
+  "version": "NUMBERS-A",
+  "language": "ig",
+  "demoProfile": "NGN_DOT",
+  "units": [
+    "efu",
+    "otu",
+    "abụọ",
+    "atọ",
+    "anọ",
+    "ise",
+    "isii",
+    "asaa",
+    "asatọ",
+    "itolu",
+    "iri"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "iri itolu",
+      "join": " na "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "iri asatọ",
+      "join": " na "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "iri asaa",
+      "join": " na "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "iri isii",
+      "join": " na "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "iri ise",
+      "join": " na "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "iri anọ",
+      "join": " na "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "iri atọ",
+      "join": " na "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "iri abụọ",
+      "join": " na "
+    },
+    {
+      "value": 11,
+      "base": 10,
+      "words": "iri",
+      "join": " na "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "ijeri",
+      "plural": "ijeri",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " tinye ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "otu ijeri"
+      }
+    },
+    {
+      "value": 1000000,
+      "singular": "nde",
+      "plural": "nde",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " tinye ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "otu nde"
+      }
+    },
+    {
+      "value": 1000,
+      "singular": "puku",
+      "plural": "puku",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " tinye ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "otu puku"
+      }
+    },
+    {
+      "value": 100,
+      "singular": "narị",
+      "plural": "narị",
+      "order": "scale-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " na ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " na ",
+    "order": "currency-first",
+    "numberFirstValues": [
+      1
+    ],
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira",
+        "naira"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Modern decimal Igbo with iri + multiplier, narị/puku/nde/ijeri; noun-first amounts except otu; explicit tinye at high-group boundaries.",
+    "note": "Units and decimal composition follow Harvard ELIAS; efu follows NOUN IGB122. Tinye (add) has a plus/add sense documented in Unicode CLDR. Its systematic use only between a thousand/million/billion head and the remainder is a constructed explicit-addition register to separate 20,001 from 21,000; it is not an attested banking norm or native approval. Sub-thousand na remains unchanged. Mixed amount wording, tone-less spellings and group linker need native review.",
+    "sources": [
+      "https://elias.unix.fas.harvard.edu/languages/igbo/beginning/5/numbers",
+      "https://nou.edu.ng/coursewarecontent/IGB%20122%20INTRODUCTION%20TO%20GRAMMATICAL%20PATTERNS%20IN%20IGBO%20.pdf",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/ig.xml",
+      "https://unicode.org/cldr/charts/45/summary/ig.html",
+      "https://www.cbn.gov.ng/currency/historycur.html"
+    ]
+  },
+  "nativeQuestions": [
+    "Confirm modern decimal narị/puku/nde/ijeri rather than a traditional vigesimal alternative for bank amounts, and itolu versus itoolu/iteghete.",
+    "Does the explicit-addition tinye boundary sound acceptable? Compare puku iri abụọ tinye otu (20,001) with puku iri abụọ na otu (21,000) without punctuation.",
+    "Confirm otu naira/otu kobo but naira abụọ/kobo abụọ, and whether zero should also follow the currency noun.",
+    "Is na the right major/minor connector, with invariant naira/kobo and a dropped zero minor component?"
+  ]
+}

@@ -1,0 +1,2343 @@
+{
+  "family": "U",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "U01",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Whitespace normalization and scalar token spans",
+      "cases": [
+        {
+          "name": "normalize",
+          "operation": "normalize",
+          "input": {
+            "text": "  Kite Bank\tdebit 10 to Ada\r\nbalance 100 end  "
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "tokens",
+          "operation": "tokenize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": [
+            {
+              "text": "Kite",
+              "start": 0,
+              "end": 4
+            },
+            {
+              "text": "Bank",
+              "start": 5,
+              "end": 9
+            },
+            {
+              "text": "debit",
+              "start": 10,
+              "end": 15
+            },
+            {
+              "text": "10",
+              "start": 16,
+              "end": 18
+            },
+            {
+              "text": "to",
+              "start": 19,
+              "end": 21
+            },
+            {
+              "text": "Ada",
+              "start": 22,
+              "end": 25
+            },
+            {
+              "text": "balance",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "text": "100",
+              "start": 34,
+              "end": 37
+            },
+            {
+              "text": "end",
+              "start": 38,
+              "end": 41
+            }
+          ]
+        },
+        {
+          "name": "captures",
+          "operation": "scan",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "text": "Kite Bank debit 10 to Ada balance 100 end",
+            "typing": {
+              "version": "TYPING-A",
+              "direction": "debit",
+              "moneyProfile": "NGN_DOT",
+              "slots": [
+                "amount",
+                "counterparty",
+                "balance"
+              ]
+            }
+          },
+          "expected": {
+            "ok": true,
+            "captures": [
+              "10",
+              "Ada",
+              "100"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "All 25 White_Space values at every boundary, singly and in runs",
+      "cases": [
+        {
+          "name": "U+0009-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\tBank\tdebit\t10\tto\tAda\tbalance\t100\tend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0009-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\tBank\tdebit\t10\tto\tAda\tbalance\t100\tend",
+              "Kite\tBank\tdebit\t20\tto\tBo\tbalance\t110\tend",
+              "Kite\tBank\tdebit\t30\tto\tCy\tbalance\t120\tend",
+              "Kite\tBank\tdebit\t40\tto\tEko\tbalance\t130\tend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+0009-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\t\t\tBank\t\t\tdebit\t\t\t10\t\t\tto\t\t\tAda\t\t\tbalance\t\t\t100\t\t\tend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0009-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\t\t\tBank\t\t\tdebit\t\t\t10\t\t\tto\t\t\tAda\t\t\tbalance\t\t\t100\t\t\tend",
+              "Kite\t\t\tBank\t\t\tdebit\t\t\t20\t\t\tto\t\t\tBo\t\t\tbalance\t\t\t110\t\t\tend",
+              "Kite\t\t\tBank\t\t\tdebit\t\t\t30\t\t\tto\t\t\tCy\t\t\tbalance\t\t\t120\t\t\tend",
+              "Kite\t\t\tBank\t\t\tdebit\t\t\t40\t\t\tto\t\t\tEko\t\t\tbalance\t\t\t130\t\t\tend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000A-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\nBank\ndebit\n10\nto\nAda\nbalance\n100\nend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000A-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\nBank\ndebit\n10\nto\nAda\nbalance\n100\nend",
+              "Kite\nBank\ndebit\n20\nto\nBo\nbalance\n110\nend",
+              "Kite\nBank\ndebit\n30\nto\nCy\nbalance\n120\nend",
+              "Kite\nBank\ndebit\n40\nto\nEko\nbalance\n130\nend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000A-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\n\n\nBank\n\n\ndebit\n\n\n10\n\n\nto\n\n\nAda\n\n\nbalance\n\n\n100\n\n\nend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000A-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\n\n\nBank\n\n\ndebit\n\n\n10\n\n\nto\n\n\nAda\n\n\nbalance\n\n\n100\n\n\nend",
+              "Kite\n\n\nBank\n\n\ndebit\n\n\n20\n\n\nto\n\n\nBo\n\n\nbalance\n\n\n110\n\n\nend",
+              "Kite\n\n\nBank\n\n\ndebit\n\n\n30\n\n\nto\n\n\nCy\n\n\nbalance\n\n\n120\n\n\nend",
+              "Kite\n\n\nBank\n\n\ndebit\n\n\n40\n\n\nto\n\n\nEko\n\n\nbalance\n\n\n130\n\n\nend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000B-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\u000bBank\u000bdebit\u000b10\u000bto\u000bAda\u000bbalance\u000b100\u000bend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000B-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\u000bBank\u000bdebit\u000b10\u000bto\u000bAda\u000bbalance\u000b100\u000bend",
+              "Kite\u000bBank\u000bdebit\u000b20\u000bto\u000bBo\u000bbalance\u000b110\u000bend",
+              "Kite\u000bBank\u000bdebit\u000b30\u000bto\u000bCy\u000bbalance\u000b120\u000bend",
+              "Kite\u000bBank\u000bdebit\u000b40\u000bto\u000bEko\u000bbalance\u000b130\u000bend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000B-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\u000b\u000b\u000bBank\u000b\u000b\u000bdebit\u000b\u000b\u000b10\u000b\u000b\u000bto\u000b\u000b\u000bAda\u000b\u000b\u000bbalance\u000b\u000b\u000b100\u000b\u000b\u000bend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000B-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\u000b\u000b\u000bBank\u000b\u000b\u000bdebit\u000b\u000b\u000b10\u000b\u000b\u000bto\u000b\u000b\u000bAda\u000b\u000b\u000bbalance\u000b\u000b\u000b100\u000b\u000b\u000bend",
+              "Kite\u000b\u000b\u000bBank\u000b\u000b\u000bdebit\u000b\u000b\u000b20\u000b\u000b\u000bto\u000b\u000b\u000bBo\u000b\u000b\u000bbalance\u000b\u000b\u000b110\u000b\u000b\u000bend",
+              "Kite\u000b\u000b\u000bBank\u000b\u000b\u000bdebit\u000b\u000b\u000b30\u000b\u000b\u000bto\u000b\u000b\u000bCy\u000b\u000b\u000bbalance\u000b\u000b\u000b120\u000b\u000b\u000bend",
+              "Kite\u000b\u000b\u000bBank\u000b\u000b\u000bdebit\u000b\u000b\u000b40\u000b\u000b\u000bto\u000b\u000b\u000bEko\u000b\u000b\u000bbalance\u000b\u000b\u000b130\u000b\u000b\u000bend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000C-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\fBank\fdebit\f10\fto\fAda\fbalance\f100\fend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000C-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\fBank\fdebit\f10\fto\fAda\fbalance\f100\fend",
+              "Kite\fBank\fdebit\f20\fto\fBo\fbalance\f110\fend",
+              "Kite\fBank\fdebit\f30\fto\fCy\fbalance\f120\fend",
+              "Kite\fBank\fdebit\f40\fto\fEko\fbalance\f130\fend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000C-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\f\f\fBank\f\f\fdebit\f\f\f10\f\f\fto\f\f\fAda\f\f\fbalance\f\f\f100\f\f\fend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000C-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\f\f\fBank\f\f\fdebit\f\f\f10\f\f\fto\f\f\fAda\f\f\fbalance\f\f\f100\f\f\fend",
+              "Kite\f\f\fBank\f\f\fdebit\f\f\f20\f\f\fto\f\f\fBo\f\f\fbalance\f\f\f110\f\f\fend",
+              "Kite\f\f\fBank\f\f\fdebit\f\f\f30\f\f\fto\f\f\fCy\f\f\fbalance\f\f\f120\f\f\fend",
+              "Kite\f\f\fBank\f\f\fdebit\f\f\f40\f\f\fto\f\f\fEko\f\f\fbalance\f\f\f130\f\f\fend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000D-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\rBank\rdebit\r10\rto\rAda\rbalance\r100\rend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000D-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\rBank\rdebit\r10\rto\rAda\rbalance\r100\rend",
+              "Kite\rBank\rdebit\r20\rto\rBo\rbalance\r110\rend",
+              "Kite\rBank\rdebit\r30\rto\rCy\rbalance\r120\rend",
+              "Kite\rBank\rdebit\r40\rto\rEko\rbalance\r130\rend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+000D-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\r\r\rBank\r\r\rdebit\r\r\r10\r\r\rto\r\r\rAda\r\r\rbalance\r\r\r100\r\r\rend"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+000D-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite\r\r\rBank\r\r\rdebit\r\r\r10\r\r\rto\r\r\rAda\r\r\rbalance\r\r\r100\r\r\rend",
+              "Kite\r\r\rBank\r\r\rdebit\r\r\r20\r\r\rto\r\r\rBo\r\r\rbalance\r\r\r110\r\r\rend",
+              "Kite\r\r\rBank\r\r\rdebit\r\r\r30\r\r\rto\r\r\rCy\r\r\rbalance\r\r\r120\r\r\rend",
+              "Kite\r\r\rBank\r\r\rdebit\r\r\r40\r\r\rto\r\r\rEko\r\r\rbalance\r\r\r130\r\r\rend"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+0020-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0020-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+0020-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0020-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+0085-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "KiteBankdebit10toAdabalance100end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0085-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "KiteBankdebit10toAdabalance100end",
+              "KiteBankdebit20toBobalance110end",
+              "KiteBankdebit30toCybalance120end",
+              "KiteBankdebit40toEkobalance130end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+0085-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "KiteBankdebit10toAdabalance100end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+0085-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "KiteBankdebit10toAdabalance100end",
+              "KiteBankdebit20toBobalance110end",
+              "KiteBankdebit30toCybalance120end",
+              "KiteBankdebit40toEkobalance130end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+00A0-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+00A0-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+00A0-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+00A0-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+1680-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+1680-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+1680-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+1680-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2000-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2000-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2000-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2000-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2001-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2001-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2001-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2001-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2002-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2002-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2002-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2002-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2003-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2003-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2003-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2003-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2004-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2004-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2004-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2004-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2005-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2005-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2005-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2005-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2006-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2006-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2006-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2006-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2007-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2007-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2007-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2007-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2008-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2008-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2008-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2008-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2009-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2009-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2009-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2009-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+200A-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+200A-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+200A-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+200A-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2028-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2028-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2028-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2028-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2029-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2029-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+2029-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+2029-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+202F-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+202F-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+202F-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+202F-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+205F-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+205F-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+205F-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite   Bank   debit   10   to   Ada   balance   100   end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+205F-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite   Bank   debit   10   to   Ada   balance   100   end",
+              "Kite   Bank   debit   20   to   Bo   balance   110   end",
+              "Kite   Bank   debit   30   to   Cy   balance   120   end",
+              "Kite   Bank   debit   40   to   Eko   balance   130   end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+3000-run-1",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite　Bank　debit　10　to　Ada　balance　100　end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+3000-run-1-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite　Bank　debit　10　to　Ada　balance　100　end",
+              "Kite　Bank　debit　20　to　Bo　balance　110　end",
+              "Kite　Bank　debit　30　to　Cy　balance　120　end",
+              "Kite　Bank　debit　40　to　Eko　balance　130　end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "U+3000-run-3",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite　　　Bank　　　debit　　　10　　　to　　　Ada　　　balance　　　100　　　end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "U+3000-run-3-structure",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite　　　Bank　　　debit　　　10　　　to　　　Ada　　　balance　　　100　　　end",
+              "Kite　　　Bank　　　debit　　　20　　　to　　　Bo　　　balance　　　110　　　end",
+              "Kite　　　Bank　　　debit　　　30　　　to　　　Cy　　　balance　　　120　　　end",
+              "Kite　　　Bank　　　debit　　　40　　　to　　　Eko　　　balance　　　130　　　end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Canonical decomposition versus precomposition",
+      "cases": [
+        {
+          "name": "decomposed",
+          "operation": "normalize",
+          "input": {
+            "text": "Café Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Café Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "precomposed",
+          "operation": "normalize",
+          "input": {
+            "text": "Café Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Café Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "canonical",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Café Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eCafé Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E436166C3A92042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 75,
+            "hash": "3296E39D39DDE061019DE4EA9A2EC8C4D8E4606BA8DBED83139CD1D07EF2C3FA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U04",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "ZWJ emoji is one token of three scalars",
+      "cases": [
+        {
+          "name": "preserve",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank 👩‍💻 debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank 👩‍💻 debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "emoji-token",
+          "operation": "tokenize",
+          "input": {
+            "text": "👩‍💻"
+          },
+          "expected": [
+            {
+              "text": "👩‍💻",
+              "start": 0,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "name": "canonical",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank 👩‍💻 debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank 👩‍💻 debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20F09F91A9E2808DF09F92BB206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 86,
+            "hash": "CE4C0DDA1FC445696069716ED38C2631618E653B2ABB7EFEF30B3C5ADA500F13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Regional indicators, modifiers and variation selectors are preserved",
+      "cases": [
+        {
+          "name": "flag-normalize",
+          "operation": "normalize",
+          "input": {
+            "text": "🇳🇬"
+          },
+          "expected": "🇳🇬"
+        },
+        {
+          "name": "flag-token",
+          "operation": "tokenize",
+          "input": {
+            "text": "🇳🇬"
+          },
+          "expected": [
+            {
+              "text": "🇳🇬",
+              "start": 0,
+              "end": 2
+            }
+          ]
+        },
+        {
+          "name": "flag-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank 🇳🇬 debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank 🇳🇬 debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20F09F87B3F09F87AC206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 83,
+            "hash": "DE716A796CA78769C76F3708C35BAE9F5CFFB95727184EFC6FFD185FF8B6B07A"
+          }
+        },
+        {
+          "name": "skin-tone-normalize",
+          "operation": "normalize",
+          "input": {
+            "text": "👍🏽"
+          },
+          "expected": "👍🏽"
+        },
+        {
+          "name": "skin-tone-token",
+          "operation": "tokenize",
+          "input": {
+            "text": "👍🏽"
+          },
+          "expected": [
+            {
+              "text": "👍🏽",
+              "start": 0,
+              "end": 2
+            }
+          ]
+        },
+        {
+          "name": "skin-tone-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank 👍🏽 debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank 👍🏽 debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20F09F918DF09F8FBD206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 83,
+            "hash": "B877DBE7A86BDD75965E66473303FD87436F4F149684AD68125C34F81E59AEEC"
+          }
+        },
+        {
+          "name": "vs16-normalize",
+          "operation": "normalize",
+          "input": {
+            "text": "✈️"
+          },
+          "expected": "✈️"
+        },
+        {
+          "name": "vs16-token",
+          "operation": "tokenize",
+          "input": {
+            "text": "✈️"
+          },
+          "expected": [
+            {
+              "text": "✈️",
+              "start": 0,
+              "end": 2
+            }
+          ]
+        },
+        {
+          "name": "vs16-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank ✈️ debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank ✈️ debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20E29C88EFB88F206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 81,
+            "hash": "FBD6EA449EB9B919687EA78D6D964F912CE63D64BD0B04FAA86F5D6FE24A0764"
+          }
+        },
+        {
+          "name": "no-vs16-normalize",
+          "operation": "normalize",
+          "input": {
+            "text": "✈"
+          },
+          "expected": "✈"
+        },
+        {
+          "name": "no-vs16-token",
+          "operation": "tokenize",
+          "input": {
+            "text": "✈"
+          },
+          "expected": [
+            {
+              "text": "✈",
+              "start": 0,
+              "end": 1
+            }
+          ]
+        },
+        {
+          "name": "no-vs16-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank ✈ debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank ✈ debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B20E29C88206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 78,
+            "hash": "4E9681F15B2F8755D66AA0D02E30991AFE6A468C0605C0774522D8EC17EFC73B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Strict native-string and UTF-8 decoding",
+      "cases": [
+        {
+          "name": "unpaired-high",
+          "operation": "normalize",
+          "input": {
+            "text": "\ud800"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "unpaired-low",
+          "operation": "normalize",
+          "input": {
+            "text": "\udc00"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "invalid-continuation",
+          "operation": "normalize",
+          "input": {
+            "hex": "C328"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "overlong",
+          "operation": "normalize",
+          "input": {
+            "hex": "C0AF"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "encoded-surrogate",
+          "operation": "normalize",
+          "input": {
+            "hex": "EDA080"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        },
+        {
+          "name": "truncated",
+          "operation": "normalize",
+          "input": {
+            "hex": "F09F92"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "decode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U07",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Reserved separators, BOM and NUL are forbidden",
+      "cases": [
+        {
+          "name": "initial-bom",
+          "operation": "normalize",
+          "input": {
+            "text": "﻿Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "interior-bom",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite﻿ Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "rs",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\u001eBank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "us",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\u001fBank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "nul",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite\u0000Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U08",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Zero-width space is retained inside an indivisible token",
+      "cases": [
+        {
+          "name": "preserve",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite​Bank"
+          },
+          "expected": "Kite​Bank"
+        },
+        {
+          "name": "token",
+          "operation": "tokenize",
+          "input": {
+            "text": "Kite​Bank"
+          },
+          "expected": [
+            {
+              "text": "Kite​Bank",
+              "start": 0,
+              "end": 9
+            }
+          ]
+        },
+        {
+          "name": "institution-unverified",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Vezqari",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "U09",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Bidi controls, unassigned scalars and noncharacters reject",
+      "cases": [
+        {
+          "name": "rlo",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite‮Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "isolate",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite⁦Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "unassigned",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite͸Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        },
+        {
+          "name": "noncharacter",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite﷐Bank"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "forbidden-character"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U10",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Full C/F folding is separate from preserved canonical case",
+      "cases": [
+        {
+          "name": "sharp-s",
+          "operation": "fold",
+          "input": {
+            "text": "Straße"
+          },
+          "expected": "strasse"
+        },
+        {
+          "name": "uppercase",
+          "operation": "fold",
+          "input": {
+            "text": "STRASSE"
+          },
+          "expected": "strasse"
+        },
+        {
+          "name": "dotted-i",
+          "operation": "fold",
+          "input": {
+            "text": "İ"
+          },
+          "expected": "i̇"
+        },
+        {
+          "name": "Straße-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Straße Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eStraße Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E53747261C39F652042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 77,
+            "hash": "9F79F93B5B11AE9432FC82995AF059FB0A90FED3B5BE4E65831B6CA072DD3EAE"
+          }
+        },
+        {
+          "name": "STRASSE-canonical",
+          "derived": "sha256(hex)",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "STRASSE Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eSTRASSE Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E535452415353452042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 77,
+            "hash": "B77CFC2BE4F000238270DB3F82E726B6314E3B509B22C8E81A9089A09EE09B5C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U11",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Raw terminal newlines normalize away; canonical bytes have none",
+      "cases": [
+        {
+          "name": "crlf",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end\r\n"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "lf",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end\n"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "none",
+          "operation": "normalize",
+          "input": {
+            "text": "Kite Bank debit 10 to Ada balance 100 end"
+          },
+          "expected": "Kite Bank debit 10 to Ada balance 100 end"
+        },
+        {
+          "name": "wire",
+          "operation": "serialize",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          },
+          "expected": {
+            "canonical": "MARRA-A\u001fUNICODE-FIFTEEN-ONE\u001fLEXICON-A\u001eKite Bank debit \u001f to \u001f balance \u001f end",
+            "hex": "4D415252412D411F554E49434F44452D4649465445454E2D4F4E451F4C455849434F4E2D411E4B6974652042616E6B206465626974201F20746F201F2062616C616E6365201F20656E64",
+            "byteLength": 74,
+            "hash": "EB4A00043B6AAA4FC10444A5614E23A233A264B2765FD94C8694962DCD040454"
+          }
+        }
+      ]
+    }
+  ]
+}

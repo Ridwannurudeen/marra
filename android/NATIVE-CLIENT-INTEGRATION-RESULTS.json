@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "synthetic": true,
+  "tests": 2,
+  "processExitCode": 0,
+  "scope": "Actual native Android Firebase Auth/Firestore SDK calls against isolated local emulators; not production App Check or judged-project proof.",
+  "projectId": "demo-marra-android",
+  "appPackage": "xyz.marra.android.emulator",
+  "testPackage": "xyz.marra.android.emulator.test",
+  "testClass": "xyz.marra.android.data.FirebaseProtocolClientIntegrationTest",
+  "testMethods": [
+    "changedUsageDuringApprovalRefusesTheStaleOuterTransactionWithoutACharge",
+    "nativeTransactionsPreserveDisclosureNullDeletionRetirementAndRetrust"
+  ],
+  "appApkSha256": "B2B6400547BD75493D90764206F6C21781AB24CF6B544A24E5EFF00EB51A6894",
+  "testApkSha256": "4D63E19DBC41408E6E8981EC86BB09087CA997C0FB2F378FE0D49C3B1A112F79",
+  "rulesSha256": "114582451DE9230DEDD7AA1E56EC57DD5D22D2657AB77719BAB92FC8E8E8CB12",
+  "firebaseCli": "15.37.0",
+  "firestoreEmulator": "1.22.0",
+  "firestoreJarSha256": "9B6498B7F62714D67F48F59B3818883CD682DBCD46B9F59511DE81C97BB5166C",
+  "logSha256": "11F1C96FDDB166954AB76AA5F5AD538B8653152CC6AE8C6CF781A29C0B0C9174",
+  "buildManifestSha256": "2E79A9563610612BF7A03A6E4E80A68DC9B85B96814C4D612C7C01FF0E0DD142",
+  "sourceSha256": {
+    "android/app/src/androidTestEmulator/kotlin/xyz/marra/android/data/FirebaseProtocolClientIntegrationTest.kt": "1C128DB206A533323724B06A9493E679D398E54BB6F5A4B1B665C89EA9AEEB22",
+    "web/scripts/emulator.mjs": "6887966F2BB74638F86595D8F04D5A7D02F0F864D7347B47B4E12AE3372FE6E4",
+    "web/scripts/android-client.mjs": "96A05F22D752C7D25EFBE8FFBB57364E0D939F925B571FE4640336929AB5AA45",
+    "web/test/data/emulator-runner.test.ts": "5B3691F934A0365DDEECF93FD7B6880EEFF7464580D2A02807422304AF46931F"
+  },
+  "observations": [
+    "approved native commit/reveal/vote/withdraw/re-trust lifecycle",
+    "serialized four-write withdrawal consent and nested field deletion",
+    "server timestamps and quota accounting",
+    "declined approval and denied transaction have no partial commit",
+    "stale reviewed transaction refused without an extra charge"
+  ],
+  "cleanup": {
+    "reverseMappingsBeforeEmpty": true,
+    "reverseMappingsAfterEmpty": true,
+    "testPortsFree": true,
+    "emulatorPackagesLeftInstalled": true,
+    "productionPackageReplacedByRunner": false,
+    "appDataCleared": false,
+    "phoneSettingsChanged": false
+  },
+  "productionApkAfterSha256": "37A54D2C8EB50A6F0D1A45733A5B76CEABBB69DA2D2F246D2FAC7A838BBE9E98",
+  "cleanupVerification": "Main performed separate read-only ADB reverse-list, socket inventory and production APK hash checks after the combined cleanup/navigation command was rejected by automatic review. Navigation was not retried.",
+  "intentionalLocalService": "http://127.0.0.1:5173/"
+}

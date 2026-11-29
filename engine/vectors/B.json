@@ -1,0 +1,3536 @@
+{
+  "family": "B",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "B01",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Any numeric scalar blanks its entire structural token",
+      "cases": [
+        {
+          "name": "XX**12-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "XX**12"
+          },
+          "expected": true
+        },
+        {
+          "name": "XX**12-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice XX**12 balance 10 end",
+              "Public bank notice XX**12 balance 20 end",
+              "Public bank notice XX**12 balance 30 end",
+              "Public bank notice XX**12 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "A7-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "A7"
+          },
+          "expected": true
+        },
+        {
+          "name": "A7-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice A7 balance 10 end",
+              "Public bank notice A7 balance 20 end",
+              "Public bank notice A7 balance 30 end",
+              "Public bank notice A7 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "12-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "12"
+          },
+          "expected": true
+        },
+        {
+          "name": "12-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice 12 balance 10 end",
+              "Public bank notice 12 balance 20 end",
+              "Public bank notice 12 balance 30 end",
+              "Public bank notice 12 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "١٢-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "١٢"
+          },
+          "expected": true
+        },
+        {
+          "name": "١٢-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice ١٢ balance 10 end",
+              "Public bank notice ١٢ balance 20 end",
+              "Public bank notice ١٢ balance 30 end",
+              "Public bank notice ١٢ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "۱۲-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "۱۲"
+          },
+          "expected": true
+        },
+        {
+          "name": "۱۲-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice ۱۲ balance 10 end",
+              "Public bank notice ۱۲ balance 20 end",
+              "Public bank notice ۱۲ balance 30 end",
+              "Public bank notice ۱۲ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "१२-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "१२"
+          },
+          "expected": true
+        },
+        {
+          "name": "१२-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice १२ balance 10 end",
+              "Public bank notice १२ balance 20 end",
+              "Public bank notice १२ balance 30 end",
+              "Public bank notice १२ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "１２-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "１２"
+          },
+          "expected": true
+        },
+        {
+          "name": "１２-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice １２ balance 10 end",
+              "Public bank notice １２ balance 20 end",
+              "Public bank notice １２ balance 30 end",
+              "Public bank notice １２ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "𝟙𝟚-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "𝟙𝟚"
+          },
+          "expected": true
+        },
+        {
+          "name": "𝟙𝟚-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice 𝟙𝟚 balance 10 end",
+              "Public bank notice 𝟙𝟚 balance 20 end",
+              "Public bank notice 𝟙𝟚 balance 30 end",
+              "Public bank notice 𝟙𝟚 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "N includes No/Nl/Nd; structural blanking does not imply money validity",
+      "cases": [
+        {
+          "name": "²-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "²"
+          },
+          "expected": true
+        },
+        {
+          "name": "²-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice ² balance 10 end",
+              "Public bank notice ² balance 20 end",
+              "Public bank notice ² balance 30 end",
+              "Public bank notice ² balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "item²-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "item²"
+          },
+          "expected": true
+        },
+        {
+          "name": "item²-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice item² balance 10 end",
+              "Public bank notice item² balance 20 end",
+              "Public bank notice item² balance 30 end",
+              "Public bank notice item² balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "²-not-decimal-money",
+          "operation": "money",
+          "input": {
+            "text": "²",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "①-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "①"
+          },
+          "expected": true
+        },
+        {
+          "name": "①-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice ① balance 10 end",
+              "Public bank notice ① balance 20 end",
+              "Public bank notice ① balance 30 end",
+              "Public bank notice ① balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "item①-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "item①"
+          },
+          "expected": true
+        },
+        {
+          "name": "item①-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice item① balance 10 end",
+              "Public bank notice item① balance 20 end",
+              "Public bank notice item① balance 30 end",
+              "Public bank notice item① balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "①-not-decimal-money",
+          "operation": "money",
+          "input": {
+            "text": "①",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "Ⅻ-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "Ⅻ"
+          },
+          "expected": true
+        },
+        {
+          "name": "Ⅻ-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice Ⅻ balance 10 end",
+              "Public bank notice Ⅻ balance 20 end",
+              "Public bank notice Ⅻ balance 30 end",
+              "Public bank notice Ⅻ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "itemⅫ-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "itemⅫ"
+          },
+          "expected": true
+        },
+        {
+          "name": "itemⅫ-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice itemⅫ balance 10 end",
+              "Public bank notice itemⅫ balance 20 end",
+              "Public bank notice itemⅫ balance 30 end",
+              "Public bank notice itemⅫ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "Ⅻ-not-decimal-money",
+          "operation": "money",
+          "input": {
+            "text": "Ⅻ",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "½-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "½"
+          },
+          "expected": true
+        },
+        {
+          "name": "½-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice ½ balance 10 end",
+              "Public bank notice ½ balance 20 end",
+              "Public bank notice ½ balance 30 end",
+              "Public bank notice ½ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "item½-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "item½"
+          },
+          "expected": true
+        },
+        {
+          "name": "item½-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice item½ balance 10 end",
+              "Public bank notice item½ balance 20 end",
+              "Public bank notice item½ balance 30 end",
+              "Public bank notice item½ balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "½-not-decimal-money",
+          "operation": "money",
+          "input": {
+            "text": "½",
+            "profile": "NGN_DOT",
+            "slot": "amount"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "typing"
+          }
+        },
+        {
+          "name": "2-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "2"
+          },
+          "expected": true
+        },
+        {
+          "name": "2-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice 2 balance 10 end",
+              "Public bank notice 2 balance 20 end",
+              "Public bank notice 2 balance 30 end",
+              "Public bank notice 2 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "item2-number",
+          "operation": "numberToken",
+          "input": {
+            "text": "item2"
+          },
+          "expected": true
+        },
+        {
+          "name": "item2-blank",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice item2 balance 10 end",
+              "Public bank notice item2 balance 20 end",
+              "Public bank notice item2 balance 30 end",
+              "Public bank notice item2 balance 40 end"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Public bank notice ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "One-word and three-word counterparties merge into one maximal blank",
+      "cases": [
+        {
+          "name": "maximal-party",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo of Bay balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko at Elm balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "All 24 arrival orders and duplicate inputs converge after byte sort/dedup",
+      "cases": [
+        {
+          "name": "permutation-01",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-02",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-03",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-04",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-05",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-06",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-07",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-08",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-09",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-10",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-11",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-12",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-13",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-14",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-15",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-16",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-17",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-18",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-19",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-20",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-21",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-22",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-23",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "permutation-24",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "duplicates-do-not-add-samples",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end",
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "One or three distinct samples cannot create public structure",
+      "cases": [
+        {
+          "name": "three",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sample-count"
+          }
+        },
+        {
+          "name": "one",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "sample-count"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "LCS tie uses earliest feasible matched-index pairs",
+      "cases": [
+        {
+          "name": "earliest-pairs",
+          "operation": "lcs",
+          "input": {
+            "left": [
+              "A",
+              "X",
+              "A"
+            ],
+            "right": [
+              "A",
+              "A",
+              "X"
+            ]
+          },
+          "expected": {
+            "tokens": [
+              "A",
+              "X"
+            ],
+            "pairs": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Optional populated/empty gaps reject the whole group",
+      "cases": [
+        {
+          "name": "mixed-optional",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice at 10 end",
+              "Public bank notice today at 20 end",
+              "Public bank notice at 30 end",
+              "Public bank notice today at 40 end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "optional-gap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Exact direction signatures partition before construction",
+      "cases": [
+        {
+          "name": "debit-only",
+          "operation": "partition",
+          "input": {
+            "samples": [
+              "Kite Bank DR 10 to Ada balance 100 end",
+              "Kite Bank DR 20 to Bo balance 110 end",
+              "Kite Bank DR 30 to Cy balance 120 end",
+              "Kite Bank DR 40 to Eko balance 130 end"
+            ],
+            "sender": "app:com.kite.bank"
+          },
+          "expected": [
+            {
+              "signature": [
+                "DR"
+              ],
+              "samples": [
+                "Kite Bank DR 10 to Ada balance 100 end",
+                "Kite Bank DR 20 to Bo balance 110 end",
+                "Kite Bank DR 30 to Cy balance 120 end",
+                "Kite Bank DR 40 to Eko balance 130 end"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mixed",
+          "operation": "partition",
+          "input": {
+            "samples": [
+              "Kite Bank DR 10 to Ada balance 100 end",
+              "Kite Bank DR 20 to Bo balance 110 end",
+              "Kite Bank DR 30 to Cy balance 120 end",
+              "Kite Bank DR 40 to Eko balance 130 end",
+              "Kite Bank CR 10 to Ada balance 100 end",
+              "Kite Bank CR 20 to Bo balance 110 end",
+              "Kite Bank CR 30 to Cy balance 120 end",
+              "Kite Bank CR 40 to Eko balance 130 end"
+            ],
+            "sender": "app:com.kite.bank"
+          },
+          "expected": [
+            {
+              "signature": [
+                "CR"
+              ],
+              "samples": [
+                "Kite Bank CR 10 to Ada balance 100 end",
+                "Kite Bank CR 20 to Bo balance 110 end",
+                "Kite Bank CR 30 to Cy balance 120 end",
+                "Kite Bank CR 40 to Eko balance 130 end"
+              ]
+            },
+            {
+              "signature": [
+                "DR"
+              ],
+              "samples": [
+                "Kite Bank DR 10 to Ada balance 100 end",
+                "Kite Bank DR 20 to Bo balance 110 end",
+                "Kite Bank DR 30 to Cy balance 120 end",
+                "Kite Bank DR 40 to Eko balance 130 end"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "debit-frame",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank DR 10 to Ada balance 100 end",
+              "Kite Bank DR 20 to Bo balance 110 end",
+              "Kite Bank DR 30 to Cy balance 120 end",
+              "Kite Bank DR 40 to Eko balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank DR ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Discriminator in a number token cannot be erased or captured",
+      "cases": [
+        {
+          "name": "teach",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Public bank notice NGN100(Dr) end",
+              "Public bank notice NGN200(Cr) end",
+              "Public bank notice NGN300(Dr) end",
+              "Public bank notice NGN400(Cr) end"
+            ]
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator-number"
+          }
+        },
+        {
+          "name": "capture-dr",
+          "operation": "capture",
+          "input": {
+            "text": "NGN100(Dr)",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "capture-cr",
+          "operation": "capture",
+          "input": {
+            "text": "NGN200(Cr)",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Whole flagged greeting/branch tokens become blanks",
+      "cases": [
+        {
+          "name": "flagged-constants",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Dear Ada, Kite Bank debit 10 to Ada at Lagos balance 100 end",
+              "Dear Ada, Kite Bank debit 20 to Bo at Lagos balance 110 end",
+              "Dear Ada, Kite Bank debit 30 to Cy at Lagos balance 120 end",
+              "Dear Ada, Kite Bank debit 40 to Eko at Lagos balance 130 end"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Dear ",
+              " Kite Bank debit ",
+              " to ",
+              " at ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Deterministic literal audit needs no model attestation; verified names retain only complete runs.",
+      "cases": [
+        {
+          "name": "holder-town-unknown",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "Neruli",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 6
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Vosken,",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 17
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "text": "Taluvin",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 2,
+                    "start": 20,
+                    "end": 27
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "text": "Néravelle.",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 3,
+                    "start": 30,
+                    "end": 40
+                  }
+                ]
+              },
+              {
+                "id": 4,
+                "text": "mystery",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 4,
+                    "start": 40,
+                    "end": 47
+                  }
+                ]
+              }
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "name": "institution-full-folded-run",
+          "operation": "auditLiterals",
+          "input": {
+            "tokens": [
+              {
+                "id": 0,
+                "text": "VEZQARI",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 0,
+                    "start": 0,
+                    "end": 7
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "text": "Bank",
+                "occurrences": [
+                  {
+                    "sampleIndex": 0,
+                    "tokenIndex": 1,
+                    "start": 10,
+                    "end": 14
+                  }
+                ]
+              }
+            ],
+            "verifiedInstitutionNames": [
+              "Vezqari Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "flaggedTokenIds": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Copied-value veto compares whole-token sequences within one anchor",
+      "cases": [
+        {
+          "name": "exact",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "Kite Bank"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "folded",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "kite bank"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "substring-control",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "De"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Only matching public standalone ISO currency receives the exception",
+      "cases": [
+        {
+          "name": "NGN-currency",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank NGN debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "currency",
+                "text": "NGN"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "NGN-holderName",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank NGN debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "NGN"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "NGN-counterparty",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank NGN debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "counterparty",
+                "text": "NGN"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "NGN-branch",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank NGN debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "branch",
+                "text": "NGN"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "wrong-profile",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank USD debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "currency",
+                "text": "USD"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "currency"
+          }
+        },
+        {
+          "name": "symbol",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank ₦ debit ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "currency",
+                "text": "₦"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "attached-money",
+          "operation": "numberToken",
+          "input": {
+            "text": "NGN100"
+          },
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Unfamiliar unaudited literals and sensitive categories block teaching",
+      "cases": [
+        {
+          "name": "loans",
+          "operation": "teachGate",
+          "input": {
+            "category": "loans",
+            "modelAvailable": true,
+            "source": "ON_DEVICE",
+            "categoryAllowed": false,
+            "classificationAvailable": true,
+            "remoteBlocked": false
+          },
+          "expected": {
+            "ok": false,
+            "stage": "category"
+          }
+        },
+        {
+          "name": "collections",
+          "operation": "teachGate",
+          "input": {
+            "category": "collections",
+            "modelAvailable": true,
+            "source": "ON_DEVICE",
+            "categoryAllowed": false,
+            "classificationAvailable": true,
+            "remoteBlocked": false
+          },
+          "expected": {
+            "ok": false,
+            "stage": "category"
+          }
+        },
+        {
+          "name": "betting",
+          "operation": "teachGate",
+          "input": {
+            "category": "betting",
+            "modelAvailable": true,
+            "source": "ON_DEVICE",
+            "categoryAllowed": false,
+            "classificationAvailable": true,
+            "remoteBlocked": false
+          },
+          "expected": {
+            "ok": false,
+            "stage": "category"
+          }
+        },
+        {
+          "name": "health",
+          "operation": "teachGate",
+          "input": {
+            "category": "health",
+            "modelAvailable": true,
+            "source": "ON_DEVICE",
+            "categoryAllowed": false,
+            "classificationAvailable": true,
+            "remoteBlocked": false
+          },
+          "expected": {
+            "ok": false,
+            "stage": "category"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Model-proposed ordinary spans/types cannot alter structural boundaries",
+      "cases": [
+        {
+          "name": "correct",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "proposedSpans": [
+              [
+                16,
+                18
+              ],
+              [
+                22,
+                25
+              ],
+              [
+                34,
+                37
+              ]
+            ],
+            "proposedSlots": [
+              "amount",
+              "counterparty",
+              "balance"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        },
+        {
+          "name": "different",
+          "operation": "structure",
+          "input": {
+            "samples": [
+              "Kite Bank debit 10 to Ada balance 100 end",
+              "Kite Bank debit 20 to Bo balance 110 end",
+              "Kite Bank debit 30 to Cy balance 120 end",
+              "Kite Bank debit 40 to Eko balance 130 end"
+            ],
+            "proposedSpans": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                9
+              ]
+            ],
+            "proposedSlots": [
+              "other",
+              "reference"
+            ],
+            "verifiedInstitutionNames": [
+              "Kite Bank"
+            ]
+          },
+          "expected": {
+            "ok": true,
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Unsupported merged compound fails publication",
+      "cases": [
+        {
+          "name": "amount-party-time",
+          "operation": "typingPlan",
+          "input": {
+            "blankCaptures": [
+              "NGN100 Alice 12:30"
+            ],
+            "slots": [
+              "other"
+            ],
+            "unsupportedComposite": true
+          },
+          "expected": {
+            "ok": false,
+            "stage": "unsupported-composite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "One-letter values receive the same exact/folded token veto",
+      "cases": [
+        {
+          "name": "no-substring",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Kite Bank debit ",
+              " to ",
+              " balance ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "a"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "name": "exact",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public bank a notice ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "a"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        },
+        {
+          "name": "folded",
+          "operation": "veto",
+          "input": {
+            "anchors": [
+              "Public bank A notice ",
+              " end"
+            ],
+            "copiedValues": [
+              {
+                "slot": "holderName",
+                "text": "a"
+              }
+            ],
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "copied-value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Protected L/M runs reject even inside party text; longer words are controls",
+      "cases": [
+        {
+          "name": "Dr",
+          "operation": "capture",
+          "input": {
+            "text": "Dr",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "paid",
+          "operation": "capture",
+          "input": {
+            "text": "paid",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "Dr Ada",
+          "operation": "capture",
+          "input": {
+            "text": "Dr Ada",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "Paid Shop",
+          "operation": "capture",
+          "input": {
+            "text": "Paid Shop",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": false,
+            "stage": "discriminator"
+          }
+        },
+        {
+          "name": "Drake",
+          "operation": "capture",
+          "input": {
+            "text": "Drake",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "Drake"
+          }
+        },
+        {
+          "name": "Unpaid",
+          "operation": "capture",
+          "input": {
+            "text": "Unpaid",
+            "slot": "counterparty",
+            "profile": "NGN_DOT"
+          },
+          "expected": {
+            "ok": true,
+            "value": "Unpaid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "spec": "docs/SPEC-template.md#12",
+      "description": "Every five-language OTP, failed and reversal entry and phrase is explicit",
+      "cases": [
+        {
+          "name": "en-failed-01",
+          "operation": "detect",
+          "input": {
+            "text": "failed",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-failed-02",
+          "operation": "detect",
+          "input": {
+            "text": "declined",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-failed-03",
+          "operation": "detect",
+          "input": {
+            "text": "unsuccessful",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-reversal-01",
+          "operation": "detect",
+          "input": {
+            "text": "reversal",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-reversal-02",
+          "operation": "detect",
+          "input": {
+            "text": "reversed",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-reversal-03",
+          "operation": "detect",
+          "input": {
+            "text": "reverted",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-reversal-04",
+          "operation": "detect",
+          "input": {
+            "text": "refund",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-reversal-05",
+          "operation": "detect",
+          "input": {
+            "text": "refunded",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "en-otp-01",
+          "operation": "detect",
+          "input": {
+            "text": "otp 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "en-otp-02",
+          "operation": "detect",
+          "input": {
+            "text": "passcode 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "en-otp-03",
+          "operation": "detect",
+          "input": {
+            "text": "verification 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "en-otp-04",
+          "operation": "detect",
+          "input": {
+            "text": "code 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "en-otp-05",
+          "operation": "detect",
+          "input": {
+            "text": "pin 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "en-otp-06",
+          "operation": "detect",
+          "input": {
+            "text": "password 123456",
+            "language": "en"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-failed-01",
+          "operation": "detect",
+          "input": {
+            "text": "échoué",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-02",
+          "operation": "detect",
+          "input": {
+            "text": "échouée",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-03",
+          "operation": "detect",
+          "input": {
+            "text": "échec",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-04",
+          "operation": "detect",
+          "input": {
+            "text": "refusé",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-05",
+          "operation": "detect",
+          "input": {
+            "text": "refusée",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-06",
+          "operation": "detect",
+          "input": {
+            "text": "rejeté",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-failed-07",
+          "operation": "detect",
+          "input": {
+            "text": "rejetée",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-01",
+          "operation": "detect",
+          "input": {
+            "text": "annulation",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-02",
+          "operation": "detect",
+          "input": {
+            "text": "annulé",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-03",
+          "operation": "detect",
+          "input": {
+            "text": "annulée",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-04",
+          "operation": "detect",
+          "input": {
+            "text": "remboursement",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-05",
+          "operation": "detect",
+          "input": {
+            "text": "remboursé",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-reversal-06",
+          "operation": "detect",
+          "input": {
+            "text": "remboursée",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "fr-otp-01",
+          "operation": "detect",
+          "input": {
+            "text": "otp 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-otp-02",
+          "operation": "detect",
+          "input": {
+            "text": "code 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-otp-03",
+          "operation": "detect",
+          "input": {
+            "text": "pin 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-otp-04",
+          "operation": "detect",
+          "input": {
+            "text": "mot de passe 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1,
+              2
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-otp-05",
+          "operation": "detect",
+          "input": {
+            "text": "code de vérification 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1,
+              2
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "fr-otp-06",
+          "operation": "detect",
+          "input": {
+            "text": "code à usage unique 123456",
+            "language": "fr"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "ha-failed-01",
+          "operation": "detect",
+          "input": {
+            "text": "gaza",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-failed-02",
+          "operation": "detect",
+          "input": {
+            "text": "gazawa",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-failed-03",
+          "operation": "detect",
+          "input": {
+            "text": "kasa",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-failed-04",
+          "operation": "detect",
+          "input": {
+            "text": "an ƙi",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-failed-05",
+          "operation": "detect",
+          "input": {
+            "text": "an ki",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-reversal-01",
+          "operation": "detect",
+          "input": {
+            "text": "an mayar",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-reversal-02",
+          "operation": "detect",
+          "input": {
+            "text": "an maido",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-reversal-03",
+          "operation": "detect",
+          "input": {
+            "text": "an soke",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-reversal-04",
+          "operation": "detect",
+          "input": {
+            "text": "maidowa",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "ha-otp-01",
+          "operation": "detect",
+          "input": {
+            "text": "otp 123456",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "ha-otp-02",
+          "operation": "detect",
+          "input": {
+            "text": "pin 123456",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "ha-otp-03",
+          "operation": "detect",
+          "input": {
+            "text": "lambar sirri 123456",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "ha-otp-04",
+          "operation": "detect",
+          "input": {
+            "text": "kalmar sirri 123456",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "ha-otp-05",
+          "operation": "detect",
+          "input": {
+            "text": "lambar tabbatarwa 123456",
+            "language": "ha"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0,
+              1
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "sw-failed-01",
+          "operation": "detect",
+          "input": {
+            "text": "imeshindwa",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-failed-02",
+          "operation": "detect",
+          "input": {
+            "text": "haikufaulu",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-failed-03",
+          "operation": "detect",
+          "input": {
+            "text": "imekataliwa",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-reversal-01",
+          "operation": "detect",
+          "input": {
+            "text": "imerejeshwa",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-reversal-02",
+          "operation": "detect",
+          "input": {
+            "text": "imerudishwa",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-reversal-03",
+          "operation": "detect",
+          "input": {
+            "text": "imebatilishwa",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "sw-otp-01",
+          "operation": "detect",
+          "input": {
+            "text": "otp 123456",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "sw-otp-02",
+          "operation": "detect",
+          "input": {
+            "text": "pin 123456",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "sw-otp-03",
+          "operation": "detect",
+          "input": {
+            "text": "msimbo 123456",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "sw-otp-04",
+          "operation": "detect",
+          "input": {
+            "text": "misimbo 123456",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "sw-otp-05",
+          "operation": "detect",
+          "input": {
+            "text": "nenosiri 123456",
+            "language": "sw"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-failed-01",
+          "operation": "detect",
+          "input": {
+            "text": "असफल",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-failed-02",
+          "operation": "detect",
+          "input": {
+            "text": "विफल",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-failed-03",
+          "operation": "detect",
+          "input": {
+            "text": "अस्वीकृत",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-failed-04",
+          "operation": "detect",
+          "input": {
+            "text": "नाकाम",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "failed"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-reversal-01",
+          "operation": "detect",
+          "input": {
+            "text": "वापसी",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-reversal-02",
+          "operation": "detect",
+          "input": {
+            "text": "वापस",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-reversal-03",
+          "operation": "detect",
+          "input": {
+            "text": "रद्द",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-reversal-04",
+          "operation": "detect",
+          "input": {
+            "text": "उलट",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "reversal"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "hi-otp-01",
+          "operation": "detect",
+          "input": {
+            "text": "otp 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-02",
+          "operation": "detect",
+          "input": {
+            "text": "एकबारगी 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-03",
+          "operation": "detect",
+          "input": {
+            "text": "कोड 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-04",
+          "operation": "detect",
+          "input": {
+            "text": "पिन 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-05",
+          "operation": "detect",
+          "input": {
+            "text": "पासवर्ड 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-06",
+          "operation": "detect",
+          "input": {
+            "text": "कूटशब्द 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "hi-otp-07",
+          "operation": "detect",
+          "input": {
+            "text": "सत्यापन 123456",
+            "language": "hi"
+          },
+          "expected": {
+            "roles": [
+              "otp"
+            ],
+            "protectedTokens": [
+              0
+            ],
+            "quarantine": true
+          }
+        },
+        {
+          "name": "constituent-alone-mot",
+          "operation": "detect",
+          "input": {
+            "text": "mot"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-de",
+          "operation": "detect",
+          "input": {
+            "text": "de"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-passe",
+          "operation": "detect",
+          "input": {
+            "text": "passe"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-an",
+          "operation": "detect",
+          "input": {
+            "text": "an"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-lambar",
+          "operation": "detect",
+          "input": {
+            "text": "lambar"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-sirri",
+          "operation": "detect",
+          "input": {
+            "text": "sirri"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-kalmar",
+          "operation": "detect",
+          "input": {
+            "text": "kalmar"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        },
+        {
+          "name": "constituent-alone-tabbatarwa",
+          "operation": "detect",
+          "input": {
+            "text": "tabbatarwa"
+          },
+          "expected": {
+            "roles": [],
+            "protectedTokens": [],
+            "quarantine": false
+          }
+        }
+      ]
+    }
+  ]
+}

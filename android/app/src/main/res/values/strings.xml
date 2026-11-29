@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retired_template">Retired; needs Admin or quorum re-trust.</string>
+    <string name="admin_retirement_warning">An Admin retirement marker blocks this join. Ask an Admin to restore trust.</string>
+    <string name="library_refresh_incomplete">Library refresh incomplete; last successful sync kept.</string>
+    <string name="reader_brand" translatable="false">Marra</string>
+    <string name="reader_setup">Setup</string>
+    <string name="reader_practice">Practice</string>
+    <string name="reader_proof">Proof</string>
+    <string name="reader_ready">Ready to listen</string>
+    <string name="reader_secret">Secret code</string>
+    <string name="reader_suspended">Reading suspended</string>
+    <string name="reader_no_voice">No offline voice</string>
+    <string name="reader_check">Check this alert</string>
+    <string name="reader_sender_unchecked">Sender not checked</string>
+    <string name="reader_credit">Money came in</string>
+    <string name="reader_debit">Money went out</string>
+    <string name="reader_fee">Fee charged</string>
+    <string name="reader_failed">Payment failed</string>
+    <string name="reader_reversal">Reversal reported</string>
+    <string name="reader_private">Private message</string>
+    <string name="reader_empty">A helper can set up this phone.</string>
+    <string name="reader_unknown_warning">This did not come from the usual sender.</string>
+    <string name="reader_balance_warning">The balance does not follow from the previous alert.</string>
+    <string name="reader_overlap_warning">More than one reading fits. Ask a helper.</string>
+    <string name="reader_conflict_warning">Readings disagree for this sender. Ask a helper.</string>
+    <string name="reader_replay">Hear it again</string>
+    <string name="setup_scan_or_paste">Scan or paste setup code</string>
+    <string name="setup_try_practice">Try a practice alert</string>
+    <string name="setup_code_label">Setup code or link</string>
+    <string name="setup_use_code">Use setup code</string>
+    <string name="setup_scan_camera">Scan with camera</string>
+    <string name="setup_point_camera">Point the camera at the setup QR code.</string>
+    <string name="setup_cancel">Cancel</string>
+    <string name="setup_invalid_paste">Invalid setup code. Copy the full code or link and try again.</string>
+    <string name="setup_invalid_qr">This QR is not a valid Marra setup code.</string>
+    <string name="setup_camera_permission">Allow camera access to scan, or paste the setup code.</string>
+    <string name="setup_camera_failed">The camera could not read the setup QR.</string>
+    <string name="setup_camera_unavailable">The camera is unavailable. Paste the setup code instead.</string>
+    <string name="clear_local_data">Clear local data</string>
+    <string name="clear_local_data_question">Clear local data?</string>
+    <string name="clear_local_data_detail">This removes saved alerts, sender pairings, preferences, the offline library and voice clips from this phone.</string>
+    <string name="clear_data_confirm">Clear data</string>
+</resources>

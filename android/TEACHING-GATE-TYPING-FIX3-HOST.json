@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "mode": "HOST_TRUTH",
+  "recordedDeviceOutput": false,
+  "createdAt": "2026-11-24T15:52:00.896Z",
+  "sourceHashes": {
+    "fixture": "b3bf2cb3e6ebd32ae3d3016dce668e193227c36b7f7b7ad138478413c444e447",
+    "truthVectors": "6aaebfeea93629e973eb760c713702f68a316abdb2e6d30b5ba70e97690553b3"
+  },
+  "passedSets": 6,
+  "derivedBlankCount": 52,
+  "fallbackCalls": 0,
+  "sets": [
+    {
+      "setId": "kopa-debit",
+      "pass": true,
+      "derivedBlankCount": 7,
+      "redactedBlankCount": 1,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    },
+    {
+      "setId": "kopa-credit",
+      "pass": true,
+      "derivedBlankCount": 7,
+      "redactedBlankCount": 1,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    },
+    {
+      "setId": "vezqari-debit",
+      "pass": true,
+      "derivedBlankCount": 11,
+      "redactedBlankCount": 0,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    },
+    {
+      "setId": "vezqari-credit",
+      "pass": true,
+      "derivedBlankCount": 9,
+      "redactedBlankCount": 0,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    },
+    {
+      "setId": "qelvorie-credit-varying-personal",
+      "pass": true,
+      "derivedBlankCount": 9,
+      "redactedBlankCount": 0,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    },
+    {
+      "setId": "qelvorie-credit",
+      "pass": true,
+      "derivedBlankCount": 9,
+      "redactedBlankCount": 0,
+      "fallbackBlankCount": 0,
+      "fallbackCalls": 0,
+      "personalValuesAbsent": true,
+      "checks": {
+        "derivation": true,
+        "preparation": true,
+        "installation": true,
+        "reader": true,
+        "readingDigest": true,
+        "speech": true
+      },
+      "truthFieldComparisons": 60,
+      "truthEqualFields": 60
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "version": "NUMBERS-A",
+  "language": "fr",
+  "units": [
+    "zéro",
+    "un",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf",
+    "dix",
+    "onze",
+    "douze",
+    "treize",
+    "quatorze",
+    "quinze",
+    "seize",
+    "dix-sept",
+    "dix-huit",
+    "dix-neuf"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 80,
+      "words": "quatre-vingt",
+      "join": "-"
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "quatre-vingt",
+      "join": "-",
+      "exactWords": "quatre-vingts"
+    },
+    {
+      "value": 70,
+      "base": 60,
+      "words": "soixante",
+      "join": "-",
+      "unitJoins": {
+        "11": " et "
+      }
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "soixante",
+      "join": "-",
+      "unitJoins": {
+        "1": " et "
+      }
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "cinquante",
+      "join": "-",
+      "unitJoins": {
+        "1": " et "
+      }
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "quarante",
+      "join": "-",
+      "unitJoins": {
+        "1": " et "
+      }
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "trente",
+      "join": "-",
+      "unitJoins": {
+        "1": " et "
+      }
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "vingt",
+      "join": "-",
+      "unitJoins": {
+        "1": " et "
+      }
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "milliard",
+      "plural": "milliards",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "million",
+      "plural": "millions",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "mille",
+      "plural": "mille",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": false
+    },
+    {
+      "value": 100,
+      "singular": "cent",
+      "plural": "cent",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": false,
+      "exactPlural": "cents"
+    }
+  ],
+  "amount": {
+    "join": " et ",
+    "order": "number-first",
+    "ofScale": 1000000,
+    "ofJoin": " de ",
+    "singularValues": [
+      0,
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira nigérian",
+        "nairas nigérians"
+      ],
+      "minor": [
+        "kobo",
+        "kobos"
+      ]
+    },
+    "KES": {
+      "major": [
+        "shilling kényan",
+        "shillings kényans"
+      ],
+      "minor": [
+        "centime",
+        "centimes"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "shilling tanzanien",
+        "shillings tanzaniens"
+      ],
+      "minor": [
+        "centime",
+        "centimes"
+      ]
+    },
+    "INR": {
+      "major": [
+        "roupie indienne",
+        "roupies indiennes"
+      ],
+      "minor": [
+        "paisa",
+        "paise"
+      ],
+      "ending": [
+        "un",
+        "une"
+      ]
+    },
+    "USD": {
+      "major": [
+        "dollar des États-Unis",
+        "dollars des États-Unis"
+      ],
+      "minor": [
+        "cent",
+        "cents"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "euro",
+        "euros"
+      ],
+      "minor": [
+        "centime",
+        "centimes"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "livre sterling",
+        "livres sterling"
+      ],
+      "minor": [
+        "penny",
+        "pence"
+      ],
+      "ending": [
+        "un",
+        "une"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "kwacha zambien",
+        "kwachas zambiens"
+      ],
+      "minor": [
+        "ngwee",
+        "ngwee"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "franc CFA",
+        "francs CFA"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "metical mozambicain",
+        "meticais mozambicains"
+      ],
+      "minor": [
+        "centavo",
+        "centavos"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "roupie indonésienne",
+        "roupies indonésiennes"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ],
+      "ending": [
+        "un",
+        "une"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "riyal saoudien",
+        "riyals saoudiens"
+      ],
+      "minor": [
+        "halala",
+        "halalas"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "cédi ghanéen",
+        "cédis ghanéens"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewas"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "Traditional French et uses spaces (ICU uses et hyphens). Terminal quatre-vingts and cents lose s before mille; million and milliard remain nouns. INR and GBP use feminine final une; exact million multiples take de before the currency. Native amount/audio approval remains pending. Zero and one take singular currency nouns, following the CLDR integer cardinal rule. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/fr.txt",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/fr.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html",
+      "https://www.boz.zm/currency/overview",
+      "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3158",
+      "https://www.bot.go.tz/Currency?lang=en",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/23642/la-grammaire/le-nom/nombre-des-noms-dans-certains-emplois/cas-particuliers-du-nombre-du-nom/singulier-et-pluriel-du-nom-zero",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

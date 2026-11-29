@@ -1,0 +1,3 @@
+allprojects {
+    layout.buildDirectory.set(new File(System.getenv("MARRA_KOTLIN_BUILD_DIR")))
+}

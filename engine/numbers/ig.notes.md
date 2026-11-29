@@ -1,0 +1,8 @@
+# Igbo number notes
+
+<!-- units[0]=efu and decimal system: NOUN IGB122, number section, https://nou.edu.ng/coursewarecontent/IGB%20122%20INTRODUCTION%20TO%20GRAMMATICAL%20PATTERNS%20IN%20IGBO%20.pdf . -->
+<!-- units[1..10], iri+tens and na addition, narị/puku/nde/ijeri, one-group exceptions: Harvard's authored ELIAS lesson, exercises "Write in figures" and grammar notes, https://elias.unix.fas.harvard.edu/languages/igbo/beginning/5/numbers . It explicitly places the noun first except otu. This supplies amount.numberFirstValues=[1], and full heads otu puku/otu nde/otu ijeri. Itolu and tone-less orthography follow that lesson. -->
+<!-- high-group remainderJoin=tinye: Unicode's Igbo annotation for plus/add includes tinye, https://unicode.org/cldr/charts/45/summary/ig.html rows8052–8053. Its systematic high-group use is constructed, not attested ordinary numeral syntax. This is an explicit arithmetic register chosen because puku iri abụọ na otu otherwise names both 20,001 and 21,000. Lower na joins remain conventional. -->
+<!-- currencies.NGN and amount.join=na: Harvard's lesson identifies naira/kobo and ordinary na coordination; issuer establishes 100 kobo/naira, https://www.cbn.gov.ng/currency/historycur.html . CLDR independently records puku, nde and ijeri: https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/ig.xml . -->
+
+The demo is **NGN_DOT**, naira/kobo, with invariant labels. This implements modern decimal Igbo rather than silently conflating it with traditional vigesimal counting. A native reviewer must approve `tinye` as an explicit high-group boundary, the placement of zero and one, and all major/minor joins. No banking-register approval is claimed. **Needs native-speaker review.**

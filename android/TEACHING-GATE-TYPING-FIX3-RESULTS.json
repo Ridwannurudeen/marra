@@ -1,0 +1,3876 @@
+{
+    "schemaVersion": 5,
+    "synthetic": true,
+    "mode": "STABLE",
+    "requestedInferenceMode": "ONLY_ON_DEVICE",
+    "cloudEnabled": false,
+    "source": "app:com.android.shell",
+    "projectId": "marra-dev-r80",
+    "startedAt": "2026-11-24T16:04:08.919537Z",
+    "finishedAt": "2026-11-24T16:07:20.252995Z",
+    "outcome": "completed",
+    "fixtureSha256": "b3bf2cb3e6ebd32ae3d3016dce668e193227c36b7f7b7ad138478413c444e447",
+    "teachingPath": "TeachingService.preparePublic -> NanoTeacher.complete -> FirebaseNanoSdk",
+    "device": {
+        "serial": "redacted",
+        "model": "Pixel 10 Pro XL",
+        "api": 37,
+        "package": "xyz.marra.android",
+        "versionName": "0.1.0",
+        "versionCode": 1
+    },
+    "casePacingMs": 5000,
+    "plannedSets": 6,
+    "completedSets": 6,
+    "requiredPassedSets": 5,
+    "passedSets": 0,
+    "failedSets": 6,
+    "setsRetainingPersonalValues": 0,
+    "generationCalls": 40,
+    "fallbackCalls": 6,
+    "inferenceSources": {
+        "ON_DEVICE": 37,
+        "unresolved": 3
+    },
+    "actualModels": [
+        "nano-v4-full"
+    ],
+    "allSuccessfulCallsOnDevice": true,
+    "allSetsForeground": true,
+    "pass": false,
+    "sets": [
+        {
+            "setId": "kopa-debit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "copied-value",
+                "engineStage": "copied-value",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 21810.931944,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5411.235656,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3314.730706,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3506.685185,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3446.619091,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4134.388466,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 485.414011,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "other"
+                    },
+                    "blankIndex": 3
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 1,
+            "fallbackCalls": 1,
+            "extractions": [
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 3,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        }
+                    ]
+                }
+            ],
+            "unresolved": [
+                {
+                    "phase": 0,
+                    "blankIndex": 3,
+                    "candidates": [
+                        {
+                            "slot": "amount",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "currency",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "counterparty",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "balance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "date",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "reference",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "account",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "holderName",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "time",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "fee",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "phone",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "branch",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "other",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "retainedPersonalSlots": [
+                {
+                    "sampleIndex": 2,
+                    "slot": "other",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 3,
+                    "slot": "other",
+                    "dropped": false,
+                    "check": "copied-value"
+                }
+            ]
+        },
+        {
+            "setId": "kopa-credit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "typing:extraction-mismatch",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 24900.848535,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5337.915394,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3523.265836,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3412.832841,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3371.358987,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3554.247945,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3616.880315,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 484.595182,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "holderName"
+                    },
+                    "blankIndex": 3
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 6,
+            "fallbackBlankCount": 1,
+            "fallbackCalls": 1,
+            "extractions": [
+                {
+                    "sampleIndex": 3,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 2,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                }
+            ],
+            "unresolved": [
+                {
+                    "phase": 0,
+                    "blankIndex": 3,
+                    "candidates": [
+                        {
+                            "slot": "amount",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "currency",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "counterparty",
+                            "matchedSamples": [
+                                0,
+                                2,
+                                3
+                            ],
+                            "failedSamples": [
+                                1
+                            ]
+                        },
+                        {
+                            "slot": "balance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "date",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "reference",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "account",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "holderName",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "time",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "fee",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "phone",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "branch",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "other",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "setId": "vezqari-debit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "TYPING",
+                "validationCheck": "typing:fallback-unavailable-role",
+                "engineStage": null,
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 25003.715774,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 6255.457114,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4477.154014,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3863.627685,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3832.89641,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4036.45305,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 477.235937,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "amount"
+                    },
+                    "blankIndex": 5
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 524.582136,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "amount"
+                    },
+                    "blankIndex": 5
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 10,
+            "fallbackBlankCount": 1,
+            "fallbackCalls": 2,
+            "extractions": [
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 3,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        }
+                    ]
+                }
+            ],
+            "unresolved": [
+                {
+                    "phase": 0,
+                    "blankIndex": 5,
+                    "candidates": [
+                        {
+                            "slot": "amount",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "currency",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "counterparty",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "balance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "date",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "reference",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "account",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "holderName",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "time",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "fee",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "phone",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "branch",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "other",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "retainedPersonalSlots": [
+                {
+                    "sampleIndex": 2,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 3,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 0,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 1,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                }
+            ]
+        },
+        {
+            "setId": "vezqari-credit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "copied-value",
+                "engineStage": "copied-value",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 28256.808745,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8765.590632,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4075.770263,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5420.321775,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4009.378544,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3784.581045,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 522.872448,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "counterparty"
+                    },
+                    "blankIndex": 4
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 6,
+            "discardedSessions": 6,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 8,
+            "fallbackBlankCount": 1,
+            "fallbackCalls": 1,
+            "extractions": [
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 3,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": false,
+                            "differenceClass": "missing"
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                }
+            ],
+            "unresolved": [
+                {
+                    "phase": 0,
+                    "blankIndex": 4,
+                    "candidates": [
+                        {
+                            "slot": "amount",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "currency",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "counterparty",
+                            "matchedSamples": [
+                                1,
+                                2
+                            ],
+                            "failedSamples": [
+                                0,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "balance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "date",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "reference",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "account",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "holderName",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "time",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "fee",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "phone",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "branch",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "other",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "retainedPersonalSlots": [
+                {
+                    "sampleIndex": 0,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 0,
+                    "slot": "other",
+                    "dropped": false,
+                    "check": "copied-value"
+                },
+                {
+                    "sampleIndex": 3,
+                    "slot": "reference",
+                    "dropped": false,
+                    "check": "copied-value"
+                }
+            ]
+        },
+        {
+            "setId": "qelvorie-credit-varying-personal",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "copied-value",
+                "engineStage": "copied-value",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 33568.06065,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8788.034642,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 6093.623729,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4134.519066,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4053.510967,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3996.308154,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4014.948285,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 524.757761,
+                    "failure": null,
+                    "typing": {
+                        "responseKeysValid": true,
+                        "requestedBlankCount": 1,
+                        "returnedSlotCount": 1,
+                        "direction": null,
+                        "moneyProfile": null,
+                        "role": "balance"
+                    },
+                    "blankIndex": 6
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "derivedBlankCount": 8,
+            "fallbackBlankCount": 1,
+            "fallbackCalls": 1,
+            "extractions": [
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 3,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 2,
+                    "attempt": 2,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                }
+            ],
+            "unresolved": [
+                {
+                    "phase": 0,
+                    "blankIndex": 6,
+                    "candidates": [
+                        {
+                            "slot": "amount",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "currency",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "counterparty",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "balance",
+                            "matchedSamples": [
+                                0,
+                                1,
+                                3
+                            ],
+                            "failedSamples": [
+                                2
+                            ]
+                        },
+                        {
+                            "slot": "date",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "reference",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "account",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "holderName",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "time",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "fee",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "phone",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "branch",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "slot": "other",
+                            "matchedSamples": [],
+                            "failedSamples": [
+                                0,
+                                1,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "retainedPersonalSlots": [
+                {
+                    "sampleIndex": 1,
+                    "slot": "other",
+                    "dropped": false,
+                    "check": "copied-value"
+                }
+            ]
+        },
+        {
+            "setId": "qelvorie-credit",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                "reason": null,
+                "stage": "EXTRACTION",
+                "validationCheck": null,
+                "engineStage": null,
+                "sdkErrorCode": 9,
+                "aiCoreErrorCode": 9,
+                "aiCoreErrorType": 2,
+                "causes": [
+                    "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                    "com.google.mlkit.genai.common.GenAiException",
+                    "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 26444.778041,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 8552.503288,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5795.534145,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3963.194143,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 4,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 168.126198,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                        "reason": null,
+                        "stage": "EXTRACTION",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": 9,
+                        "aiCoreErrorCode": 9,
+                        "aiCoreErrorType": 2,
+                        "causes": [
+                            "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                            "com.google.mlkit.genai.common.GenAiException",
+                            "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                        ]
+                    },
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4285.084769,
+                    "failure": null,
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 5,
+                    "sessionId": 6,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 147.926875,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                        "reason": null,
+                        "stage": "EXTRACTION",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": 9,
+                        "aiCoreErrorCode": 9,
+                        "aiCoreErrorType": 2,
+                        "causes": [
+                            "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                            "com.google.mlkit.genai.common.GenAiException",
+                            "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                        ]
+                    },
+                    "typing": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 6,
+                    "sessionId": 7,
+                    "inferenceSource": "unresolved",
+                    "actualModel": "unresolved",
+                    "latencyMs": 189.09349,
+                    "failure": {
+                        "errorType": "com.google.firebase.ai.type.FirebaseAIOnDeviceUnknownException",
+                        "reason": null,
+                        "stage": "EXTRACTION",
+                        "validationCheck": null,
+                        "engineStage": null,
+                        "sdkErrorCode": 9,
+                        "aiCoreErrorCode": 9,
+                        "aiCoreErrorType": 2,
+                        "causes": [
+                            "com.google.firebase.ai.ondevice.interop.FirebaseAIOnDeviceUnknownException",
+                            "com.google.mlkit.genai.common.GenAiException",
+                            "com.google.android.gms.internal.mlkit_genai_prompt.zzeb"
+                        ]
+                    },
+                    "typing": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 7,
+            "discardedSessions": 7,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true,
+            "fallbackCalls": 0,
+            "extractions": [
+                {
+                    "sampleIndex": 0,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": false,
+                            "differenceClass": "extra"
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 1,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                },
+                {
+                    "sampleIndex": 2,
+                    "attempt": 1,
+                    "fields": [
+                        {
+                            "slot": "amount",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "currency",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "direction",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "counterparty",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "balance",
+                            "equalsTruth": false,
+                            "differenceClass": "wrong-span"
+                        },
+                        {
+                            "slot": "date",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "reference",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "account",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "holderName",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "time",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "fee",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "availableBalance",
+                            "equalsTruth": false,
+                            "differenceClass": "format"
+                        },
+                        {
+                            "slot": "phone",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "branch",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        },
+                        {
+                            "slot": "other",
+                            "equalsTruth": true,
+                            "differenceClass": null
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "interruptedAttempts": [],
+    "interruptions": []
+}

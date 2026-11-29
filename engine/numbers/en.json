@@ -1,0 +1,275 @@
+{
+  "version": "NUMBERS-A",
+  "language": "en",
+  "units": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "ninety",
+      "join": "-"
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "eighty",
+      "join": "-"
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "seventy",
+      "join": "-"
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "sixty",
+      "join": "-"
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "fifty",
+      "join": "-"
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "forty",
+      "join": "-"
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "thirty",
+      "join": "-"
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "twenty",
+      "join": "-"
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "billion",
+      "plural": "billion",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "million",
+      "plural": "million",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "thousand",
+      "plural": "thousand",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "hundred",
+      "plural": "hundred",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " and ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "Nigerian naira",
+        "Nigerian nairas"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    },
+    "KES": {
+      "major": [
+        "Kenyan shilling",
+        "Kenyan shillings"
+      ],
+      "minor": [
+        "cent",
+        "cents"
+      ]
+    },
+    "TZS": {
+      "major": [
+        "Tanzanian shilling",
+        "Tanzanian shillings"
+      ],
+      "minor": [
+        "cent",
+        "cents"
+      ]
+    },
+    "INR": {
+      "major": [
+        "Indian rupee",
+        "Indian rupees"
+      ],
+      "minor": [
+        "paisa",
+        "paise"
+      ]
+    },
+    "USD": {
+      "major": [
+        "US dollar",
+        "US dollars"
+      ],
+      "minor": [
+        "cent",
+        "cents"
+      ]
+    },
+    "EUR": {
+      "major": [
+        "euro",
+        "euros"
+      ],
+      "minor": [
+        "cent",
+        "cents"
+      ]
+    },
+    "GBP": {
+      "major": [
+        "British pound",
+        "British pounds"
+      ],
+      "minor": [
+        "penny",
+        "pence"
+      ]
+    },
+    "ZMW": {
+      "major": [
+        "Zambian kwacha",
+        "Zambian kwachas"
+      ],
+      "minor": [
+        "ngwee",
+        "ngwee"
+      ]
+    },
+    "XOF": {
+      "major": [
+        "West African CFA franc",
+        "West African CFA francs"
+      ],
+      "minor": [
+        "",
+        ""
+      ]
+    },
+    "MZN": {
+      "major": [
+        "Mozambican metical",
+        "Mozambican meticals"
+      ],
+      "minor": [
+        "centavo",
+        "centavos"
+      ]
+    },
+    "IDR": {
+      "major": [
+        "Indonesian rupiah",
+        "Indonesian rupiahs"
+      ],
+      "minor": [
+        "sen",
+        "sen"
+      ]
+    },
+    "SAR": {
+      "major": [
+        "Saudi riyal",
+        "Saudi riyals"
+      ],
+      "minor": [
+        "halala",
+        "halalas"
+      ]
+    },
+    "GHS": {
+      "major": [
+        "Ghanaian cedi",
+        "Ghanaian cedis"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewas"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "note": "Short-scale integers, no and inside a number, hyphenated tens. Currency major names follow CLDR; non-English minor names remain loanwords. Native approval of joined audio is pending. P1 MZN/IDR/SAR/GHS names use CLDR where available and named foreign-unit loanwords otherwise; these joined amounts and loanword transliterations remain pending native review.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/en.txt",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/en.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html",
+      "https://www.boz.zm/currency/overview",
+      "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3158",
+      "https://www.bot.go.tz/Currency?lang=en",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+      "https://www.bancomoc.mz/media/v41le3wr/aviso-n-%C2%BA-8-gbm-2024-estabelece-a-emiss%C3%A3o-de-notas-e-moedas-do-metical-da-s%C3%A9rie-2024-e-define-as-respectivas-caracter%C3%ADsticas.pdf",
+      "https://www.bi.go.id/id/tentang-bi/profil/uu-bi/UndangUndang%20BI/Undang-Undang-Republik-Indonesia-Nomor-7-Tahun-2011-Tentang-Mata-Uang.pdf",
+      "https://rulebook.sama.gov.sa/sites/default/files/en_net_file_store/SAMA_EN_979_VER1.pdf",
+      "https://www.bog.gov.gh/wp-content/uploads/2019/09/bank-of-ghana-act-2002-act-612.pdf"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

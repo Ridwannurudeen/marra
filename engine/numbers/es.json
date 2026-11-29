@@ -1,0 +1,222 @@
+{
+  "version": "NUMBERS-A",
+  "language": "es",
+  "demoProfile": "MXN_DOT",
+  "units": [
+    "cero",
+    "uno",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho",
+    "nueve",
+    "diez",
+    "once",
+    "doce",
+    "trece",
+    "catorce",
+    "quince",
+    "dieciséis",
+    "diecisiete",
+    "dieciocho",
+    "diecinueve",
+    "veinte",
+    "veintiuno",
+    "veintidós",
+    "veintitrés",
+    "veinticuatro",
+    "veinticinco",
+    "veintiséis",
+    "veintisiete",
+    "veintiocho",
+    "veintinueve",
+    "treinta",
+    "treinta y uno",
+    "treinta y dos",
+    "treinta y tres",
+    "treinta y cuatro",
+    "treinta y cinco",
+    "treinta y seis",
+    "treinta y siete",
+    "treinta y ocho",
+    "treinta y nueve",
+    "cuarenta",
+    "cuarenta y uno",
+    "cuarenta y dos",
+    "cuarenta y tres",
+    "cuarenta y cuatro",
+    "cuarenta y cinco",
+    "cuarenta y seis",
+    "cuarenta y siete",
+    "cuarenta y ocho",
+    "cuarenta y nueve",
+    "cincuenta",
+    "cincuenta y uno",
+    "cincuenta y dos",
+    "cincuenta y tres",
+    "cincuenta y cuatro",
+    "cincuenta y cinco",
+    "cincuenta y seis",
+    "cincuenta y siete",
+    "cincuenta y ocho",
+    "cincuenta y nueve",
+    "sesenta",
+    "sesenta y uno",
+    "sesenta y dos",
+    "sesenta y tres",
+    "sesenta y cuatro",
+    "sesenta y cinco",
+    "sesenta y seis",
+    "sesenta y siete",
+    "sesenta y ocho",
+    "sesenta y nueve",
+    "setenta",
+    "setenta y uno",
+    "setenta y dos",
+    "setenta y tres",
+    "setenta y cuatro",
+    "setenta y cinco",
+    "setenta y seis",
+    "setenta y siete",
+    "setenta y ocho",
+    "setenta y nueve",
+    "ochenta",
+    "ochenta y uno",
+    "ochenta y dos",
+    "ochenta y tres",
+    "ochenta y cuatro",
+    "ochenta y cinco",
+    "ochenta y seis",
+    "ochenta y siete",
+    "ochenta y ocho",
+    "ochenta y nueve",
+    "noventa",
+    "noventa y uno",
+    "noventa y dos",
+    "noventa y tres",
+    "noventa y cuatro",
+    "noventa y cinco",
+    "noventa y seis",
+    "noventa y siete",
+    "noventa y ocho",
+    "noventa y nueve",
+    "cien"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 1000000,
+      "singular": "millón",
+      "plural": "millones",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": false
+    },
+    {
+      "value": 1000,
+      "singular": "mil",
+      "plural": "mil",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": false
+    },
+    {
+      "value": 100,
+      "singular": "ciento",
+      "plural": "cientos",
+      "order": "coefficient-first",
+      "omitOne": true,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "ciento",
+        "2": "doscientos",
+        "3": "trescientos",
+        "4": "cuatrocientos",
+        "5": "quinientos",
+        "6": "seiscientos",
+        "7": "setecientos",
+        "8": "ochocientos",
+        "9": "novecientos"
+      }
+    }
+  ],
+  "nonterminalEndings": [
+    [
+      "veintiuno",
+      "veintiún"
+    ],
+    [
+      "uno",
+      "un"
+    ]
+  ],
+  "amount": {
+    "join": " y ",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ],
+    "ofScale": 1000000,
+    "ofJoin": " de "
+  },
+  "currencies": {
+    "MXN": {
+      "major": [
+        "peso",
+        "pesos"
+      ],
+      "minor": [
+        "centavo",
+        "centavos"
+      ],
+      "endings": [
+        [
+          "veintiuno",
+          "veintiún"
+        ],
+        [
+          "uno",
+          "un"
+        ]
+      ],
+      "minorEndings": [
+        [
+          "veintiuno",
+          "veintiún"
+        ],
+        [
+          "uno",
+          "un"
+        ]
+      ]
+    }
+  },
+  "nativeQuestions": [
+    "Are mil and millón/millones, including mil millones for 10^9, the preferred Mexican banking/radio group words?",
+    "Is y correct only between tens and units and between the peso/centavo components, with plain spaces at hundred/thousand/million boundaries?",
+    "Are un/veintiún before both pesos and centavos, and de pesos after an exact million multiple, natural in every sample?",
+    "Are peso/pesos and centavo/centavos sufficient for this local MXN profile, and is dropping a zero minor component correct?"
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Mexican Spanish; irregular hundreds; long scale through mil millones; masculine apocope before scales and currency nouns; de before currency after exact million multiples.",
+    "note": "Rules follow RAE cardinales and uno, with Mexican peso/centavo names. Standalone uno remains full; scale coefficients and both currency components use un/veintiún. Spanish 10^9 is mil millones, not billón. The speech profile is local MXN, not a global currency translation. Written-rule verification does not approve spoken amounts.",
+    "sources": [
+      "https://www.rae.es/dpd/cardinales",
+      "https://www.rae.es/dpd/uno",
+      "https://www.banxico.org.mx/billetes-y-monedas/d/%7BBC672DAE-4644-C05B-57E2-2ECFF669A152%7D.pdf",
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/es.txt"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}
+

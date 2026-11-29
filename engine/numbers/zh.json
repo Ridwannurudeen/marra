@@ -1,0 +1,144 @@
+{
+  "version": "NUMBERS-A",
+  "language": "zh",
+  "demoProfile": "CNY_DOT",
+  "units": [
+    "零",
+    "一",
+    "二",
+    "三",
+    "四",
+    "五",
+    "六",
+    "七",
+    "八",
+    "九"
+  ],
+  "tens": [],
+  "scales": [
+    {
+      "value": 100000000,
+      "coefficientWords": { "2": "两" },
+      "singular": "亿",
+      "plural": "亿",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": "",
+      "remainderJoin": "",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 10000000,
+          "join": "零"
+        }
+      ]
+    },
+    {
+      "value": 10000,
+      "coefficientWords": { "2": "两" },
+      "singular": "万",
+      "plural": "万",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": "",
+      "remainderJoin": "",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 1000,
+          "join": "零"
+        }
+      ]
+    },
+    {
+      "value": 1000,
+      "coefficientWords": { "2": "两" },
+      "singular": "千",
+      "plural": "千",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": "",
+      "remainderJoin": "",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 100,
+          "join": "零"
+        }
+      ]
+    },
+    {
+      "value": 100,
+      "singular": "百",
+      "plural": "百",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": "",
+      "remainderJoin": "",
+      "coefficientTerminal": true,
+      "remainderJoins": [
+        {
+          "below": 10,
+          "join": "零"
+        }
+      ]
+    },
+    {
+      "value": 10,
+      "singular": "十",
+      "plural": "十",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": "",
+      "remainderJoin": "",
+      "coefficientTerminal": true,
+      "omitOneAtStart": true
+    }
+  ],
+  "amount": {
+    "join": "",
+    "unitJoin": "",
+    "order": "number-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "CNY": {
+      "majorWords": { "2": "两" },
+      "minorParts": [
+        { "value": 10, "labels": ["角", "角"] },
+        { "value": 1, "labels": ["分", "分"] }
+      ],
+      "minorZeroJoin": "零",
+      "omitZeroMajor": true,
+      "major": [
+        "元",
+        "元"
+      ],
+      "minor": [
+        "分",
+        "分"
+      ]
+    }
+  },
+  "nativeQuestions": [
+    "Confirm 两 before 千/万/亿 and 元 when the coefficient is exactly two, while 二 remains in 二十, 十二, 二百 and final digits such as 一百零二. Are these canonical choices natural in this careful spoken-amount register?",
+    "Confirm the single 零 bridge in 101, 1,001, 10,001, 100,010,000 and 100,000,001, and 一 before internal 十.",
+    "Confirm that no 和/又 is needed between 元, 角 and 分, and that a missing 角 slot requires 零 when 元 is present: 两元零五分.",
+    "Approve the 角/分 split and omission of zero components: 十元五角, 五角, 五分, 十二元三角四分; the all-zero amount remains 零元."
+  ],
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Simplified Mandarin; four-digit 万/亿 grouping; single 零 gaps; initial 十 versus internal 一十; 两 before 千/万/亿 and 元 for exact two; 元/角/分 with zero-slot omission.",
+    "note": "Use 零 and ordinary simplified speech numerals. Exact-two coefficients use 两 before 千/万/亿, and two yuan is 两元; 二 remains in units, tens, hundreds and final digits. Use 元 rather than colloquial 块. 万/亿 group zero gaps are explicit; at 亿 a remaining value below 10^7 receives 零. Minor units split into 角 and 分; omit 零元 below one yuan and a zero trailing 分, and insert 零 after 元 when only 分 remains. Examples: 两元零五分, 十元五角, 五角 and 五分. All-zero is 零元. This is speech text, not uppercase financial voucher transcription; it needs native confirmation.",
+    "sources": [
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/zh.txt",
+      "https://ivantsoi.myds.me/web/schoolebook/pdf/008073.pdf",
+      "https://xzfg.moj.gov.cn/law/download?LawID=778&t=1782153755625&type=pdf",
+      "https://ltx.ustb.edu.cn/wxqy/zscl/bddd1e18b41c4d94bc42035c55f449eb.htm",
+      "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_b133589d1e1c4d3ea6ac7929c23839f3.html"
+    ],
+    "license": "../unicode/LICENSE.txt"
+  }
+}

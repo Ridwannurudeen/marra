@@ -1,0 +1,1938 @@
+{
+    "schemaVersion": 2,
+    "synthetic": true,
+    "mode": "STABLE",
+    "requestedInferenceMode": "ONLY_ON_DEVICE",
+    "cloudEnabled": false,
+    "source": "app:com.android.shell",
+    "projectId": "marra-dev-r80",
+    "startedAt": "2026-11-24T10:43:28.139695Z",
+    "finishedAt": "2026-11-24T10:45:30.086574Z",
+    "outcome": "completed",
+    "fixtureSha256": "459ab2c6fcdd80ea2018de3a863d7679a90b799416a3d9de6bfa240c373330f9",
+    "teachingPath": "TeachingService.preparePublic -> NanoTeacher.complete -> FirebaseNanoSdk",
+    "device": {
+        "serial": "redacted",
+        "model": "Pixel 10 Pro XL",
+        "api": 37,
+        "package": "xyz.marra.android",
+        "versionName": "0.1.0",
+        "versionCode": 1
+    },
+    "casePacingMs": 5000,
+    "plannedSets": 6,
+    "completedSets": 6,
+    "requiredPassedSets": 5,
+    "passedSets": 0,
+    "failedSets": 6,
+    "setsRetainingPersonalValues": 0,
+    "generationCalls": 25,
+    "inferenceSources": {
+        "ON_DEVICE": 25
+    },
+    "actualModels": [
+        "nano-v4-full"
+    ],
+    "allSuccessfulCallsOnDevice": true,
+    "allSetsForeground": true,
+    "pass": false,
+    "sets": [
+        {
+            "setId": "kopa-debit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "build-structure:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 8750.778809,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2633.612788,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2762.907788,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "label"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 7,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2795.623856,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 7,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 6,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 3,
+            "discardedSessions": 3,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "kopa-credit",
+            "formatId": "kopa",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 0,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "build-structure:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 9400.884434,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2584.050367,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3169.421591,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "label"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 7,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3137.30969,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 3,
+            "discardedSessions": 3,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "vezqari-debit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "debit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "TYPING",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 14858.554751,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2658.266539,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5031.950316,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "label"
+                            },
+                            {
+                                "id": 2,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 9,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 11,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 29,
+                                "role": "label"
+                            },
+                            {
+                                "id": 30,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4961.745238,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 30,
+                                "role": "label"
+                            },
+                            {
+                                "id": 29,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 11,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 9,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 5,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1571.753595,
+                    "failure": null,
+                    "audit": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 4,
+            "discardedSessions": 4,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "vezqari-credit",
+            "formatId": "h01",
+            "language": "en",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "ENGINE",
+                "validationCheck": "direction",
+                "engineStage": "direction",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 29446.377678,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2554.491043,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4071.487294,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "label"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "label"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4101.835837,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 11,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 10,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 5,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1353.378282,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 5,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3600.272581,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 6,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 3536.256592,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 3,
+                    "sessionId": 7,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4148.32417,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "EXTRACTION",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 4,
+                    "sessionId": 8,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4773.138207,
+                    "failure": null,
+                    "audit": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 8,
+            "discardedSessions": 8,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "qelvorie-credit-varying-personal",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "AUDIT",
+                "validationCheck": "build-structure:audit",
+                "engineStage": "audit",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 12827.533135,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2591.117502,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4853.080681,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "label"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 13,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 14,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 29,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 4872.538832,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 29,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 13,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "label"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "label"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 4,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "label"
+                            },
+                            {
+                                "id": 2,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 3,
+            "discardedSessions": 3,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        },
+        {
+            "setId": "qelvorie-credit",
+            "formatId": "h04",
+            "language": "fr",
+            "direction": "credit",
+            "outcome": "failed",
+            "trustedNamesCount": 1,
+            "failure": {
+                "errorType": "xyz.marra.ai.TeacherError",
+                "reason": "RESPONSE",
+                "stage": "TYPING",
+                "validationCheck": "typing",
+                "engineStage": "typing",
+                "sdkErrorCode": null,
+                "aiCoreErrorCode": null,
+                "aiCoreErrorType": null,
+                "causes": [
+                    "marra.EngineError"
+                ]
+            },
+            "inferenceSource": "unresolved",
+            "latencyMs": 15760.410949,
+            "personalValuesAbsent": null,
+            "calls": [
+                {
+                    "task": "CATEGORY",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 1,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 2812.235185,
+                    "failure": null,
+                    "audit": null
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 2,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5338.819249,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 1,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "label"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 5,
+                                "role": "label"
+                            },
+                            {
+                                "id": 6,
+                                "role": "label"
+                            },
+                            {
+                                "id": 7,
+                                "role": "label"
+                            },
+                            {
+                                "id": 8,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 9,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 16,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 17,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 29,
+                                "role": "label"
+                            },
+                            {
+                                "id": 30,
+                                "role": "label"
+                            },
+                            {
+                                "id": 31,
+                                "role": "label"
+                            },
+                            {
+                                "id": 32,
+                                "role": "label"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "AUDIT",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 2,
+                    "sessionId": 3,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 5326.788259,
+                    "failure": null,
+                    "audit": {
+                        "responseKeysValid": true,
+                        "roles": [
+                            {
+                                "id": 32,
+                                "role": "label"
+                            },
+                            {
+                                "id": 31,
+                                "role": "label"
+                            },
+                            {
+                                "id": 30,
+                                "role": "label"
+                            },
+                            {
+                                "id": 29,
+                                "role": "label"
+                            },
+                            {
+                                "id": 28,
+                                "role": "label"
+                            },
+                            {
+                                "id": 27,
+                                "role": "label"
+                            },
+                            {
+                                "id": 26,
+                                "role": "label"
+                            },
+                            {
+                                "id": 25,
+                                "role": "label"
+                            },
+                            {
+                                "id": 24,
+                                "role": "label"
+                            },
+                            {
+                                "id": 23,
+                                "role": "label"
+                            },
+                            {
+                                "id": 22,
+                                "role": "label"
+                            },
+                            {
+                                "id": 21,
+                                "role": "label"
+                            },
+                            {
+                                "id": 20,
+                                "role": "label"
+                            },
+                            {
+                                "id": 19,
+                                "role": "label"
+                            },
+                            {
+                                "id": 18,
+                                "role": "label"
+                            },
+                            {
+                                "id": 17,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 16,
+                                "role": "transaction_kind"
+                            },
+                            {
+                                "id": 15,
+                                "role": "label"
+                            },
+                            {
+                                "id": 14,
+                                "role": "label"
+                            },
+                            {
+                                "id": 13,
+                                "role": "label"
+                            },
+                            {
+                                "id": 12,
+                                "role": "label"
+                            },
+                            {
+                                "id": 11,
+                                "role": "label"
+                            },
+                            {
+                                "id": 10,
+                                "role": "label"
+                            },
+                            {
+                                "id": 9,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 8,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 7,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 6,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 5,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 4,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 3,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 2,
+                                "role": "personal"
+                            },
+                            {
+                                "id": 1,
+                                "role": "institution"
+                            },
+                            {
+                                "id": 0,
+                                "role": "institution"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "task": "TYPING",
+                    "release": "STABLE",
+                    "requestedInferenceMode": "ONLY_ON_DEVICE",
+                    "taskCall": 1,
+                    "sessionId": 4,
+                    "inferenceSource": "ON_DEVICE",
+                    "actualModel": "nano-v4-full",
+                    "latencyMs": 1535.838959,
+                    "failure": null,
+                    "audit": null
+                }
+            ],
+            "availability": [
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                },
+                {
+                    "release": "STABLE",
+                    "availability": "AVAILABLE",
+                    "failure": null
+                }
+            ],
+            "sessions": 4,
+            "discardedSessions": 4,
+            "foregroundEpochAtStart": 0,
+            "foregroundEpochAtEnd": 0,
+            "foregroundContinuous": true
+        }
+    ],
+    "interruptedAttempts": [],
+    "interruptions": []
+}

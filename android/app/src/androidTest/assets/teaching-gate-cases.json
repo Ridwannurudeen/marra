@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "derivedFrom": "p1-cases.json",
+  "sets": [
+    {
+      "id": "kopa-debit",
+      "formatId": "kopa",
+      "language": "en",
+      "direction": "debit",
+      "sourceCaseIds": [
+        "t1:kopa:1",
+        "t1:kopa:3",
+        "t1:kopa:4",
+        "t1:kopa:1"
+      ],
+      "derivedSampleIndices": [
+        3
+      ],
+      "verifiedSenderNames": [],
+      "personalConstants": [
+        "XX4821"
+      ],
+      "samples": [
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN12,500.00 | DR | Desc: POS/HALVERN STORES | Bal: NGN84,210.55 | Date: 12-11-2026 | Ref: KP88213",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN3,200.00 | DR | Desc: AIRTIME/QUILLTEL MOBILE | Bal: NGN231,010.55 | Date: 13-11-2026 | Ref: KP88402",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN45,750.00 | DR | Desc: WEB/LUMENFIELD ELECTRIC | Bal: NGN185,260.55 | Date: 15-11-2026 | Ref: KP88655",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN7,300.00 | DR | Desc: POS/TANDEM HARDWARE | Bal: NGN177,960.55 | Date: 16-11-2026 | Ref: KP88811"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "12,500.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "POS/HALVERN STORES",
+            "balance": "84,210.55",
+            "date": "12-11-2026",
+            "reference": "KP88213",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "3,200.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "AIRTIME/QUILLTEL MOBILE",
+            "balance": "231,010.55",
+            "date": "13-11-2026",
+            "reference": "KP88402",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "45,750.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "WEB/LUMENFIELD ELECTRIC",
+            "balance": "185,260.55",
+            "date": "15-11-2026",
+            "reference": "KP88655",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "7,300.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "POS/TANDEM HARDWARE",
+            "balance": "177,960.55",
+            "date": "16-11-2026",
+            "reference": "KP88811",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        }
+      ]
+    },
+    {
+      "id": "kopa-credit",
+      "formatId": "kopa",
+      "language": "en",
+      "direction": "credit",
+      "sourceCaseIds": [
+        "t1:kopa:2",
+        "t1:kopa:5",
+        "t1:kopa:2",
+        "t1:kopa:5"
+      ],
+      "derivedSampleIndices": [
+        2,
+        3
+      ],
+      "verifiedSenderNames": [],
+      "personalConstants": [
+        "XX4821"
+      ],
+      "samples": [
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN150,000.00 | CR | Desc: TRF FROM BELLAMY OKORO-FENN | Bal: NGN234,210.55 | Date: 13-11-2026 | Ref: KP88347",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN8,400.00 | CR | Desc: TRF FROM TEMPERANCE ADU-WREN | Bal: NGN193,660.55 | Date: 16-11-2026 | Ref: KP88790",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN62,300.00 | CR | Desc: TRF FROM ZELDEN QUILL-MORROW | Bal: NGN255,960.55 | Date: 17-11-2026 | Ref: KP88923",
+        "Kopa Bank Alert: Acct: XX4821 | Amt: NGN14,650.00 | CR | Desc: TRF FROM FERNAVEN LIND-VALE | Bal: NGN270,610.55 | Date: 18-11-2026 | Ref: KP89041"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "150,000.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "TRF FROM BELLAMY OKORO-FENN",
+            "balance": "234,210.55",
+            "date": "13-11-2026",
+            "reference": "KP88347",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "8,400.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "TRF FROM TEMPERANCE ADU-WREN",
+            "balance": "193,660.55",
+            "date": "16-11-2026",
+            "reference": "KP88790",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "62,300.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "TRF FROM ZELDEN QUILL-MORROW",
+            "balance": "255,960.55",
+            "date": "17-11-2026",
+            "reference": "KP88923",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "14,650.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "TRF FROM FERNAVEN LIND-VALE",
+            "balance": "270,610.55",
+            "date": "18-11-2026",
+            "reference": "KP89041",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        }
+      ]
+    },
+    {
+      "id": "vezqari-debit",
+      "formatId": "h01",
+      "language": "en",
+      "direction": "debit",
+      "sourceCaseIds": [
+        "heldout:h01:2",
+        "heldout:h01:4",
+        "heldout:h01:2",
+        "heldout:h01:4"
+      ],
+      "derivedSampleIndices": [
+        2,
+        3
+      ],
+      "verifiedSenderNames": [
+        "Vezqari Bank"
+      ],
+      "personalConstants": [
+        "ZELORI VASKEN",
+        "Taluvin",
+        "XXXX4821"
+      ],
+      "samples": [
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 4,500.00 | Fee: NGN 25.00 | Total: NGN 4,525.00\nTo: MELQO SUPPLIES\nLedger balance: NGN 55,475.00 | Available balance: NGN 54,225.00\nDate: 21/11/26 | Time: 12:36",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 875.50 | Fee: NGN 9.50 | Total: NGN 885.00\nTo: VORILA TEA\nLedger balance: NGN 54,590.00 | Available balance: NGN 53,340.00\nDate: 22/11/26 | Time: 17:42",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 1,230.00 | Fee: NGN 15.00 | Total: NGN 1,245.00\nTo: TALVERN GLASS\nLedger balance: NGN 53,345.00 | Available balance: NGN 52,095.00\nDate: 25/11/26 | Time: 09:28",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer sent\nAmount: NGN 2,760.00 | Fee: NGN 30.00 | Total: NGN 2,790.00\nTo: FERULI PAPER\nLedger balance: NGN 50,555.00 | Available balance: NGN 49,305.00\nDate: 26/11/26 | Time: 15:47"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "4,500.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "MELQO SUPPLIES",
+            "balance": "55,475.00",
+            "date": "21/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "12:36",
+            "fee": "25.00",
+            "availableBalance": "54,225.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": [
+              "4,525.00"
+            ]
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "875.50",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "VORILA TEA",
+            "balance": "54,590.00",
+            "date": "22/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "17:42",
+            "fee": "9.50",
+            "availableBalance": "53,340.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": [
+              "885.00"
+            ]
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "1,230.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "TALVERN GLASS",
+            "balance": "53,345.00",
+            "date": "25/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "09:28",
+            "fee": "15.00",
+            "availableBalance": "52,095.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": [
+              "1,245.00"
+            ]
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "2,760.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "FERULI PAPER",
+            "balance": "50,555.00",
+            "date": "26/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "15:47",
+            "fee": "30.00",
+            "availableBalance": "49,305.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": [
+              "2,790.00"
+            ]
+          },
+          "moneyProfile": "NGN_DOT"
+        }
+      ]
+    },
+    {
+      "id": "vezqari-credit",
+      "formatId": "h01",
+      "language": "en",
+      "direction": "credit",
+      "sourceCaseIds": [
+        "heldout:h01:8",
+        "heldout:h01:8",
+        "heldout:h01:8",
+        "heldout:h01:8"
+      ],
+      "derivedSampleIndices": [
+        1,
+        2,
+        3
+      ],
+      "verifiedSenderNames": [
+        "Vezqari Bank"
+      ],
+      "personalConstants": [
+        "ZELORI VASKEN",
+        "Taluvin",
+        "XXXX4821"
+      ],
+      "samples": [
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 3,450.00\nFrom: ELVORA DUSKEL\nLedger balance: NGN 58,000.00 | Available balance: NGN 56,750.00\nDate: 24/11/26 | Time: 13:19",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 7,830.00\nFrom: VELDRON QALEN\nLedger balance: NGN 65,830.00 | Available balance: NGN 64,580.00\nDate: 25/11/26 | Time: 08:43",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 2,170.00\nFrom: MOLERI TAVEN\nLedger balance: NGN 68,000.00 | Available balance: NGN 66,750.00\nDate: 26/11/26 | Time: 16:32",
+        "Vezqari Bank\nDear ZELORI VASKEN,\nBranch: Taluvin | Account: XXXX4821\nNotice: transfer received\nAmount: NGN 9,260.00\nFrom: FERULI QUEN\nLedger balance: NGN 77,260.00 | Available balance: NGN 76,010.00\nDate: 27/11/26 | Time: 11:57"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "3,450.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "ELVORA DUSKEL",
+            "balance": "58,000.00",
+            "date": "24/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "13:19",
+            "fee": null,
+            "availableBalance": "56,750.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "7,830.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "VELDRON QALEN",
+            "balance": "65,830.00",
+            "date": "25/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "08:43",
+            "fee": null,
+            "availableBalance": "64,580.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "2,170.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "MOLERI TAVEN",
+            "balance": "68,000.00",
+            "date": "26/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "16:32",
+            "fee": null,
+            "availableBalance": "66,750.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        },
+        {
+          "fields": {
+            "amount": "9,260.00",
+            "currency": "NGN",
+            "direction": "credit",
+            "counterparty": "FERULI QUEN",
+            "balance": "77,260.00",
+            "date": "27/11/26",
+            "reference": null,
+            "account": "XXXX4821",
+            "holderName": "ZELORI VASKEN",
+            "time": "11:57",
+            "fee": null,
+            "availableBalance": "76,010.00",
+            "phone": null,
+            "branch": "Taluvin",
+            "other": null
+          },
+          "moneyProfile": "NGN_DOT"
+        }
+      ]
+    },
+    {
+      "id": "qelvorie-credit-varying-personal",
+      "formatId": "h04",
+      "language": "fr",
+      "direction": "credit",
+      "sourceCaseIds": [
+        "heldout:h04:1",
+        "heldout:h04:4",
+        "heldout:h04:1",
+        "heldout:h04:4"
+      ],
+      "derivedSampleIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "verifiedSenderNames": [
+        "Banque Qelvorie"
+      ],
+      "personalConstants": [],
+      "personalValues": [
+        "NOLÉRI TAVEN",
+        "Vérulane",
+        "XX-**6139",
+        "FÉRULA QIVEN",
+        "Talévore",
+        "XX-**2947",
+        "MÉLORI SAVEN",
+        "Qérulane",
+        "XX-**5873",
+        "VORÉLI NALQU",
+        "Félarive",
+        "XX-**7614"
+      ],
+      "samples": [
+        "Banque Qelvorie\nBonjour NOLÉRI TAVEN — agence de Vérulane.\nCompte : XX-**6139 | Référence : QV/2111/13\nOpération : virement reçu\nMontant : 36 200 XOF\nÉmetteur : VÉLORA TUNEN\nSolde comptable : 236 200 XOF | Solde disponible : 226 200 XOF\nLe 21.11.2026",
+        "Banque Qelvorie\nBonjour FÉRULA QIVEN — agence de Talévore.\nCompte : XX-**2947 | Référence : QV/2211/14\nOpération : virement reçu\nMontant : 8 450 XOF\nÉmetteur : NORÉVA QALEN\nSolde comptable : 168 450 XOF | Solde disponible : 158 450 XOF\nLe 22.11.2026",
+        "Banque Qelvorie\nBonjour MÉLORI SAVEN — agence de Qérulane.\nCompte : XX-**5873 | Référence : QV/2511/15\nOpération : virement reçu\nMontant : 21 700 XOF\nÉmetteur : TALÉRI VASQU\nSolde comptable : 321 700 XOF | Solde disponible : 311 700 XOF\nLe 25.11.2026",
+        "Banque Qelvorie\nBonjour VORÉLI NALQU — agence de Félarive.\nCompte : XX-**7614 | Référence : QV/2611/16\nOpération : virement reçu\nMontant : 59 300 XOF\nÉmetteur : MÉRAVA NOLQU\nSolde comptable : 459 300 XOF | Solde disponible : 449 300 XOF\nLe 26.11.2026"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "36 200",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "VÉLORA TUNEN",
+            "balance": "236 200",
+            "date": "21.11.2026",
+            "reference": "QV/2111/13",
+            "account": "XX-**6139",
+            "holderName": "NOLÉRI TAVEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "226 200",
+            "phone": null,
+            "branch": "Vérulane",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "8 450",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "NORÉVA QALEN",
+            "balance": "168 450",
+            "date": "22.11.2026",
+            "reference": "QV/2211/14",
+            "account": "XX-**2947",
+            "holderName": "FÉRULA QIVEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "158 450",
+            "phone": null,
+            "branch": "Talévore",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "21 700",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "TALÉRI VASQU",
+            "balance": "321 700",
+            "date": "25.11.2026",
+            "reference": "QV/2511/15",
+            "account": "XX-**5873",
+            "holderName": "MÉLORI SAVEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "311 700",
+            "phone": null,
+            "branch": "Qérulane",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "59 300",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "MÉRAVA NOLQU",
+            "balance": "459 300",
+            "date": "26.11.2026",
+            "reference": "QV/2611/16",
+            "account": "XX-**7614",
+            "holderName": "VORÉLI NALQU",
+            "time": null,
+            "fee": null,
+            "availableBalance": "449 300",
+            "phone": null,
+            "branch": "Félarive",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        }
+      ]
+    },
+    {
+      "id": "qelvorie-credit",
+      "formatId": "h04",
+      "language": "fr",
+      "direction": "credit",
+      "sourceCaseIds": [
+        "heldout:h04:1",
+        "heldout:h04:4",
+        "heldout:h04:1",
+        "heldout:h04:4"
+      ],
+      "derivedSampleIndices": [
+        2,
+        3
+      ],
+      "verifiedSenderNames": [
+        "Banque Qelvorie"
+      ],
+      "personalConstants": [
+        "ÉLORI VASQUEN",
+        "Néravelle",
+        "XX-**8425"
+      ],
+      "samples": [
+        "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2111/01\nOpération : virement reçu\nMontant : 45 000 XOF\nÉmetteur : MÉRIVA QOLEN\nSolde comptable : 330 000 XOF | Solde disponible : 320 000 XOF\nLe 21.11.2026",
+        "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2211/04\nOpération : virement reçu\nMontant : 12 000 XOF\nÉmetteur : VÉLUNE DARQO\nSolde comptable : 323 250 XOF | Solde disponible : 313 250 XOF\nLe 22.11.2026",
+        "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2511/09\nOpération : virement reçu\nMontant : 26 400 XOF\nÉmetteur : NOLÉRA TAVU\nSolde comptable : 349 650 XOF | Solde disponible : 339 650 XOF\nLe 25.11.2026",
+        "Banque Qelvorie\nBonjour ÉLORI VASQUEN — agence de Néravelle.\nCompte : XX-**8425 | Référence : QV/2611/10\nOpération : virement reçu\nMontant : 8 750 XOF\nÉmetteur : FÉRULI QAVEN\nSolde comptable : 358 400 XOF | Solde disponible : 348 400 XOF\nLe 26.11.2026"
+      ],
+      "truth": [
+        {
+          "fields": {
+            "amount": "45 000",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "MÉRIVA QOLEN",
+            "balance": "330 000",
+            "date": "21.11.2026",
+            "reference": "QV/2111/01",
+            "account": "XX-**8425",
+            "holderName": "ÉLORI VASQUEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "320 000",
+            "phone": null,
+            "branch": "Néravelle",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "12 000",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "VÉLUNE DARQO",
+            "balance": "323 250",
+            "date": "22.11.2026",
+            "reference": "QV/2211/04",
+            "account": "XX-**8425",
+            "holderName": "ÉLORI VASQUEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "313 250",
+            "phone": null,
+            "branch": "Néravelle",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "26 400",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "NOLÉRA TAVU",
+            "balance": "349 650",
+            "date": "25.11.2026",
+            "reference": "QV/2511/09",
+            "account": "XX-**8425",
+            "holderName": "ÉLORI VASQUEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "339 650",
+            "phone": null,
+            "branch": "Néravelle",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        },
+        {
+          "fields": {
+            "amount": "8 750",
+            "currency": "XOF",
+            "direction": "credit",
+            "counterparty": "FÉRULI QAVEN",
+            "balance": "358 400",
+            "date": "26.11.2026",
+            "reference": "QV/2611/10",
+            "account": "XX-**8425",
+            "holderName": "ÉLORI VASQUEN",
+            "time": null,
+            "fee": null,
+            "availableBalance": "348 400",
+            "phone": null,
+            "branch": "Néravelle",
+            "other": null
+          },
+          "moneyProfile": "XOF_COMMA"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "version": "NUMBERS-A",
+  "language": "ak",
+  "demoProfile": "GHS_DOT",
+  "units": [
+    "hwee",
+    "baako",
+    "mienu",
+    "miɛnsa",
+    "ɛnan",
+    "enum",
+    "nsia",
+    "nson",
+    "nwɔtwe",
+    "nkron",
+    "du",
+    "du baako",
+    "dumienu",
+    "dumiɛnsa",
+    "dunan",
+    "dunum",
+    "dunsia",
+    "dunson",
+    "dunwɔtwe",
+    "dunkron"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "aduokron",
+      "join": " "
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "aduowɔtwe",
+      "join": " "
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "aduoson",
+      "join": " "
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "aduosia",
+      "join": " "
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "aduonum",
+      "join": " "
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "aduanan",
+      "join": " "
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "aduasa",
+      "join": " "
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "aduonu",
+      "join": " "
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "ɔpepepem",
+      "plural": "ɔpepepem",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ka ho ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "ɔpepepem"
+      }
+    },
+    {
+      "value": 1000000,
+      "singular": "ɔpepem",
+      "plural": "ɔpepem",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ka ho ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "ɔpepem"
+      }
+    },
+    {
+      "value": 1000,
+      "singular": "apem",
+      "plural": "mpem",
+      "order": "scale-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ka ho ",
+      "coefficientTerminal": true,
+      "headWords": {
+        "1": "apem"
+      }
+    },
+    {
+      "value": 100,
+      "singular": "ɔha",
+      "plural": "aha",
+      "order": "scale-first",
+      "omitOne": true,
+      "join": "",
+      "remainderJoin": " ne ",
+      "coefficientTerminal": true,
+      "coefficientWords": {
+        "2": "anu",
+        "3": "asa",
+        "4": "nan",
+        "5": "num",
+        "6": "nsia",
+        "7": "nson",
+        "8": "nwɔtwe",
+        "9": "nkron"
+      }
+    }
+  ],
+  "amount": {
+    "join": " ne ",
+    "order": "currency-first",
+    "singularValues": [
+      1
+    ]
+  },
+  "currencies": {
+    "GHS": {
+      "major": [
+        "sidi",
+        "sidi"
+      ],
+      "minor": [
+        "pesewa",
+        "pesewa"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "Asante Twi object-counting forms, contracted hundreds, scale-first apem/mpem/ɔpepem/ɔpepepem; ne below 1,000 and constructed explicit ka ho high-group boundaries.",
+    "note": "Harvard ELIAS supplies Asante stems, contracted hundreds and group words through billion. It assigns ɔpepem to one million and ɔpepepem to one billion; ICU instead assigns ɔpepepem to one million and ɔpepepepem to one billion, a sourced magnitude-label disagreement requiring native resolution. Ka ho is the mathematical plus term in the New York State Education Department's Twi glossary. Using it systematically between high groups and remainders is a constructed careful arithmetic register, not an attested banking convention; ordinary ne alone collides for 200,001 and 201,000. Sidi follows CLDR Ghana Sidi; pesewa follows Ghana currency usage. High-scale labels/plurals and all joined amounts need native review.",
+    "sources": [
+      "https://elias.unix.fas.harvard.edu/languages/twi/beginning/2/counting",
+      "https://docs.steinhardt.nyu.edu/pdfs/metrocenter/atn293/elemath/elementary_math_twi.pdf",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/ak.xml",
+      "https://luminosfund.org/wp-content/uploads/2026/09/Ghana_Phase-3_Teachers-Guide_Luminos-Fund-Asante-Twi.pdf",
+      "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/data/rbnf/ak.txt"
+    ]
+  },
+  "nativeQuestions": [
+    "Are the chosen Asante object forms mienu/miɛnsa/ɛnan/enum and contracted ahaanu/ahaasa appropriate for financial alerts?",
+    "Resolve the exact magnitudes: Harvard assigns ɔpepem to 1,000,000 and ɔpepepem to 1,000,000,000, but ICU assigns ɔpepepem and ɔpepepepem respectively. Confirm the chosen Asante forms, multiplier order and plural prefixes.",
+    "Is the explicit ka ho boundary acceptable for clear reading? Compare mpem ahaanu ka ho baako (200,001) with mpem ahaanu ne baako (201,000).",
+    "Confirm sidi and pesewa, currency-first ordering, ne between major/minor, and the treatment of zero minor units."
+  ]
+}

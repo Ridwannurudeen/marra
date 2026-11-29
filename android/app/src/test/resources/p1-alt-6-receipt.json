@@ -1,0 +1,1163 @@
+{
+  "mode": "STABLE",
+  "outcome": "completed",
+  "fixtureSha256": "b29787f52f28387f7c8cd7fc5324efdbea39ca8a6d6f302d3d53bb0e6aa11eba",
+  "sources": [
+    {
+      "path": "spikes/f2-nano/cases-t1.js",
+      "sha256": "80bf6f675a3092ffe2a3418cda15edde930c5489b669c954a792f490abbe8371"
+    },
+    {
+      "path": "spikes/p0b/cases-heldout.js",
+      "sha256": "35a5b2dbaf6492fe6ada24229c057b117e34c82b290a77c8a5088953437de628"
+    },
+    {
+      "path": "spikes/p0b/score-p0b.js",
+      "sha256": "597fa9e7433f750333329790a0b33c3f6c766a9ad6ce5c86da45902120363ca8"
+    },
+    {
+      "path": "spikes/p0b/template.js",
+      "sha256": "3bb07b6162b71e10736dc1f93bbeab87bcb9dedda45f2d2214dd172c5819e69f"
+    },
+    {
+      "path": "spikes/f2-nano/t1.js",
+      "sha256": "cda0260418d61649c420ce4736d73ca7d6d0a69b192e973ebcae042289d92ee9"
+    },
+    {
+      "path": "spikes/p0b/RULES.md",
+      "sha256": "a5d936e3563cffc40ff36d1ab3d8c90aa025f28816f81ca68b69b879d7ae2fb6"
+    },
+    {
+      "path": "spikes/p0b/FROZEN.md",
+      "sha256": "19b1b14d8256c0dd82ae324e9dbcd92e0b2fe2ebd24355ce7a87b076b8f78dfc"
+    }
+  ],
+  "plannedCases": 6,
+  "completedCases": 6,
+  "languages": {
+    "en": {
+      "plannedCases": 3,
+      "completedCases": 3,
+      "acceptedCases": 3,
+      "correct": 24,
+      "total": 24,
+      "accuracy": 100.0,
+      "pass": true
+    },
+    "fr": {
+      "plannedCases": 3,
+      "completedCases": 3,
+      "acceptedCases": 3,
+      "correct": 20,
+      "total": 21,
+      "accuracy": 95.238095,
+      "pass": true
+    }
+  },
+  "cases": [
+    {
+      "caseId": "t1:kopa:1",
+      "dataset": "t1",
+      "language": "en",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 10095.852612,
+      "error": null,
+      "extractedSlots": {
+        "amount": "12,500.00",
+        "currency": "NGN",
+        "direction": "debit",
+        "counterparty": "POS/HALVERN STORES",
+        "balance": "84,210.55",
+        "date": "12-11-2026",
+        "reference": "KP88213",
+        "account": "XX4821",
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": null,
+        "phone": null,
+        "branch": null,
+        "other": null
+      },
+      "score": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 100.0,
+        "extras": {},
+        "detail": {
+          "amount": {
+            "truth": "12,500.00",
+            "got": "12,500.00",
+            "ok": true
+          },
+          "currency": {
+            "truth": "NGN",
+            "got": "NGN",
+            "ok": true
+          },
+          "direction": {
+            "truth": "debit",
+            "got": "debit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "POS/HALVERN STORES",
+            "got": "POS/HALVERN STORES",
+            "ok": true
+          },
+          "balance": {
+            "truth": "84,210.55",
+            "got": "84,210.55",
+            "ok": true
+          },
+          "date": {
+            "truth": "12-11-2026",
+            "got": "12-11-2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "KP88213",
+            "got": "KP88213",
+            "ok": true
+          },
+          "account": {
+            "truth": "XX4821",
+            "got": "XX4821",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:kopa:1",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5755.408311,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:kopa:1",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3665.208518,
+          "error": null,
+          "extractedSlots": {
+            "amount": "12,500.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "POS/HALVERN STORES",
+            "balance": "84,210.55",
+            "date": "12-11-2026",
+            "reference": "KP88213",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "12,500.00",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": "POS/HALVERN STORES",
+              "balance": "84,210.55",
+              "date": "12-11-2026",
+              "reference": "KP88213",
+              "account": "XX4821",
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "NGN_DOT"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 135.65888,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 87.184687,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    },
+    {
+      "caseId": "t1:kopa:3",
+      "dataset": "t1",
+      "language": "en",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 9706.258731,
+      "error": null,
+      "extractedSlots": {
+        "amount": "3,200.00",
+        "currency": "NGN",
+        "direction": "debit",
+        "counterparty": "AIRTIME/QUILLTEL MOBILE",
+        "balance": "231,010.55",
+        "date": "13-11-2026",
+        "reference": "KP88402",
+        "account": "XX4821",
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": null,
+        "phone": null,
+        "branch": null,
+        "other": null
+      },
+      "score": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 100.0,
+        "extras": {},
+        "detail": {
+          "amount": {
+            "truth": "3,200.00",
+            "got": "3,200.00",
+            "ok": true
+          },
+          "currency": {
+            "truth": "NGN",
+            "got": "NGN",
+            "ok": true
+          },
+          "direction": {
+            "truth": "debit",
+            "got": "debit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "AIRTIME/QUILLTEL MOBILE",
+            "got": "AIRTIME/QUILLTEL MOBILE",
+            "ok": true
+          },
+          "balance": {
+            "truth": "231,010.55",
+            "got": "231,010.55",
+            "ok": true
+          },
+          "date": {
+            "truth": "13-11-2026",
+            "got": "13-11-2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "KP88402",
+            "got": "KP88402",
+            "ok": true
+          },
+          "account": {
+            "truth": "XX4821",
+            "got": "XX4821",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:kopa:3",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5598.425161,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:kopa:3",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3826.750888,
+          "error": null,
+          "extractedSlots": {
+            "amount": "3,200.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "AIRTIME/QUILLTEL MOBILE",
+            "balance": "231,010.55",
+            "date": "13-11-2026",
+            "reference": "KP88402",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "3,200.00",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": "AIRTIME/QUILLTEL MOBILE",
+              "balance": "231,010.55",
+              "date": "13-11-2026",
+              "reference": "KP88402",
+              "account": "XX4821",
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "NGN_DOT"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 67.207891,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 123.920678,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    },
+    {
+      "caseId": "t1:kopa:4",
+      "dataset": "t1",
+      "language": "en",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 9233.47545,
+      "error": null,
+      "extractedSlots": {
+        "amount": "45,750.00",
+        "currency": "NGN",
+        "direction": "debit",
+        "counterparty": "WEB/LUMENFIELD ELECTRIC",
+        "balance": "185,260.55",
+        "date": "15-11-2026",
+        "reference": "KP88655",
+        "account": "XX4821",
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": null,
+        "phone": null,
+        "branch": null,
+        "other": null
+      },
+      "score": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 100.0,
+        "extras": {},
+        "detail": {
+          "amount": {
+            "truth": "45,750.00",
+            "got": "45,750.00",
+            "ok": true
+          },
+          "currency": {
+            "truth": "NGN",
+            "got": "NGN",
+            "ok": true
+          },
+          "direction": {
+            "truth": "debit",
+            "got": "debit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "WEB/LUMENFIELD ELECTRIC",
+            "got": "WEB/LUMENFIELD ELECTRIC",
+            "ok": true
+          },
+          "balance": {
+            "truth": "185,260.55",
+            "got": "185,260.55",
+            "ok": true
+          },
+          "date": {
+            "truth": "15-11-2026",
+            "got": "15-11-2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "KP88655",
+            "got": "KP88655",
+            "ok": true
+          },
+          "account": {
+            "truth": "XX4821",
+            "got": "XX4821",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:kopa:4",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5357.150212,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:kopa:4",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3583.567711,
+          "error": null,
+          "extractedSlots": {
+            "amount": "45,750.00",
+            "currency": "NGN",
+            "direction": "debit",
+            "counterparty": "WEB/LUMENFIELD ELECTRIC",
+            "balance": "185,260.55",
+            "date": "15-11-2026",
+            "reference": "KP88655",
+            "account": "XX4821",
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": null,
+            "phone": null,
+            "branch": null,
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "45,750.00",
+              "currency": "NGN",
+              "direction": "debit",
+              "counterparty": "WEB/LUMENFIELD ELECTRIC",
+              "balance": "185,260.55",
+              "date": "15-11-2026",
+              "reference": "KP88655",
+              "account": "XX4821",
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": null,
+              "phone": null,
+              "branch": null,
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "NGN_DOT"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 87.044349,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 106.620807,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    },
+    {
+      "caseId": "t1:azur:1",
+      "dataset": "t1",
+      "language": "fr",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 9663.161518,
+      "error": null,
+      "extractedSlots": {
+        "amount": "15 000",
+        "currency": "FCFA",
+        "direction": "debit",
+        "counterparty": "AMINATA SALL-KOUROUMA",
+        "balance": "212 450 FCFA",
+        "date": "04/11/2026",
+        "reference": "AZ55120",
+        "account": null,
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": "212 450 FCFA",
+        "phone": null,
+        "branch": "Banque Azur",
+        "other": null
+      },
+      "score": {
+        "correct": 7,
+        "total": 7,
+        "accuracy": 100.0,
+        "extras": {
+          "available_balance": "212 450 FCFA",
+          "branch": "Banque Azur"
+        },
+        "detail": {
+          "amount": {
+            "truth": "15 000",
+            "got": "15 000",
+            "ok": true
+          },
+          "currency": {
+            "truth": "FCFA",
+            "got": "FCFA",
+            "ok": true
+          },
+          "direction": {
+            "truth": "debit",
+            "got": "debit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "AMINATA SALL-KOUROUMA",
+            "got": "AMINATA SALL-KOUROUMA",
+            "ok": true
+          },
+          "balance": {
+            "truth": "212 450",
+            "got": "212 450 FCFA",
+            "ok": true
+          },
+          "date": {
+            "truth": "04/11/2026",
+            "got": "04/11/2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "AZ55120",
+            "got": "AZ55120",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:azur:1",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5461.27115,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:azur:1",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3894.194508,
+          "error": null,
+          "extractedSlots": {
+            "amount": "15 000",
+            "currency": "FCFA",
+            "direction": "debit",
+            "counterparty": "AMINATA SALL-KOUROUMA",
+            "balance": "212 450 FCFA",
+            "date": "04/11/2026",
+            "reference": "AZ55120",
+            "account": null,
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": "212 450 FCFA",
+            "phone": null,
+            "branch": "Banque Azur",
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "15 000",
+              "currency": "FCFA",
+              "direction": "debit",
+              "counterparty": "AMINATA SALL-KOUROUMA",
+              "balance": "212 450 FCFA",
+              "date": "04/11/2026",
+              "reference": "AZ55120",
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": "212 450 FCFA",
+              "phone": null,
+              "branch": "Banque Azur",
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "XOF_COMMA"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 96.288021,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 130.053958,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    },
+    {
+      "caseId": "t1:azur:2",
+      "dataset": "t1",
+      "language": "fr",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 9394.267169,
+      "error": null,
+      "extractedSlots": {
+        "amount": "120 000",
+        "currency": "FCFA",
+        "direction": "credit",
+        "counterparty": "SOCIETE BRUMELAC",
+        "balance": "332 450",
+        "date": "05/11/2026",
+        "reference": "AZ55388",
+        "account": null,
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": "332 450",
+        "phone": null,
+        "branch": "Banque Azur",
+        "other": null
+      },
+      "score": {
+        "correct": 6,
+        "total": 7,
+        "accuracy": 85.71428571428571,
+        "extras": {
+          "available_balance": "332 450",
+          "branch": "Banque Azur"
+        },
+        "detail": {
+          "amount": {
+            "truth": "120 000",
+            "got": "120 000",
+            "ok": true
+          },
+          "currency": {
+            "truth": "FCFA",
+            "got": "FCFA",
+            "ok": true
+          },
+          "direction": {
+            "truth": "credit",
+            "got": "credit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "VIREMENT SOCIETE BRUMELAC",
+            "got": "SOCIETE BRUMELAC",
+            "ok": false
+          },
+          "balance": {
+            "truth": "332 450",
+            "got": "332 450",
+            "ok": true
+          },
+          "date": {
+            "truth": "05/11/2026",
+            "got": "05/11/2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "AZ55388",
+            "got": "AZ55388",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:azur:2",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5381.59904,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:azur:2",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3742.754899,
+          "error": null,
+          "extractedSlots": {
+            "amount": "120 000",
+            "currency": "FCFA",
+            "direction": "credit",
+            "counterparty": "SOCIETE BRUMELAC",
+            "balance": "332 450",
+            "date": "05/11/2026",
+            "reference": "AZ55388",
+            "account": null,
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": "332 450",
+            "phone": null,
+            "branch": "Banque Azur",
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "120 000",
+              "currency": "FCFA",
+              "direction": "credit",
+              "counterparty": "SOCIETE BRUMELAC",
+              "balance": "332 450",
+              "date": "05/11/2026",
+              "reference": "AZ55388",
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": "332 450",
+              "phone": null,
+              "branch": "Banque Azur",
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "XOF_COMMA"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 58.223828,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 130.243542,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    },
+    {
+      "caseId": "t1:azur:4",
+      "dataset": "t1",
+      "language": "fr",
+      "outcome": "accepted",
+      "inferenceSource": "ON_DEVICE",
+      "latencyMs": 9411.21394,
+      "error": null,
+      "extractedSlots": {
+        "amount": "42 300",
+        "currency": "FCFA",
+        "direction": "debit",
+        "counterparty": "ELECTRA-SAHEL FACTURE",
+        "balance": "282 650",
+        "date": "08/11/2026",
+        "reference": "AZ55977",
+        "account": null,
+        "holder_name": null,
+        "time": null,
+        "fee": null,
+        "available_balance": "282 650",
+        "phone": null,
+        "branch": "Banque Azur",
+        "other": null
+      },
+      "score": {
+        "correct": 7,
+        "total": 7,
+        "accuracy": 100.0,
+        "extras": {
+          "available_balance": "282 650",
+          "branch": "Banque Azur"
+        },
+        "detail": {
+          "amount": {
+            "truth": "42 300",
+            "got": "42 300",
+            "ok": true
+          },
+          "currency": {
+            "truth": "FCFA",
+            "got": "FCFA",
+            "ok": true
+          },
+          "direction": {
+            "truth": "debit",
+            "got": "debit",
+            "ok": true
+          },
+          "counterparty": {
+            "truth": "ELECTRA-SAHEL FACTURE",
+            "got": "ELECTRA-SAHEL FACTURE",
+            "ok": true
+          },
+          "balance": {
+            "truth": "282 650",
+            "got": "282 650",
+            "ok": true
+          },
+          "date": {
+            "truth": "08/11/2026",
+            "got": "08/11/2026",
+            "ok": true
+          },
+          "reference": {
+            "truth": "AZ55977",
+            "got": "AZ55977",
+            "ok": true
+          }
+        }
+      },
+      "droppedSlots": [],
+      "calls": [
+        {
+          "caseId": "t1:azur:4",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "CATEGORY",
+          "attempt": 1,
+          "sessionId": 1,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 5342.922556,
+          "error": null,
+          "extractedSlots": null,
+          "response": {
+            "category": "bank_alert"
+          }
+        },
+        {
+          "caseId": "t1:azur:4",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "task": "EXTRACTION",
+          "attempt": 1,
+          "sessionId": 2,
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "latencyMs": 3793.190159,
+          "error": null,
+          "extractedSlots": {
+            "amount": "42 300",
+            "currency": "FCFA",
+            "direction": "debit",
+            "counterparty": "ELECTRA-SAHEL FACTURE",
+            "balance": "282 650",
+            "date": "08/11/2026",
+            "reference": "AZ55977",
+            "account": null,
+            "holderName": null,
+            "time": null,
+            "fee": null,
+            "availableBalance": "282 650",
+            "phone": null,
+            "branch": "Banque Azur",
+            "other": null
+          },
+          "response": {
+            "fields": {
+              "amount": "42 300",
+              "currency": "FCFA",
+              "direction": "debit",
+              "counterparty": "ELECTRA-SAHEL FACTURE",
+              "balance": "282 650",
+              "date": "08/11/2026",
+              "reference": "AZ55977",
+              "account": null,
+              "holderName": null,
+              "time": null,
+              "fee": null,
+              "availableBalance": "282 650",
+              "phone": null,
+              "branch": "Banque Azur",
+              "other": null
+            },
+            "unsupportedComposite": false,
+            "moneyProfile": "XOF_COMMA"
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 89.045469,
+          "error": null
+        },
+        {
+          "mode": "STABLE",
+          "availability": "AVAILABLE",
+          "latencyMs": 110.730521,
+          "error": null
+        }
+      ],
+      "teachingEvidence": [
+        {
+          "task": "CATEGORY",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        },
+        {
+          "task": "EXTRACTION",
+          "mode": "STABLE",
+          "requestedInferenceMode": "ONLY_ON_DEVICE",
+          "inferenceSource": "ON_DEVICE",
+          "actualModel": "nano-v4-full",
+          "outcome": "accepted",
+          "sdkCalls": 1
+        }
+      ],
+      "freshSessions": 2,
+      "discardedSessions": 2,
+      "foregroundAtStart": true,
+      "foregroundAtEnd": true,
+      "lifecycleAtEnd": "RESUMED",
+      "foregroundEpochAtStart": 0,
+      "foregroundEpochAtEnd": 0,
+      "foregroundContinuous": true
+    }
+  ]
+}

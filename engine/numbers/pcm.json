@@ -1,0 +1,159 @@
+{
+  "version": "NUMBERS-A",
+  "language": "pcm",
+  "demoProfile": "NGN_DOT",
+  "units": [
+    "zero",
+    "won",
+    "tu",
+    "tre",
+    "fo",
+    "fayv",
+    "sis",
+    "sevin",
+    "et",
+    "nayn",
+    "ten",
+    "ilevin",
+    "twef",
+    "tetin",
+    "fotin",
+    "fiftin",
+    "sistin",
+    "sevintin",
+    "etin",
+    "nayntin"
+  ],
+  "tens": [
+    {
+      "value": 90,
+      "base": 90,
+      "words": "naynti",
+      "join": "-"
+    },
+    {
+      "value": 80,
+      "base": 80,
+      "words": "eti",
+      "join": "-"
+    },
+    {
+      "value": 70,
+      "base": 70,
+      "words": "sevinti",
+      "join": "-"
+    },
+    {
+      "value": 60,
+      "base": 60,
+      "words": "sisti",
+      "join": "-"
+    },
+    {
+      "value": 50,
+      "base": 50,
+      "words": "fifti",
+      "join": "-"
+    },
+    {
+      "value": 40,
+      "base": 40,
+      "words": "foti",
+      "join": "-"
+    },
+    {
+      "value": 30,
+      "base": 30,
+      "words": "teti",
+      "join": "-"
+    },
+    {
+      "value": 20,
+      "base": 20,
+      "words": "twenti",
+      "join": "-"
+    }
+  ],
+  "scales": [
+    {
+      "value": 1000000000,
+      "singular": "bilyon",
+      "plural": "bilyon",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000000,
+      "singular": "milyon",
+      "plural": "milyon",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 1000,
+      "singular": "tawsend",
+      "plural": "tawsend",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    },
+    {
+      "value": 100,
+      "singular": "hondred",
+      "plural": "hondred",
+      "order": "coefficient-first",
+      "omitOne": false,
+      "join": " ",
+      "remainderJoin": " ",
+      "coefficientTerminal": true
+    }
+  ],
+  "amount": {
+    "join": " an ",
+    "order": "number-first",
+    "singularValues": [
+      0,
+      1
+    ]
+  },
+  "currencies": {
+    "NGN": {
+      "major": [
+        "naira",
+        "naira"
+      ],
+      "minor": [
+        "kobo",
+        "kobo"
+      ]
+    }
+  },
+  "review": {
+    "status": "needs-native-speaker",
+    "features": "English-derived decimal cardinal stems, hyphenated tens, coefficient-first short-scale groups; invariant naira/kobo and an between major/minor.",
+    "note": "Faraclas's numeral table supplies 1–million; scholarly tone/stress marks are omitted for a consistent minimal-marking demo spelling. Zero retains the spelling attested in BBC Pidgin corpus research. Bilyon is a phonographic extension of the billion label independently recorded by CLDR, not a claimed published standard spelling. No and is inserted inside integers. Joined amount register and spellings remain unapproved.",
+    "sources": [
+      "https://www.routledge.com/Nigerian-Pidgin/Faraclas/p/book/9780203192801",
+      "https://www.ifra-nigeria.org/research/former-projects/89-guide-to-standard-naija-orthography-an-nla-harmonized-writing-system-for-common-naija-publications",
+      "https://apics-online.info/surveys/17",
+      "https://asjp.cerist.dz/en/downArticle/880/4/2/244387",
+      "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/pcm.xml",
+      "https://www.cbn.gov.ng/currency/historycur.html"
+    ]
+  },
+  "nativeQuestions": [
+    "Are won/tre/fayv/sis/tawsend the clearest shared Nigerian Pidgin readings, or should this demo adopt wan/tri/faiv/siks/tauzan?",
+    "Is bilyon the right high-group spelling and short-scale value for spoken financial alerts?",
+    "Does an naturally join a naira component to kobo, while integers omit it? Confirm zero naira an won kobo.",
+    "Confirm naira and kobo remain invariant, and that no minor-unit word is preferred for zero kobo."
+  ]
+}
+

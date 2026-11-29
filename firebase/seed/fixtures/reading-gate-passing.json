@@ -1,0 +1,18 @@
+{
+  "fixtureOnly": true,
+  "synthetic": true,
+  "pass": true,
+  "outcome": "completed",
+  "modelKey": "gemini-nano-stable-a",
+  "modelVersion": "gemini-nano-fixture/1",
+  "finishedAt": "2026-11-28T08:00:00.123456789Z",
+  "allCallsOnDevice": true,
+  "temperatureZeroDistinctOutputs": 1,
+  "temperatureOneDistinctOutputs": 2,
+  "device": { "model": "Fictional test device", "serial": "redacted" },
+  "calls": [
+    { "task": "READING", "inferenceSource": "ON_DEVICE", "modelVersion": "gemini-nano-fixture/1" },
+    { "task": "ENTROPY_PROBE", "temperature": 0, "inferenceSource": "ON_DEVICE", "modelVersion": "gemini-nano-fixture/1" },
+    { "task": "ENTROPY_PROBE", "temperature": 1, "inferenceSource": "ON_DEVICE", "modelVersion": "gemini-nano-fixture/1" }
+  ]
+}
