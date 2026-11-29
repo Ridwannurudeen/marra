@@ -6,7 +6,7 @@ Hosting was redeployed from public commit `71257d4` at about 15:45 UTC with anti
 
 ## Judge quick start
 
-Reader: https://marra-aad9c.web.app. Android APK: `[PENDING: signed APK link]`, SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`.
+Reader: https://marra-aad9c.web.app. Android APK: [marra-v0.1.0-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.0/marra-v0.1.0-sideload.apk) (release [v0.1.0](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.0)), SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`.
 
 For Android, install the signed `sideloadRelease` APK outside Play. In Setup, enable **Allow speech and alerts** and **Open notification access**; notification access must be on. Check both again after replacing an earlier APK. On a fresh install, **Only after unlock** is off: Marra speaks on arrival, including while locked. The speaker button replays. Open Practice to hear the invented alert. Teaching needs available Gemini Nano and Google sign-in.
 
