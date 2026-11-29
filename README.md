@@ -20,6 +20,8 @@ The reader and inert companion from public commit `71257d4` were redeployed on 2
 
 All alert data in this repository, the tests and the film is invented (for example Kopa Bank, Vezqari, Qelvorie).
 
+This repository is a snapshot of private development that began on 21 Nov 2026 (92 commits); see [Development and third-party work](#development-and-third-party-work).
+
 ### Judge quick start
 
 This lists only what works in the judged build today. The full walk, with what each step proves, is in [docs/JUDGE-RUN.md](docs/JUDGE-RUN.md).
