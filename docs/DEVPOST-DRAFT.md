@@ -103,7 +103,8 @@ Field copy is the step where Nano copies an alert's values (amount, balance, sen
 - Field copy missed our 90% bar on the blind set (English 81.1%, French 80.5%). We claim it for neither language.
 - Spoken output is English only. French is taught and matched; its voice waits for a native reviewer.
 - Native pronunciation of the English voice has not been reviewed.
-- Not verified: recovery after an offline reboot, production Android App Check. App Check enforcement is off.
+- After a restart, Marra reads alerts offline only once the phone has been unlocked once; before that first unlock Android does not let it run.
+- Not verified: production Android App Check. App Check enforcement is off.
 
 ## How we built it
 
@@ -129,7 +130,7 @@ Field copy is the step where Nano copies an alert's values (amount, balance, sen
 
 ## What's next
 
-- Repeat the teaching and reading confirmation with two independent people; verify offline reboot recovery and production Android App Check. The 29 Nov chain used two owner-held accounts on one Pixel and a hand-paired owner number on the Redmi.
+- Repeat the teaching and reading confirmation with two independent people; read alerts before the first unlock after a restart, and verify production Android App Check. The 29 Nov chain used two owner-held accounts on one Pixel and a hand-paired owner number on the Redmi.
 - Lift field-copy accuracy on unseen alerts, starting with the on-device error that cost most blind-test misses: the blind set sits eight to ten points below the development set, so the next gains must come from new evidence, not from tuning to the cases we have.
 - Move the cloud model to a second opinion on templates two accounts have already revealed (the blank roles of a public template), measured on a sealed set first. A single untaught message cannot carry its own kind to the cloud without breaking the privacy rule.
 - Accept mixed-case and spaced sender IDs, so more real banks' alphanumeric senders can be bound publicly.
