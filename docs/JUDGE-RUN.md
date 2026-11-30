@@ -1,6 +1,6 @@
 # Judge run
 
-Status, 29 Nov 2026: the current hosted reader https://marra-aad9c.web.app is built from `71257d4`. Three unallowlisted provided-URL walks failed at `desk`, each with 5/9 steps passed and an HTTP 403 Enterprise exchange; with a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build. The override was removed. The `7336731` deployment passed 9/9 earlier that day ([report](HOSTED-JUDGE-REPORT.md#first-live-hosted-walk-29-nov-2026)); that result is historical. The signed judge APK passed its static checks and completed P4 with the limits below. Its download link and full P5 remain pending. Local emulator and synthetic browser results do not pass P5.
+Status, 29 Nov 2026: the current hosted reader https://marra-aad9c.web.app was redeployed from `951ec43` on 30 Nov 2026; the walks below ran on `71257d4`. Three unallowlisted provided-URL walks failed at `desk`, each with 5/9 steps passed and an HTTP 403 Enterprise exchange; with a temporary, disclosed IP allowlist the unchanged walk passed 9/9 on the same build. The override was removed. The `7336731` deployment passed 9/9 earlier that day ([report](HOSTED-JUDGE-REPORT.md#first-live-hosted-walk-29-nov-2026)); that result is historical. The signed judge APK passed its static checks and completed P4 with the limits below. Full P5 remains pending. Local emulator and synthetic browser results do not pass P5.
 
 Hosting was redeployed from public commit `71257d4` at about 15:45 UTC with anti-framing headers on both origins. The same build exchanged with HTTP 200 in ordinary signed-in desktop Chrome without the allowlist at about 16:05 UTC. The controlled allowlisted pass strongly supports score rejection of headless Chrome as the cause of the earlier failures; it does not establish a real judge's browser score. [Current deployment record](HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026).
 
@@ -16,13 +16,13 @@ Try these three web checks in under two minutes:
 2. Open `/reader/input`, paste `Vezqari transfer NGN 5300 to Qelvorie ref 81374 balance NGN 24000`, choose **Open reading**, then **Review explanation**. This is invented text. Inspect the local marker preview. Cloud explanation stays off: the 29 Nov B2 capture failed its accuracy gate (0/25 correct, 0 leaks).
 3. On a Chrome build and device that support the built-in model, enable **Gemma 4 for Built-in AI** in `chrome://flags`, restart Chrome and open `/teacher`. Download the model if prompted. Under **Read one**, paste `Kopa Bank debit NGN 8400 to Qelvorie balance NGN 24000 end`, choose **Analyze**, and inspect the observed inference source and outbound byte ledger. Private field copy needs no sign-in; sharing a template requires Google sign-in. Then open `/privacy#clear-local-data`, choose **Clear local data** and confirm. The automated walk stays signed out and makes no model request.
 
-Ordinary Chrome without Nano can run the reader, local preview and practice with a working local voice. Teaching requires Nano-capable Chrome with its on-device model ready. A phone without Nano remains a reader; it does not become a cloud teacher. Use canonical routes such as `/teacher`, without a trailing slash.
+Ordinary Chrome without Nano can run the reader, local preview and practice with a working local voice. Teaching requires Nano-capable Chrome with its on-device model ready. A phone without Nano remains a reader; it does not become a cloud teacher for private alerts; only made-up public samples use the cloud model. Use canonical routes such as `/teacher`, without a trailing slash.
 
 ### Hear a real SMS read aloud (two Android phones, about five minutes) (tested 30 Nov 2026 on v0.1.3: an SMS from a second phone, paired as the sender, was read aloud on a locked phone with Wi-Fi and mobile data off)
 
 No account needed.
 
-No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. `[PENDING: single-phone dry run]`
+No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. We have not dry-run this one-phone path.
 
 1. On the reader phone, install the APK and open Marra. In Setup choose **Allow alerts, SMS and speech**, then **Open alert access** and turn Marra on. On Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei or Honor phones, also complete Setup step **5. Keep Marra awake**: tap **Open Marra's app page** and, on Xiaomi, Redmi or Poco, also **Open the autostart list**, then turn on Autostart (or Background autostart) for Marra and set its Battery saver to No restrictions.
 2. In Setup choose **Get the alert library** and wait for a 'Library saved' message.

@@ -2,7 +2,7 @@
 
 Marra reads bank and mobile-money SMS alerts aloud for people who cannot read them.
 
-**Hybrid by data sensitivity, not by connectivity.** Private alert text goes only to the on-device model (`ONLY_ON_DEVICE`), or is refused; reading uses no model; the one cloud-model lane, for value-free blank markers, was built and live-tested and ships off.
+**Hybrid by data sensitivity, not by connectivity.** Private alert text goes only to the on-device model (`ONLY_ON_DEVICE`), or is refused; reading uses no model; made-up public samples use the cloud model (`PREFER_IN_CLOUD`, live on the web desk); the cloud lane for untaught private alerts, blank markers only, was built and live-tested and ships off.
 
 A phone that has Gemini Nano learns the shape of an alert once, on the device, through Firebase AI Logic, from the helper's own messages, and shares only a fixed wording with blanks. A second, separate Google account confirms the same shape blind. After that any phone, including a cheap one with no model, reads matching alerts aloud offline once their sender is bound, with deterministic matching and 0 model calls. The alert text and its values never leave a phone.
 
@@ -41,7 +41,7 @@ No account, password or test credential is needed for practice, private field co
 
 **Hear a real SMS read aloud (two Android phones, about five minutes) (tested 30 Nov 2026 on v0.1.3: an SMS from a second phone, paired as the sender, was read aloud on a locked phone with Wi-Fi and mobile data off).** No account needed.
 
-No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. `[PENDING: single-phone dry run]`
+No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. We have not dry-run this one-phone path.
 
 1. On the reader phone, install the APK and open Marra. In Setup choose **Allow alerts, SMS and speech**, then **Open alert access** and turn Marra on. On Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei or Honor phones, also complete Setup step **5. Keep Marra awake**: tap **Open Marra's app page** and, on Xiaomi, Redmi or Poco, also **Open the autostart list**, then turn on Autostart (or Background autostart) for Marra and set its Battery saver to No restrictions.
 2. In Setup choose **Get the alert library** and wait for a 'Library saved' message.

@@ -56,7 +56,16 @@ Measured on the phones:
 - **Step 5.** The Redmi showed step 5 after step 4 with both buttons and the check line; the targets of both buttons (Marra's app page and the Xiaomi autostart list) opened. The Pixel showed no step 5. Its teaching panel showed the model as available on STABLE.
 - **Locked, offline read.** With Wi-Fi and mobile data off and the Redmi locked, the system restarted Marra in the background, and a real SMS carrying an invented Kopa Bank credit (NGN 9,200.00) from the number paired as Kopa Bank was spoken correctly at 11:01 UTC (money came in, and the amount; no account, balance, reference or counterparty). Two earlier real SMS in a different, non-Kopa wording reached Marra and were correctly not read.
 
-Not measured for 0.1.2: the Restricted setting hint (it needs a fresh browser install on Android 13 or later), the one-phone judge alternative in the README and docs/JUDGE-RUN.md (marked `[PENDING: v0.1.2 dry run]`), offline reboot and production Android App Check.
+Not measured for 0.1.2: the Restricted setting hint (it needs a fresh browser install on Android 13 or later), the one-phone judge alternative in the README and docs/JUDGE-RUN.md (not dry-run), offline reboot and production Android App Check.
+
+## v0.1.3 re-proof, 30 Nov 2026
+
+v0.1.3 (versionCode 4, SHA-256 `fe4100f76e95ebb1d68a0a7be6a6d973e6c4a2f1cc2d8a05ec2ebab1339de68a`, same signer as 0.1.0) was installed over 0.1.2 on the Redmi (22101316UG) on the evening of 30 Nov. The library, the local pairing and the preferences survived the upgrade.
+
+- **Locked, offline read, filmed.** With Wi-Fi and mobile data off and the screen locked, real SMS carrying invented Kopa Bank credits arrived from an owner-household number paired locally as Kopa Bank. Marra spoke on arrival: the paired sender name, that money came in, and the amount in words. No account, balance, reference or counterparty was spoken. The take that opens the demo film is this run (an invented NGN 18,000 credit).
+- **Duplicate and swipe behaviour, as designed.** Sending the identical SMS a second time stayed silent (duplicate suppression). Swiping Marra away in recents on this Xiaomi build stopped the listener until Marra was opened again.
+
+Not measured for 0.1.3: the Pixel, offline reboot and production Android App Check.
 
 ## Status on 25 November 2026
 
