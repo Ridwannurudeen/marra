@@ -16,7 +16,7 @@ vi.mock('firebase/app-check', () => ({
 }));
 vi.mock('firebase/ai', () => ({
   getAI: sdk.getAI, getGenerativeModel: sdk.getGenerativeModel, GoogleAIBackend: class {},
-  InferenceMode: { PREFER_ON_DEVICE: 'prefer_on_device' },
+  InferenceMode: { PREFER_IN_CLOUD: 'prefer_in_cloud' },
   InferenceSource: { ON_DEVICE: 'on_device', IN_CLOUD: 'in_cloud' },
 }));
 
@@ -140,7 +140,7 @@ describe('checked-in public teaching', () => {
     expect(sdk.initializeAppCheck).toHaveBeenCalledWith(app, { provider: expect.objectContaining({ siteKey: config.appCheckSiteKey }), isTokenAutoRefreshEnabled: false });
     expect(sdk.getToken).toHaveBeenCalledWith(appCheck, false);
     for (const [, params] of sdk.getGenerativeModel.mock.calls) {
-      expect(params.mode).toBe('prefer_on_device');
+      expect(params.mode).toBe('prefer_in_cloud');
       expect(params.onDeviceParams.createOptions).toMatchObject(TEXT_OPTIONS);
       expect(params.inCloudParams.model).toBe(UNKNOWN_CLOUD_MODEL);
       expect(params.inCloudParams.generationConfig.responseJsonSchema).toBe(params.onDeviceParams.promptOptions.responseConstraint);
@@ -188,7 +188,7 @@ describe('checked-in public teaching', () => {
     const destroy = vi.fn();
     const adapters: { oldSession?: { destroy(): void } }[] = [];
     sdk.getGenerativeModel.mockImplementation(() => {
-      const adapter = { mode: 'prefer_on_device', oldSession: undefined as { destroy(): void } | undefined,
+      const adapter = { mode: 'prefer_in_cloud', oldSession: undefined as { destroy(): void } | undefined,
         async createSession() { adapter.oldSession = { destroy }; return adapter.oldSession; } };
       adapters.push(adapter);
       return {

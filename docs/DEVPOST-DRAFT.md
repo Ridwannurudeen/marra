@@ -4,6 +4,12 @@ Platforms: **Android** and **Web (Chrome)**.
 
 **Marra is hybrid by data sensitivity.** One phone learns an alert's shape with Gemini Nano on the device, a second account confirms the same shape, and any phone with no model reads matching alerts aloud.
 
+## Try it in one minute
+
+Open Teach (https://marra-aad9c.web.app/teacher), and under **Teach from a public sample** choose **Zunvella credit alerts** in **Public sample set**. Press **Teach this sample**, wait for **Public sample draft**, then expand **What the cloud received**. No account, no flags, no APK. Firebase AI Logic runs these invented public samples with `PREFER_IN_CLOUD`, so the page says **Public sample sent to the cloud model** on any computer, with or without Gemini Nano; Nano is used only if the cloud cannot be reached. Private SMS teaching stays on the device (`ONLY_ON_DEVICE`), and everyday reading needs no model at all.
+
+This public-sample lane is not the old "cloud fallback for untaught alerts" experiment (B2). That one sent blank markers of an untaught private alert to a cloud model to guess its kind, scored 0 of 25, and stays off. The public-sample lane sends only made-up sample text that is already public. Limits: the bank and every alert are invented; sharing the draft needs a second account, and two accounts are not two independent users; a paired sender is a local choice on one phone, not proof of payment.
+
 Release line (edit this one line if the release changes): the signed Android release is the latest on GitHub, [github.com/Ridwannurudeen/marra/releases/latest](https://github.com/Ridwannurudeen/marra/releases/latest); the build documented below is v0.1.3 (SHA-256 `fe4100f76e95ebb1d68a0a7be6a6d973e6c4a2f1cc2d8a05ec2ebab1339de68a`).
 
 ## The four criteria, one demonstrated fact each
@@ -41,11 +47,12 @@ Money alerts only today. The teach-once mechanism is not bank-specific; each new
 
 - **A private alert:** `ONLY_ON_DEVICE`. Marra checks the model's status before creating a model and checks the source the SDK reports on every call. An answer that did not come from the device is thrown away. Where there is no on-device model, Marra refuses. It never falls back to the cloud with a message.
 - **A request with blank markers only:** `PREFER_ON_DEVICE` with a cloud fallback. Built, measured live (0 of 25, 0 leaked name or number tokens) and shipped off.
+- **A public sample (web desk):** `PREFER_IN_CLOUD` with `gemini-3.5-flash-lite` as the cloud model, for invented public samples only. This is the working lane in Try it in one minute, and it is not the disabled untaught-alert experiment above.
 - **Reading an alert:** no model.
 
 All model inference goes through Firebase AI Logic: `firebase-ai` with `firebase-ai-ondevice` on Android (Firebase BoM 35.2.0, on-device 16.0.0-beta08), and the Firebase JS SDK 13.4.0 with Chrome's built-in model on the web. Each job has its own model instance and its own inference mode.
 
-So the capable phone runs the model once, and the cheap phone never needs one. What travels between them through Firebase is a wording with blanks, confirmed by two accounts. In the submitted apps no alert is ever sent to a cloud model.
+So the capable phone runs the model once, and the cheap phone never needs one. What travels between them through Firebase is a wording with blanks, confirmed by two accounts. No private alert is ever sent to a cloud model; the only cloud model calls are the public-sample teaching lane in the web desk (made-up samples) and the build-time voice tool.
 
 **Privacy of the web reader, plainly:** the web reader's content security policy now also allows `firebasevertexai.googleapis.com`, so the cloud lane can reach Firebase AI Logic; private alerts stay protected by the code check that the mode is `ONLY_ON_DEVICE` and that the reply came from the device, not by the browser policy.
 
@@ -57,6 +64,7 @@ So the capable phone runs the model once, and the cheap phone never needs one. W
 | Propose a reading (kind token; model and code must agree) | Android | `ONLY_ON_DEVICE`, two fresh sessions that must agree | The value-free public template and its locked typing | Gate passed on the Pixel, 29 Nov 2026 (receipt `B18A95AB…9D6B`); model manifest seeded |
 | Read a confirmed alert aloud | Android, web | No model | Nothing | On |
 | Explain an unknown alert | Android, web | `PREFER_ON_DEVICE`; cloud model `gemini-3.5-flash-lite` when no Nano | Blank markers only, after spoken consent | Off, as a measured result: 0/25 live, 0 leaked name or number tokens. A blanks-only request cannot carry the kind (at most 21/25 for any answer rule, 17/25 for a constant answer) |
+| Teach a public sample (web desk) | Web | `PREFER_IN_CLOUD`; cloud model `gemini-3.5-flash-lite`, Nano only if the cloud is unreachable | Made-up public sample alerts only | On. Shown under "What the cloud received" |
 | Generate public voice review audio | Separate build-time tool | Cloud Firebase AI Logic, audio output | Fixed synthetic phrases and amounts, never reader alerts | Successful live WAV call recorded; human pronunciation review remains required |
 
 The hybrid split is the product. The expensive, private work (learning a shape from real alerts) needs Nano and never leaves the phone. The everyday work (hearing an alert) needs no model, so a phone with no AI can be served by the work of a phone that has it.
@@ -101,7 +109,7 @@ The hybrid split is the product. The expensive, private work (learning a shape f
 
 No account, password or test credential is needed. All alert data is invented.
 
-1. **Web, any Chrome:** open https://marra-aad9c.web.app, choose the offline practice alert and listen. To try on-device teaching in the web desk, use a Chrome build and device that support the built-in model, and turn on "Gemma 4 for Built-in AI" in `chrome://flags`. Automated headless walks were refused by App Check (HTTP 403) and passed only with a temporary, disclosed IP allowlist since removed; ordinary desktop Chrome passed without it ([hosted report](https://github.com/Ridwannurudeen/marra/blob/main/docs/HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026)).
+1. **Web, any Chrome:** start with Try it in one minute above. Then open https://marra-aad9c.web.app, choose the offline practice alert and listen. To try on-device teaching in the web desk, use a Chrome build and device that support the built-in model, and turn on "Gemma 4 for Built-in AI" in `chrome://flags`. Automated headless walks were refused by App Check (HTTP 403) and passed only with a temporary, disclosed IP allowlist since removed; ordinary desktop Chrome passed without it ([hosted report](https://github.com/Ridwannurudeen/marra/blob/main/docs/HOSTED-JUDGE-REPORT.md#allowlisted-walk-29-nov-2026)).
 2. **Android:** download the signed `sideloadRelease` APK from the [latest GitHub release](https://github.com/Ridwannurudeen/marra/releases/latest) and install it outside Play. It is a sideload build because Google Play restricts `RECEIVE_SMS`, and a real SMS keeps its originating address. In Setup, use **Allow alerts, SMS and speech** and **Open alert access**; notification access must be on. On a fresh install Marra speaks on arrival, including while locked. Open Practice to hear the practice alert. On many brands (Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei, Honor) follow Setup step 5, Keep Marra awake. Teaching needs a phone where Gemini Nano reports available, and a Google sign-in. Version line (edit if needed): v0.1.2, SHA-256 `c11420e8743a844681e16286f2d2b2ba94bc7c2c50e3d44519cdc288a975ec6a`.
 3. **Switched off on purpose:** the cloud "explain an unknown alert" step (0/25 live). An unknown alert shows only its local marker preview.
 

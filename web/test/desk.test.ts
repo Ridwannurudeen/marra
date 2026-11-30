@@ -101,7 +101,7 @@ it.each(['available', 'unavailable', 'error'])('offers public samples when priva
   await showDesk(new DeskElement() as unknown as HTMLElement);
   const section = node('#main').innerHTML.match(/<section id="public-teacher"[\s\S]*?<\/section>/)?.[0];
   expect(section).toContain(ui.publicTeacherTitle);
-  expect(section).toContain('PREFER_ON_DEVICE');
+  expect(section).toContain('PREFER_IN_CLOUD');
   expect(section).toContain('<select id="public-sample-set">');
   expect(section).not.toContain('<textarea');
   if (availability === 'unavailable') {

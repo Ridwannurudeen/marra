@@ -92,7 +92,7 @@ function createPublicSessionFactory(config: PublicTeacherConfig, record: (call: 
             pinned._apiSettings.getAppCheckToken = readAttestation;
             const adapter = pinned.chromeAdapter;
             if (adapter) {
-              if (adapter.mode !== InferenceMode.PREFER_ON_DEVICE || typeof adapter.createSession !== 'function') throw new Error('Unsupported native adapter');
+              if (adapter.mode !== InferenceMode[inferenceJobs.teachPublic.mode] || typeof adapter.createSession !== 'function') throw new Error('Unsupported native adapter');
               const createSession = adapter.createSession.bind(adapter);
               adapter.createSession = async () => {
                 checkActive();
