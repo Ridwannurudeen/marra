@@ -51,7 +51,7 @@ Money alerts only today. The teach-once mechanism is not bank-specific; each new
 
 - **A private alert:** `ONLY_ON_DEVICE`. Marra checks the model's status before creating a model and checks the source the SDK reports on every call. An answer that did not come from the device is thrown away. Where there is no on-device model, Marra refuses. It never falls back to the cloud with a message.
 - **A request with blank markers only:** `PREFER_ON_DEVICE` with a cloud fallback. Built, measured live (0 of 25, 0 leaked name or number tokens) and shipped off.
-- **A public sample (web desk):** `PREFER_IN_CLOUD` with `gemini-3.5-flash-lite` as the cloud model, for invented public samples only. This is the working lane in Try it in one minute, and it is not the disabled untaught-alert experiment above.
+- **A public sample (web desk):** `PREFER_IN_CLOUD` with `gemini-3.5-flash-lite` as the cloud model, for invented public samples only. This is the working lane in Try it in one minute, and it is not the disabled untaught-alert experiment above. Live receipt, 30 Nov 2026, 21:21 to 21:26 UTC, desktop Chrome with Gemini Nano available, hosted build `51fead2`: 6 of 6 runs (3 credit, 3 debit) produced a draft, and all 45 calls reported the cloud source. Each set gave the same template hash every time (credit `EF3C2B39…CC7A`, debit `126EA162…13FC`). The copied-value veto rejected 3 of 9 cloud answers, and the retry recovered each one.
 - **Reading an alert:** no model.
 
 All model inference goes through Firebase AI Logic: `firebase-ai` with `firebase-ai-ondevice` on Android (Firebase BoM 35.2.0, on-device 16.0.0-beta08), and the Firebase JS SDK 13.4.0 with Chrome's built-in model on the web. Each job has its own model instance and its own inference mode.
@@ -151,6 +151,7 @@ Source: https://github.com/Ridwannurudeen/marra. The full walk is in the [judge 
 - Lift field-copy accuracy on unseen alerts, starting with the on-device error that cost most blind-test misses.
 - Use the cloud model as a second check on templates two accounts have already revealed, measured on a sealed set before it is trusted.
 - Accept mixed-case and spaced sender IDs, so more real banks' senders can be bound publicly.
+- Give the cloud half real input that breaks no privacy rule: a template that Nano taught on the phone from the helper's own SMS, and that a second account confirmed, holds no private values. The cloud model would turn its confirmed reading into spoken phrases in Hausa, Yoruba and Pidgin, cached for every phone, with a pass line set before measuring and a native speaker's review. Today speech is English only.
 - Spoken French after a native speaker's review.
 - Field trials with a partner who works with people who cannot read their alerts.
 
