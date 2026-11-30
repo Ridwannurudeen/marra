@@ -147,9 +147,17 @@ export function createPublicTeacher(config: PublicTeacherConfig, onCall?: (call:
         () => calls.some(call => call.inferenceSource === 'in_cloud') ? 'in_cloud' : 'on_device');
       const samples = set.samples.map(sample => sample.text);
       const existingHash = await skeletonHash(buildStructure(samples, [set.bankName]).anchors);
-      const result = await service.preparePublic({ samples, source: { kind: 'paste' },
-        verifiedSenderNames: [set.bankName], remoteBlocked: false, existingHash }, signal);
-      return { ...result, calls: Object.freeze([...calls]) };
+      // The cloud model sometimes copies a public label such as "credit alert" into other. The copied-value veto
+      // rejects that whole draft, so ask for a fresh one, at most twice more; every call of every draft stays recorded.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const result = await service.preparePublic({ samples, source: { kind: 'paste' },
+            verifiedSenderNames: [set.bankName], remoteBlocked: false, existingHash }, signal);
+          return { ...result, calls: Object.freeze([...calls]) };
+        } catch (error) {
+          if (!(error instanceof TeacherError) || error.reason !== 'response' || attempt === 2) throw error;
+        }
+      }
     },
   };
 }

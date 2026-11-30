@@ -40,6 +40,14 @@ function answer(prompt: string) {
   return { response: { inferenceSource: source, text: () => JSON.stringify(value) } };
 }
 
+function labelled(prompt: string) {
+  const reply = answer(prompt);
+  if (!prompt.startsWith('Extract') || !prompt.includes('ZVQ-164')) return reply;
+  const value = JSON.parse(reply.response.text()) as { fields: { other: string[] | null } };
+  value.fields.other = ['credit alert'];
+  return { response: { inferenceSource: source, text: () => JSON.stringify(value) } };
+}
+
 beforeEach(() => {
   source = 'on_device';
   sdk.initializeApp.mockReturnValue(app);
@@ -121,6 +129,33 @@ describe('checked-in public teaching', () => {
       source: 'public-library', sampleSetId: 'zunvella-credit', inferenceSource: origin, onDeviceAudit: false,
       hash: contribution.prepared.hash, anchors: contribution.prepared.anchors,
     }));
+  });
+
+  it('asks for a fresh draft when the cloud copies the public "credit alert" label into other, recording every call', async () => {
+    source = 'in_cloud';
+    let asked = 0;
+    sdk.generateContent.mockImplementation(async (prompt: string) => asked++ < 5 ? labelled(prompt) : answer(prompt));
+    const calls: PublicTeachingCall[] = [];
+    const client = {
+      inspectContribution: vi.fn(async () => ({ parent: null, teacher: null })),
+      commitTemplate: vi.fn(async () => ({ parent: null, teacher: null })),
+      castTypeVote: vi.fn(async () => ({ parent: null, teacher: null })),
+    };
+    const contribution = await preparePublicLibraryContribution(client, createPublicTeacher(config, call => calls.push(call)), 'zunvella-credit');
+    expect(contribution.inferenceSource).toBe('in_cloud');
+    expect(contribution.prepared.typing.slots).toEqual(['reference', 'amount', 'counterparty', 'balance']);
+    expect(calls).toHaveLength(10);
+    expect(calls.map(call => call.inferenceSource)).toEqual(Array(10).fill('in_cloud'));
+    expect(calls.map(call => call.prompt)).toEqual(sdk.generateContent.mock.calls.map(([prompt]) => prompt));
+    expect(calls.slice(5).map(call => call.prompt)).toEqual(calls.slice(0, 5).map(call => call.prompt));
+  });
+
+  it('stops after three drafts and reports the ENGINE copied-value veto', async () => {
+    sdk.generateContent.mockImplementation(async (prompt: string) => labelled(prompt));
+    const calls: PublicTeachingCall[] = [];
+    await expect(createPublicTeacher(config, call => calls.push(call)).prepare('zunvella-credit'))
+      .rejects.toMatchObject({ reason: 'response', stage: 'ENGINE', validationCheck: 'copied-value' });
+    expect(calls).toHaveLength(15);
   });
 
   it.each([
