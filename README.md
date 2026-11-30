@@ -2,15 +2,15 @@
 
 Marra reads bank and mobile-money SMS alerts aloud for people who cannot read them.
 
-**Hybrid by data sensitivity, not by connectivity.** Private alert text goes only to the on-device model (`ONLY_ON_DEVICE`), or is refused; reading uses no model; made-up public samples use the cloud model (`PREFER_IN_CLOUD`, live on the web desk); the cloud lane for untaught private alerts, blank markers only, was built and live-tested and ships off.
+**Hybrid as a routing policy you can inspect.** Marra enforces where each kind of data may go. Private alert text goes only to Gemini Nano on the device (`ONLY_ON_DEVICE`), or the request is refused. Shared structure, a wording with blanks and its hash, goes to Firebase in the cloud, and made-up public samples go to the cloud model (`PREFER_IN_CLOUD`). Reading needs no model at all. Every outbound request is shown before it leaves, byte for byte (**What leaves this phone**, **What the cloud received**), so the routing is something you can check, not a promise.
+
+The reader is deterministic code with 0 model calls, which is why a cheap Redmi with no AI reads alerts aloud offline. The Pixel teaches once; it is not the point.
 
 A phone that has Gemini Nano learns the shape of an alert once, on the device, through Firebase AI Logic, from the helper's own messages, and shares only a fixed wording with blanks. A second, separate Google account confirms the same shape blind. After that any phone, including a cheap one with no model, reads matching alerts aloud offline once their sender is bound, with deterministic matching and 0 model calls. The alert text and its values never leave a phone.
 
 Money alerts only today. The teach-once mechanism is not bank-specific; each new kind needs its own phrases and device gate. Health messages are refused by design; the plan is a private, unshared, tap-to-hear lane. To hear an alert the reader does nothing; a helper sets the phone up once.
 
 **What is demonstrated.** Teaching on a Pixel (5 of 6 alert sets in the release gate run, all 33 calls reported `ON_DEVICE`). A two-account, hash-first confirmation enforced by Firestore Rules. A real SMS read aloud on a locked phone with Wi-Fi and mobile data off and no model, observed by the owner.
-
-**Limits.** The public library holds shapes for invented banks only, and all alert data in this repository, the tests and the film is invented (for example Kopa Bank, Vezqari, Qelvorie). A real bank's sender is not shown; the real-SMS chain used the owner's own second phone, paired by hand, and two owner-held Google accounts on one Pixel, not two independent people. The cloud "explain an unknown alert" step is built but stays off: its live test leaked nothing (0 name, 0 number tokens) yet classified 0 of 25 correctly. A blanks-only request often cannot carry the kind (see [the measured cause](#hybrid-ledger-what-works-without-each-half)). Field copy missed the 90% bar on the blind set (English 81.1%, French 80.5%), so it is claimed for neither language. Spoken output is English only. After a restart, Marra reads alerts offline once the phone has been unlocked once; before that first unlock Android does not let it run (30 Nov, [record](android/DEVICE-GATES.md#v011-re-proof-30-nov-2026)). Not verified: production Android App Check and native pronunciation review. App Check enforcement is off.
 
 Entry for Google's #BuildHybridAI hackathon. Firebase cloud services (Firestore, Auth, App Check, Remote Config) share confirmed templates; the cloud model calls are the public-sample teaching lane in the web desk (made-up public samples only) and a separate build-time voice tool. Licence: [Apache-2.0](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md). [Privacy policy](web/public/privacy-policy.html).
 
@@ -96,6 +96,10 @@ In one line each: **with no Nano**, a phone still reads every confirmed alert an
 
 - **Spoken output is English only.** The reader speaks English phrases, and in English it says amounts as words (`SPEAK_AMOUNT_WORDS = true` on Android and web). The owner heard an English amount on the Redmi in the 29 Nov offline real-SMS chain; native pronunciation review remains unverified.
 - **French scope.** French alerts are taught and matched on the device, and the interface has French text. Spoken French awaits native review: non-English speech needs a reviewed phrasebook from the library, and none has been published, because unreviewed spoken amounts could tell someone the wrong figure. The new French interface text also still needs a native speaker's review.
+
+## Limits
+
+The public library holds shapes for invented banks only, and all alert data in this repository, the tests and the film is invented (for example Kopa Bank, Vezqari, Qelvorie). A real bank's sender is not shown; the real-SMS chain used the owner's own second phone, paired by hand, and two owner-held Google accounts on one Pixel, not two independent people. The cloud "explain an unknown alert" step is built but stays off: its live test leaked nothing (0 name, 0 number tokens) yet classified 0 of 25 correctly. A blanks-only request often cannot carry the kind (see [the measured cause](#hybrid-ledger-what-works-without-each-half)). Field copy missed the 90% bar on the blind set (English 81.1%, French 80.5%), so it is claimed for neither language. Spoken output is English only. After a restart, Marra reads alerts offline once the phone has been unlocked once; before that first unlock Android does not let it run (30 Nov, [record](android/DEVICE-GATES.md#v011-re-proof-30-nov-2026)). Not verified: production Android App Check and native pronunciation review. App Check enforcement is off. We set our pass lines before measuring and report the misses here.
 
 ## Measured results
 

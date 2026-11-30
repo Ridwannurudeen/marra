@@ -2,7 +2,11 @@
 
 Platforms: **Android** and **Web (Chrome)**.
 
-**Marra is hybrid by data sensitivity.** One phone learns an alert's shape with Gemini Nano on the device, a second account confirms the same shape, and any phone with no model reads matching alerts aloud.
+**Hybrid as a routing policy you can inspect.** Marra enforces where each kind of data may go. Private alert text goes only to Gemini Nano on the device (`ONLY_ON_DEVICE`), or the request is refused. Shared structure, a wording with blanks and its hash, goes to Firebase in the cloud, and made-up public samples go to the cloud model (`PREFER_IN_CLOUD`). Reading needs no model at all. Every outbound request is shown before it leaves, byte for byte (**What leaves this phone**, **What the cloud received**), so the routing is something you can check, not a promise.
+
+**For judges, three things:** the hosted desk (https://marra-aad9c.web.app/teacher, one minute, below), the demo film (`[PENDING: film link]`), and this: The reader is deterministic code with 0 model calls, which is why a cheap Redmi with no AI reads alerts aloud offline. The Pixel teaches once; it is not the point.
+
+Switched off, and why: the cloud step that would guess an untaught private alert from blank markers leaked nothing but scored 0 of 25, so it ships off. Field copy missed our own 90% bar on a sealed set, so we claim it for neither language.
 
 ## Try it in one minute
 
