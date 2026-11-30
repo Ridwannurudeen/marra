@@ -1,15 +1,23 @@
 package xyz.marra.android
 
 import android.app.Application
+import android.content.ComponentName
+import android.content.ContextWrapper
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
+import android.provider.Settings
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
@@ -26,6 +34,8 @@ import xyz.marra.device.classifyIntake
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -35,6 +45,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowBuild
 import xyz.marra.ai.InferenceOrigin
 import xyz.marra.ai.ModelRelease
 import xyz.marra.ai.ModelAvailability
@@ -92,6 +103,181 @@ class HelperScreenTest {
 
     @Test fun unapprovedPreviewReleaseShowsSwitchedOffInsteadOfAnAction() { render(ModelRelease.PREVIEW) }
 
+    @Test fun releaseVersionAndFooterIdentify012() {
+        assertEquals(3, BuildConfig.VERSION_CODE)
+        assertEquals("0.1.2", BuildConfig.VERSION_NAME)
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText(if (BuildConfig.USE_EMULATORS) "Firebase emulators · demo-marra-android"
+            else "Marra 0.1.2").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun xiaomiKeepAwakeFollowsPracticeWithoutPushingPracticeOffscreen() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        ShadowBuild.setBrand("POCO")
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText("Try a practice alert").assertIsDisplayed()
+        compose.onNodeWithText("5. Keep Marra awake").assertExists()
+        assertTrue("Keep awake must follow practice",
+            compose.onNodeWithText("5. Keep Marra awake").getUnclippedBoundsInRoot().top >
+                compose.onNodeWithText("Try a practice alert").getUnclippedBoundsInRoot().top)
+        compose.onNodeWithText("This phone stops closed apps. Turn on Autostart (or Background autostart) for Marra, then set Battery saver to No restrictions.").assertExists()
+        compose.onNodeWithText("Check: close Marra, lock this phone, text it from another phone. Marra should speak.").assertExists()
+        compose.onNodeWithText("Open Marra's app page").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        val opened = requireNotNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, opened.action)
+        assertEquals("package:${RuntimeEnvironment.getApplication().packageName}", opened.dataString)
+    }
+
+    @Test fun blockedXiaomiAutostartFallsBackToMarrasAppPage() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        val attempts = mutableListOf<Intent>()
+        compose.setContent {
+            val context = LocalContext.current
+            val guarded = object : ContextWrapper(context) {
+                override fun startActivity(intent: Intent) {
+                    attempts += intent
+                    if (intent.component?.packageName == "com.miui.securitycenter") throw SecurityException("Autostart access denied")
+                }
+            }
+            CompositionLocalProvider(LocalContext provides guarded) { MarraTheme {
+                HelperScreen(AppState(), ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                    onQr = {}, onPermissions = {}, onNotificationAccess = {}, onFixListener = {}, onSignIn = {}, graph = graph)
+            } }
+        }
+        compose.onNodeWithText("Open the autostart list").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(2, attempts.size)
+            assertEquals("com.miui.securitycenter", attempts.first().component?.packageName)
+            assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, attempts.last().action)
+            assertEquals("package:${RuntimeEnvironment.getApplication().packageName}", attempts.last().dataString)
+        }
+    }
+
+    @Test fun xiaomiAutostartOpensItsExplicitActivity() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText("Open the autostart list").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        val opened = requireNotNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+        assertEquals(ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"), opened.component)
+    }
+
+    @Test fun missingXiaomiAutostartFallsBackToMarrasAppPage() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        val app = RuntimeEnvironment.getApplication()
+        val settings = ComponentName("android", "android.test.AppDetails")
+        shadowOf(app.packageManager).addActivityIfNotPresent(settings)
+        shadowOf(app.packageManager).addIntentFilterForActivity(settings,
+            IntentFilter(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+                addDataScheme("package")
+            })
+        shadowOf(app).checkActivities(true)
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText("Open the autostart list").performScrollTo().performClick()
+        val opened = requireNotNull(shadowOf(app).nextStartedActivity)
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, opened.action)
+        assertEquals("package:${app.packageName}", opened.dataString)
+    }
+
+    @Test fun missingXiaomiAutostartAndAppPageShowManualSettingsInstructions() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        val app = RuntimeEnvironment.getApplication()
+        assertNull(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${app.packageName}")).resolveActivity(app.packageManager))
+        shadowOf(app).checkActivities(true)
+        compose.setContent {
+            val state by graph.state.collectAsStateWithLifecycle()
+            MarraTheme {
+                HelperScreen(state, ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                    onQr = {}, onPermissions = {}, onNotificationAccess = {}, onFixListener = {}, onSignIn = {}, graph = graph)
+            }
+        }
+        compose.waitUntil(5_000) { compose.runOnIdle { graph.state.value.restored && !graph.state.value.busy } }
+        for (button in listOf("Open Marra's app page", "Open the autostart list")) {
+            compose.runOnIdle { graph.message("") }
+            compose.onNodeWithText("Open Settings, then Apps, then Marra.").assertDoesNotExist()
+            compose.onNodeWithText(button).performScrollTo().performClick()
+            compose.onNodeWithText("Open Settings, then Apps, then Marra.").performScrollTo().assertIsDisplayed()
+            compose.runOnIdle {
+                assertEquals("Open Settings, then Apps, then Marra.", graph.state.value.status)
+                assertNull(shadowOf(app).nextStartedActivity)
+            }
+        }
+    }
+
+    @Test fun blockedXiaomiAutostartAndAppPageShowManualSettingsInstructions() {
+        ShadowBuild.setManufacturer("Xiaomi")
+        compose.setContent {
+            val state by graph.state.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+            val guarded = object : ContextWrapper(context) {
+                override fun startActivity(intent: Intent) { throw SecurityException("Settings access denied") }
+            }
+            CompositionLocalProvider(LocalContext provides guarded) { MarraTheme {
+                HelperScreen(state, ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                    onQr = {}, onPermissions = {}, onNotificationAccess = {}, onFixListener = {}, onSignIn = {}, graph = graph)
+            } }
+        }
+        compose.waitUntil(5_000) { compose.runOnIdle { graph.state.value.restored && !graph.state.value.busy } }
+        for (button in listOf("Open Marra's app page", "Open the autostart list")) {
+            compose.runOnIdle { graph.message("") }
+            compose.onNodeWithText("Open Settings, then Apps, then Marra.").assertDoesNotExist()
+            compose.onNodeWithText(button).performScrollTo().performClick()
+            compose.onNodeWithText("Open Settings, then Apps, then Marra.").performScrollTo().assertIsDisplayed()
+            compose.runOnIdle { assertEquals("Open Settings, then Apps, then Marra.", graph.state.value.status) }
+        }
+    }
+
+    @Test fun tecnoShowsGeneralBatteryGuidanceWithoutXiaomiAutostart() {
+        ShadowBuild.setManufacturer("TECNO MOBILE LIMITED")
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText("5. Keep Marra awake").assertExists()
+        compose.onNodeWithText("Allow Marra to start by itself and remove its battery limits.").assertExists()
+        compose.onNodeWithText("Open the autostart list").assertDoesNotExist()
+    }
+
+    @Test fun googleDoesNotShowKeepAwakeGuidance() {
+        ShadowBuild.setManufacturer("Google")
+        ShadowBuild.setBrand("google")
+        renderReading(AppState(), expandTeaching = false)
+        compose.onNodeWithText("5. Keep Marra awake").assertDoesNotExist()
+        compose.onNodeWithText("Open Marra's app page").assertDoesNotExist()
+        compose.onNodeWithText("Open the autostart list").assertDoesNotExist()
+    }
+
+    @Test fun restrictedSettingsGuidanceWaitsForSettingsOrAnAlertAccessAttempt() {
+        val settingsRequired = mutableStateOf(false)
+        var accessAttempts = 0
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { MarraTheme {
+            HelperScreen(AppState(), ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                onQr = {}, onPermissions = {}, onNotificationAccess = { accessAttempts++ }, onFixListener = {},
+                onSignIn = {}, graph = graph, permissionSettingsRequired = settingsRequired.value)
+        } }
+        val guidance = "If Android says Restricted setting: on Marra's app page, tap the three dots, then Allow restricted settings."
+        compose.onNodeWithText(guidance).assertDoesNotExist()
+        compose.onNodeWithText("Open alert access").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, accessAttempts) }
+        compose.onAllNodesWithText(guidance).assertCountEquals(if (BuildConfig.FLAVOR == "sideload") 1 else 0)
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onAllNodesWithText(guidance).assertCountEquals(if (BuildConfig.FLAVOR == "sideload") 1 else 0)
+        compose.runOnIdle { settingsRequired.value = true }
+        compose.onAllNodesWithText(guidance).assertCountEquals(if (BuildConfig.FLAVOR == "sideload") 2 else 0)
+        compose.runOnIdle { settingsRequired.value = false }
+        compose.onAllNodesWithText(guidance).assertCountEquals(if (BuildConfig.FLAVOR == "sideload") 1 else 0)
+    }
+
+    @Test @Config(sdk = [28]) fun olderAndroidNeverShowsRestrictedSettingsGuidance() {
+        compose.setContent { MarraTheme {
+            HelperScreen(AppState(), ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                onQr = {}, onPermissions = {}, onNotificationAccess = {}, onFixListener = {}, onSignIn = {},
+                graph = graph, permissionSettingsRequired = true)
+        } }
+        val guidance = "If Android says Restricted setting: on Marra's app page, tap the three dots, then Allow restricted settings."
+        compose.onNodeWithText(guidance).assertDoesNotExist()
+        compose.onNodeWithText("Open alert access").performScrollTo().performClick()
+        compose.onNodeWithText(guidance).assertDoesNotExist()
+    }
+
     @Test fun releasedReadingCanBeLoadedBeforeItIsInTheInstalledLibrary() {
         compose.setContent {
             MarraTheme {
@@ -123,10 +309,10 @@ class HelperScreenTest {
         library = obj("templates" to listOf(obj("hash" to ReadingLaneFixture.hash, "readings" to readings))),
     )
 
-    @Test fun setupPresentsTheFourStepsThenSenderSpeechVoiceTeachingAndFooterInOrder() {
+    @Test fun setupPresentsNewSenderThenFourStepsSpeechVoiceTeachingAndFooterInOrder() {
         renderReading(newSenderState(), expandTeaching = false)
-        val headings = listOf("1. Let Marra speak and show alerts", "2. Let Marra hear alerts on this phone",
-            "3. Get the alert library", "4. Try a practice alert", "New sender", "When should Marra speak?",
+        val headings = listOf("Set up this phone", "New sender", "1. Let Marra speak and show alerts", "2. Let Marra hear alerts on this phone",
+            "3. Get the alert library", "4. Try a practice alert", "When should Marra speak?",
             "Voice: Ready", "Teach a new alert (needs a phone with Gemini Nano)", "Privacy policy", "Clear local data")
         val matcher = headings.map { hasText(it) }.reduce { first, next -> first or next }
         val actual = compose.onAllNodes(matcher).fetchSemanticsNodes().map { it.config[SemanticsProperties.Text].single().text }
@@ -170,6 +356,7 @@ class HelperScreenTest {
     @Test fun newSenderPreselectsTheOnlyReadingAndRequiresANameWithoutRenderingThePhoneNumber() {
         renderReading(newSenderState(), expandTeaching = false)
         compose.onNodeWithText("New sender").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Banks rarely text from ordinary phone numbers. Pair a number only if you know whose it is.").assertExists()
         compose.onNodeWithText("Debit").assertExists()
         compose.onAllNodes(hasSetTextAction()).assertCountEquals(1)
         compose.onNodeWithText("Pair on this phone").assertIsNotEnabled()
@@ -368,6 +555,22 @@ class HelperScreenTest {
         compose.onNodeWithText("Sign in with Google").performScrollTo().assertIsEnabled()
         compose.onNodeWithText("Google account connected").assertDoesNotExist()
         compose.onNodeWithText("Switch account").assertDoesNotExist()
+    }
+
+    @Test fun unavailableModelExplainsThatReadingStillWorksWithoutCloudTeaching() {
+        val state = mutableStateOf(AppState(availability = ModelAvailability.UNAVAILABLE, status = "Model STABLE: UNAVAILABLE"))
+        compose.setContent { MarraTheme {
+            HelperScreen(state.value, ModelRelease.STABLE, false, onRelease = {}, onBack = {}, onPrivacy = {},
+                onQr = {}, onPermissions = {}, onNotificationAccess = {}, onFixListener = {}, onSignIn = {}, graph = graph)
+        } }
+        val explanation = "This phone has no usable on-device model. Marra will not send alerts to a cloud model. This phone can still read alerts."
+        compose.onNodeWithText(explanation).assertDoesNotExist()
+        compose.onNodeWithText("Teach a new alert (needs a phone with Gemini Nano)").performScrollTo().performClick()
+        compose.onNodeWithText(explanation).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Model STABLE: UNAVAILABLE").assertExists()
+        compose.onNodeWithText("Download model").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(availability = ModelAvailability.AVAILABLE) }
+        compose.onNodeWithText(explanation).assertDoesNotExist()
     }
 
     @Test fun connectedSetupOffersAccountSwitchWithoutAnEmail() {

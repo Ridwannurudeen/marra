@@ -87,11 +87,11 @@ test('the first step explains the app with safe download and source navigations'
   const download = page.getByRole('link', { name: 'Download for Android', exact: true });
   const release = page.getByRole('link', { name: 'Release details and checksum', exact: true });
   const source = page.getByRole('link', { name: 'Source code', exact: true });
-  await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.1/marra-v0.1.1-sideload.apk');
+  await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.2/marra-v0.1.2-sideload.apk');
   expect(await download.getAttribute('target')).toBeNull();
   await expect(download).toHaveAttribute('aria-describedby', 'android-note');
   await expect(page.locator('#android-note')).toHaveText('Android 8 or newer. Install outside the Play Store.');
-  await expect(release).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.1');
+  await expect(release).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.2');
   await expect(source).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra');
   for (const link of [release, source]) await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(page.getByRole('heading', { name: 'Get the Android app', level: 2 })).toBeVisible();

@@ -65,6 +65,16 @@ internal fun consumeSharedText(intent: Intent, restored: Boolean = false): Strin
     return text
 }
 
+internal fun keepAwakeMaker(manufacturer: String, brand: String): String? {
+    val maker = "${manufacturer.lowercase()} ${brand.lowercase()}"
+    return when {
+        listOf("xiaomi", "redmi", "poco").any { maker.contains(it) } -> "xiaomi"
+        listOf("tecno", "infinix", "itel", "oppo", "realme", "oneplus", "vivo", "iqoo", "huawei", "honor")
+            .any { maker.contains(it) } -> "other"
+        else -> null
+    }
+}
+
 internal fun Activity.setReaderShowWhenLocked(show: Boolean) {
     if (Build.VERSION.SDK_INT >= 27) setShowWhenLocked(show)
     else if (show) window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
@@ -212,6 +222,9 @@ internal fun HelperScreen(
             (BuildConfig.FLAVOR == "production" || context.checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED)
     }
     val notificationAccess = remember(lifecycleState, listenerConnected) { ListenerConnection.accessGranted(context) }
+    var alertAccessAttempted by rememberSaveable { mutableStateOf(false) }
+    val restrictedSettingsGuidance = if (BuildConfig.FLAVOR == "sideload" && Build.VERSION.SDK_INT >= 33)
+        "If Android says Restricted setting: on Marra's app page, tap the three dots, then Allow restricted settings." else null
     var existingHash by remember { mutableStateOf("") }
     var readingHash by remember { mutableStateOf("") }
     var pasted by remember { mutableStateOf("") }
@@ -233,16 +246,35 @@ internal fun HelperScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back to reader") }
         Text("Set up this phone", style = MaterialTheme.typography.headlineLarge)
+        if (localSource && !state.practice && state.result?.status == "unknown" && newReading != null && !pairedHere) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("New sender", style = MaterialTheme.typography.titleLarge)
+                    Text("Banks rarely text from ordinary phone numbers. Pair a number only if you know whose it is.")
+                    Text(newReading.second.obj("payload").str("kind").replace('_', ' ').replaceFirstChar(Char::uppercase))
+                    Text("Type the bank's name, for example Kopa Bank, so Marra can read this sender's alerts aloud.")
+                    OutlinedTextField(senderName, { senderName = it }, label = { Text("Name checked by helper") }, modifier = Modifier.fillMaxWidth())
+                    Button(onClick = { graph.bindObserved(newReading.first, newReading.second.str("digest"), senderName) },
+                        enabled = !state.busy && senderName.isNotBlank(), modifier = Modifier.heightIn(min = 48.dp)) { Text("Pair on this phone") }
+                    Text("Notification titles do not prove an SMS sender. Full phone numbers are paired only on this phone.")
+                }
+            }
+        }
         Text("1. Let Marra speak and show alerts", style = MaterialTheme.typography.titleLarge)
         Text(if (permissionsAllowed) "Allowed" else "Not yet")
         if (permissionSettingsRequired) Text(if (BuildConfig.FLAVOR == "production") "Turn on notifications in app settings." else "Turn on notifications and SMS in app settings.")
+        if (permissionSettingsRequired && restrictedSettingsGuidance != null) Text(restrictedSettingsGuidance)
         OutlinedButton(onClick = onPermissions, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(if (permissionSettingsRequired) "Open app settings" else if (BuildConfig.FLAVOR == "production") "Allow alerts and speech" else "Allow alerts, SMS and speech")
         }
         Text("2. Let Marra hear alerts on this phone", style = MaterialTheme.typography.titleLarge)
         Text(if (listenerConnected) "On" else "Off")
-        OutlinedButton(onClick = if (!listenerConnected && notificationAccess) onFixListener else onNotificationAccess,
+        OutlinedButton(onClick = {
+            alertAccessAttempted = true
+            if (!listenerConnected && notificationAccess) onFixListener() else onNotificationAccess()
+        },
             modifier = Modifier.heightIn(min = 48.dp)) { Text("Open alert access") }
+        if (alertAccessAttempted && !notificationAccess && restrictedSettingsGuidance != null) Text(restrictedSettingsGuidance)
         if (state.observedPackages.isNotEmpty()) Text("Read alerts from these apps")
         for (packageName in state.observedPackages.sorted()) {
             val label = remember(packageName) {
@@ -271,22 +303,30 @@ internal fun HelperScreen(
         OutlinedButton(onClick = { graph.practice(); onBack() }, enabled = !state.busy, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(strings.getString(R.string.setup_try_practice))
         }
+        keepAwakeMaker(Build.MANUFACTURER, Build.BRAND)?.let { maker ->
+            val appPage = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+            val openAppPage: () -> Unit = {
+                try { context.startActivity(appPage) }
+                catch (_: ActivityNotFoundException) { graph.message("Open Settings, then Apps, then Marra.") }
+                catch (_: SecurityException) { graph.message("Open Settings, then Apps, then Marra.") }
+            }
+            Text("5. Keep Marra awake", style = MaterialTheme.typography.titleLarge)
+            Text(if (maker == "xiaomi") "This phone stops closed apps. Turn on Autostart (or Background autostart) for Marra, then set Battery saver to No restrictions."
+                else "Allow Marra to start by itself and remove its battery limits.")
+            OutlinedButton(onClick = openAppPage, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Open Marra's app page")
+            }
+            if (maker == "xiaomi") TextButton(onClick = {
+                try {
+                    context.startActivity(Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"))
+                } catch (_: ActivityNotFoundException) { openAppPage() }
+                catch (_: SecurityException) { openAppPage() }
+            }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Open the autostart list") }
+            Text("Check: close Marra, lock this phone, text it from another phone. Marra should speak.")
+        }
         Text(state.status, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         RestoreReset(state.restoreFailed, state.busy) { graph.resetLocalState(confirmed = true) }
-        if (localSource && !state.practice && state.result?.status == "unknown" && newReading != null && !pairedHere) {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("New sender", style = MaterialTheme.typography.titleLarge)
-                    Text(newReading.second.obj("payload").str("kind").replace('_', ' ').replaceFirstChar(Char::uppercase))
-                    Text("Type the bank's name, for example Kopa Bank, so Marra can read this sender's alerts aloud.")
-                    OutlinedTextField(senderName, { senderName = it }, label = { Text("Name checked by helper") }, modifier = Modifier.fillMaxWidth())
-                    Button(onClick = { graph.bindObserved(newReading.first, newReading.second.str("digest"), senderName) },
-                        enabled = !state.busy && senderName.isNotBlank(), modifier = Modifier.heightIn(min = 48.dp)) { Text("Pair on this phone") }
-                    Text("Notification titles do not prove an SMS sender. Full phone numbers are paired only on this phone.")
-                }
-            }
-        }
         HorizontalDivider()
         Text("When should Marra speak?", style = MaterialTheme.typography.titleLarge)
         for (afterUnlock in listOf(false, true)) Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
@@ -353,6 +393,8 @@ internal fun HelperScreen(
                 }
             }
             OutlinedButton(onClick = { graph.checkModel(release) }, enabled = !state.busy) { Text("Check model availability") }
+            if (state.availability == ModelAvailability.UNAVAILABLE)
+                Text("This phone has no usable on-device model. Marra will not send alerts to a cloud model. This phone can still read alerts.")
             if (state.availability in listOf(ModelAvailability.DOWNLOADABLE, ModelAvailability.DOWNLOADING))
                 Button(onClick = { graph.downloadModel(release) }, enabled = !state.busy) { Text("Download model") }
             Text("${state.source}${state.model?.let { " · $it" } ?: ""}", style = MaterialTheme.typography.titleMedium)
@@ -455,7 +497,7 @@ internal fun HelperScreen(
             }
         }
         HorizontalDivider()
-        Text(if (BuildConfig.USE_EMULATORS) "Firebase emulators · demo-marra-android" else "Marra 0.1.1", style = MaterialTheme.typography.bodyMedium)
+        Text(if (BuildConfig.USE_EMULATORS) "Firebase emulators · demo-marra-android" else "Marra ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
         TextButton(onClick = onPrivacy, modifier = Modifier.heightIn(min = 48.dp)) { Text("Privacy policy") }
         var confirmClear by rememberSaveable { mutableStateOf(false) }
         OutlinedButton(onClick = { confirmClear = true }, enabled = state.restored && !state.clearingLocalData,

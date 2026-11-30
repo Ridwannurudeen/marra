@@ -60,7 +60,7 @@ release gates. The signed APK completed the P4 real-SMS chain on 29 Nov with
 synthetic teaching notifications, two owner-held accounts on one Pixel and an
 owner number paired by hand on the Redmi. Locked offline speech was observed by
 the owner; its screen recording failed and screen recordings carry no audio.
-This does not show a real bank sender or two independent people. Offline reboot
+This does not show a real bank sender or two independent people. Reading before the first unlock after a restart
 remains unverified. [P4 record](../android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026). Reader Enterprise exchange and deployed Rules are recorded in the
 [hosted report](../docs/HOSTED-JUDGE-REPORT.md) and [Rules results](../firebase/RESULTS.md).
 Balance mismatch is Android-listener-only. Practice and paste provenance are
