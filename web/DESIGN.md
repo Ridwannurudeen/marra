@@ -126,7 +126,7 @@ have a dashed question ring. Money arrows have a coin as their subject.
   The ring finishes once or clears on the first play; it never loops. Its
   reduced-motion override is the same global rule. Replay's SVG box is 46% of
   the disc, with a full-width grid track rather than a content-sized track.
-- Read-along follows actual local playback parts: sender, amount, party. The
+- Read-along follows actual local playback parts: sender and amount. The
   speaking ring and underline clear on finish/cancel. Automatic playback needs
   a prior user gesture. No voice becomes a caution slip with a crossed speaker.
 - SDK source values become ON_DEVICE/IN_CLOUD stamps. NO MODEL is a hollow

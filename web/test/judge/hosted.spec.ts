@@ -93,7 +93,7 @@ function observePage() {
     speechSynthesis.speak = utterance => {
       if (!utterance.voice?.localService) { void emit('nonLocalSpeech'); throw new Error('Judge walk requires a local voice'); }
       if (location.pathname === '/reader/practice') {
-        const expected = ['Kite Practice Bank', 'Money came into your account.', 'twelve Nigerian nairas and fifty kobo', 'The other party.'];
+        const expected = ['Kite Practice Bank', 'Money came into your account.', 'twelve Nigerian nairas and fifty kobo'];
         const part = expected.indexOf(utterance.text);
         utterance.addEventListener('start', () => { void emit('speech-start'); }, { once: true });
         utterance.addEventListener('end', () => { void emit('speech-end-' + part); }, { once: true });
@@ -336,6 +336,14 @@ test('signed-out judge walk with the deployed headers and native offline voice',
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hear your money alerts');
       await expect(page.getByRole('link', { name: 'Try a practice alert' })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Set up a reader' })).toBeVisible();
+      const download = page.getByRole('link', { name: 'Download for Android', exact: true });
+      await expect(download).toBeVisible();
+      await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.0/marra-v0.1.0-sideload.apk');
+      expect(await download.getAttribute('target')).toBeNull();
+      await expect(page.getByRole('link', { name: 'Release details and checksum' })).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.0');
+      await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra');
+      await expect(page.getByRole('heading', { name: 'How it works', level: 2 })).toBeVisible();
+      await expect(page.locator('.first-step-about ol > li')).toHaveCount(3);
     });
     await step('service-worker', async () => {
       await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toBe(reader + '/sw.js');
@@ -352,8 +360,9 @@ test('signed-out judge walk with the deployed headers and native offline voice',
       await page.waitForLoadState('networkidle');
       const replay = page.locator('#replay');
       if (await replay.getAttribute('aria-label') !== 'Hear it again') await replay.click();
-      await expect.poll(() => [0, 1, 2, 3].every(index => completedSpeech.has(index)), { timeout: 55_000 }).toBe(true);
+      await expect.poll(() => [0, 1, 2].every(index => completedSpeech.has(index)), { timeout: 55_000 }).toBe(true);
       await expect.poll(() => report.speech.ended).toBe(report.speech.started);
+      expect(report.speech.ended).toBe(3);
       expect(report.speech.errors).toBe(0);
       await page.getByRole('button', { name: 'Proof', exact: true }).click();
       await expect(page.getByRole('dialog')).toContainText('Model calls here: 0');

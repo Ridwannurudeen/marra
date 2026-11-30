@@ -4,6 +4,7 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.content.res.Configuration
 import android.widget.Toast
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,6 +35,7 @@ data class AppState(
     val voiceReady: Boolean = true,
     val status: String = "On this phone",
     val busy: Boolean = false,
+    val signedIn: Boolean = false,
     val availability: ModelAvailability? = null,
     val availabilityRelease: ModelRelease? = null,
     val source: String = "NO MODEL",
@@ -53,6 +55,8 @@ data class AppState(
     val observedPackages: Set<String> = emptySet(),
     val enabledPackages: Set<String> = emptySet(),
     val observedSource: JsonObject? = null,
+    val pairedObservedSource: JsonObject? = null,
+    val pairedResultHash: String? = null,
     val library: JsonObject? = null,
     val unknownReading: UnknownReading? = null,
     val restored: Boolean = false,
@@ -69,6 +73,8 @@ class AppGraph(
     private val signOut: (() -> Unit)? = null,
     private val readingProtocol: ReadingProtocol? = null,
     private val generateReading: (suspend (ReadingInput) -> ReadingResult)? = null,
+    private val hasSignedInUser: (() -> Boolean)? = null,
+    private val getAuth: (FirebaseEnvironment) -> FirebaseAuth = { it.auth },
 ) : DeviceIntake {
     override val notificationPackages = NotificationPackageCache()
     private val mutable = MutableStateFlow(AppState())
@@ -134,8 +140,9 @@ class AppGraph(
                 if (savedPreferences == null) mutable.update { it.copy(preferences = ReaderPreferences()) }
                 else savedPreferences.let { raw ->
                     val settings = Json.parseToJsonElement(raw).jsonObject
-                    val preferences = ReaderPreferences(settings.bool("onlyAfterUnlock"), settings.str("language"))
-                    require(preferences.language in SetupQr.languages)
+                    val language = settings.str("language")
+                    require(language in SetupQr.languages)
+                    val preferences = ReaderPreferences(settings.bool("onlyAfterUnlock"), spokenLanguage(language))
                     val enabled = settings.strings("packages").toSet()
                     mutable.update { it.copy(preferences = preferences, enabledPackages = enabled) }
                 }
@@ -171,6 +178,19 @@ class AppGraph(
                     mutable.update { it.copy(restored = true) }
                     restored.complete(Unit)
                 }
+            }
+        }
+        scope.launch {
+            restored.await()
+            if (environment.configured) {
+                val signedIn = try {
+                    hasSignedInUser?.invoke() ?: (getAuth(environment).currentUser?.isAnonymous == false)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Throwable) {
+                    false
+                }
+                mutable.update { it.copy(signedIn = signedIn) }
             }
         }
         scope.launch {
@@ -283,7 +303,8 @@ class AppGraph(
             val count = alerts.filter { it.source == alert.source }.map { normalize(it.text) }.distinct().size
             displayedAlert = alert.takeIf { retain }
             mutable.update { it.copy(result = result, original = if (retain) alert.text else null, practice = false,
-                observedSource = alert.source, sampleCount = count, reads = it.reads + 1, source = "NO MODEL", model = null) }
+                observedSource = alert.source, pairedObservedSource = null, pairedResultHash = null,
+                sampleCount = count, reads = it.reads + 1, source = "NO MODEL", model = null) }
             try { withContext(Dispatchers.IO) { store.write("balance", reader.exportBalance(alert.receivedAt)) } }
             catch (_: Exception) {
                 reader.markCoverageGap()
@@ -340,9 +361,9 @@ class AppGraph(
         require(language in SetupQr.languages)
         action("Saving on this phone") {
             check(preferencesRestored) { "Stored preferences must be restored before changing them" }
-            val preferences = ReaderPreferences(onlyAfterUnlock, language)
+            val preferences = ReaderPreferences(onlyAfterUnlock, spokenLanguage(language))
             withContext(Dispatchers.IO) { store.write("preferences", obj("onlyAfterUnlock" to onlyAfterUnlock,
-                "language" to language, "packages" to packages.sorted()).toString()) }
+                "language" to preferences.language, "packages" to packages.sorted()).toString()) }
             mutable.update { it.copy(preferences = preferences, enabledPackages = packages, status = "Saved on this phone") }
             refreshNotificationPackages()
             notices.clear()
@@ -369,7 +390,7 @@ class AppGraph(
     fun message(value: String) { mutable.update { it.copy(status = value) } }
     fun signInGoogle(activity: androidx.activity.ComponentActivity) = action("Signing in with Google") {
         xyz.marra.android.data.signInGoogle(activity, environment.auth, BuildConfig.GOOGLE_WEB_CLIENT_ID)
-        mutable.update { it.copy(readingTarget = null, pendingBlind = null, readingProposed = false,
+        mutable.update { it.copy(signedIn = true, readingTarget = null, pendingBlind = null, readingProposed = false,
             proposalTags = emptyList(), confirmedReadings = emptyList(), status = "Google account signed in. Load the released template for this account.") }
     }
     fun previewLanguage(language: String) {
@@ -380,6 +401,16 @@ class AppGraph(
         }
         val started = speech.speak(listOf(SpeechPart(ENGLISH_PHRASES.getValue("private-message"), "private-message")), language)
         mutable.update { it.copy(voiceReady = started) }
+    }
+    private fun spokenLanguage(language: String): String =
+        if (language == "en" || ENGLISH_PHRASES.keys.filterNot { it == "other-party" }.all { speech.hasReviewedClip(language, it) }) language else "en"
+
+    fun refreshVoice() {
+        speech.refresh()
+        val language = mutable.value.preferences.language
+        val ready = selectLocalVoice(speech.voiceInventory().toSet(), language) != null || speech.hasReviewedClip(language, "private-message")
+        mutable.update { it.copy(voiceReady = ready) }
+        if (ready) arrivalSpeech.flush()
     }
     fun syncAudio() = action("Downloading reviewed public audio") {
         if (environment.auth.currentUser == null) environment.auth.signInAnonymously().await()
@@ -421,7 +452,14 @@ class AppGraph(
 
     private suspend fun eraseDeviceData() {
         cancelReviews()
-        val signOutFailure = runCatching { if (signOut != null) signOut() else if (environment.configured) environment.auth.signOut() }.exceptionOrNull()
+        val auth = if (signOut == null && environment.configured) {
+            try { getAuth(environment) }
+            catch (error: CancellationException) { throw error }
+            catch (_: Throwable) { null }
+        } else null
+        val signOutFailure = runCatching { if (signOut != null) signOut() else auth?.signOut() }.exceptionOrNull()?.let {
+            if (it is Exception) it else IllegalStateException("Sign-out failed", it)
+        }
         while (incoming.tryReceive().isSuccess) continue
         readerSession.reset {
             arrivalSpeech.clear()
@@ -434,7 +472,8 @@ class AppGraph(
             libraryRestored = false
             preferencesRestored = false
             val englishVoiceReady = selectLocalVoice(speech.voiceInventory().toSet(), "en") != null
-            mutable.update { AppState(preferences = ReaderPreferences(), voiceReady = englishVoiceReady, restored = true,
+            mutable.update { AppState(preferences = ReaderPreferences(), voiceReady = englishVoiceReady,
+                signedIn = signOutFailure != null && it.signedIn, restored = true,
                 restoreFailed = true, busy = true, clearingLocalData = it.clearingLocalData,
                 localDataGeneration = it.localDataGeneration, status = it.status) }
             refreshNotificationPackages()
@@ -468,7 +507,7 @@ class AppGraph(
             speech.stop()
             notices.clear()
             displayedAlert = null
-            val preferences = mutable.value.preferences.copy(language = selection?.stringOrNull("language") ?: mutable.value.preferences.language)
+            val preferences = mutable.value.preferences.copy(language = spokenLanguage(selection?.stringOrNull("language") ?: mutable.value.preferences.language))
             mutable.update { it.copy(library = snapshot, result = null, original = null, practice = false, preferences = preferences,
                 syncTime = if (fetched.failure == null) snapshot.stringOrNull("generatedAt") else it.syncTime,
                 status = (if (fetched.failure != null) retirementMessage(R.string.library_refresh_incomplete, preferences.language)
@@ -495,7 +534,7 @@ class AppGraph(
         if (checked.str("namespace") == "production") sync(checked)
         else action("Opening practice") {
             val practice = readPracticeSetup(checked)
-            val preferences = mutable.value.preferences.copy(language = practice.language)
+            val preferences = mutable.value.preferences.copy(language = spokenLanguage(practice.language))
             displayedAlert = null
             withContext(Dispatchers.IO) { if (preferencesRestored) store.write("preferences", obj("onlyAfterUnlock" to preferences.onlyAfterUnlock,
                 "language" to preferences.language, "packages" to mutable.value.enabledPackages.sorted()).toString()) }
@@ -723,7 +762,8 @@ class AppGraph(
                 store.write("pairings", next.toString())
             }
             pairings = next
-            mutable.update { it.copy(library = approved, status = "Sender paired only on this phone") }
+            mutable.update { it.copy(library = approved, pairedObservedSource = source, pairedResultHash = hash,
+                status = "Sender paired only on this phone") }
         }
     }
 }

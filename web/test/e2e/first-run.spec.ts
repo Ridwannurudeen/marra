@@ -81,3 +81,59 @@ test('the first step opens the existing reader setup', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Set up a phone');
   await expect(page.getByRole('heading', { name: 'Choose a language' })).toBeVisible();
 });
+
+test('the first step explains the app with safe download and source navigations', async ({ page }, info) => {
+  await page.goto('/');
+  const download = page.getByRole('link', { name: 'Download for Android', exact: true });
+  const release = page.getByRole('link', { name: 'Release details and checksum', exact: true });
+  const source = page.getByRole('link', { name: 'Source code', exact: true });
+  await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.0/marra-v0.1.0-sideload.apk');
+  expect(await download.getAttribute('target')).toBeNull();
+  await expect(download).toHaveAttribute('aria-describedby', 'android-note');
+  await expect(page.locator('#android-note')).toHaveText('Android 8 or newer. Install outside the Play Store.');
+  await expect(release).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.0');
+  await expect(source).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra');
+  for (const link of [release, source]) await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.getByRole('heading', { name: 'Get the Android app', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How it works', level: 2 })).toBeVisible();
+  await expect(page.locator('.first-step-about ol > li')).toHaveText([
+    'A phone with Gemini Nano learns the shape of a money alert on the phone. The message never leaves it.',
+    'A second, separate Google account confirms the same shape before it can be shared.',
+    'Once set up, even a cheap phone with no AI reads matching alerts aloud, offline.',
+  ]);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Try a practice alert', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(download).toBeFocused();
+  expect(await download.evaluate(element => getComputedStyle(element).outlineStyle)).toBe('solid');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    for (const width of [320, 375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const link of [download, release, source]) {
+        const bounds = (await link.boundingBox())!;
+        expect(bounds.height).toBeGreaterThanOrEqual(48);
+        expect(bounds.width).toBeGreaterThanOrEqual(48);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.screenshot({ path: info.outputPath(`first-step-${colorScheme}-${width}.png`), fullPage: true });
+    }
+  }
+});
+
+test('a French browser gets translated download and explanation copy', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ locale: 'fr-FR' });
+  const origin = new URL(baseURL!).origin;
+  await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const page = await context.newPage();
+  try {
+    await page.goto(baseURL!);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.getByRole('link', { name: 'Télécharger pour Android', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Comment ça marche' })).toBeVisible();
+    await expect(page.locator('.first-step-about ol > li')).toHaveCount(3);
+    await page.setViewportSize({ width: 320, height: 568 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await context.close(); }
+});

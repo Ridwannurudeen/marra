@@ -494,24 +494,28 @@ class AppGraphRevalidationTest {
         }
         val shadow = Shadows.shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
         shadow.onInitListener.onInit(TextToSpeech.SUCCESS)
+        val pcm = byteArrayOf(0, 0)
+        val hash = sha256(pcm)
+        for (id in ENGLISH_PHRASES.keys) {
+            graph.speech.cacheReviewedClip(ReviewedClip("fr", id, pcm, hash))
+        }
         graph.setPreferences(false, "fr")
         graph.state.first { !it.busy && it.preferences.language == "fr" }
+        val clips = ReviewedClipCache(java.io.File(RuntimeEnvironment.getApplication().noBackupFilesDir, "public-audio"))
+        assertTrue(requireNotNull(clips.find("fr", "money-in")).delete())
         graph.practice()
         assertEquals("Reviewed speech is unavailable for this language.", graph.state.value.status)
         assertTrue(shadow.spokenTextList.isEmpty())
 
-        val pcm = byteArrayOf(0, 0)
-        val hash = sha256(pcm)
-        for (id in listOf("money-in", "other-party")) graph.speech.cacheReviewedClip(ReviewedClip("fr", id, pcm, hash))
+        graph.speech.cacheReviewedClip(ReviewedClip("fr", "money-in", pcm, hash))
         graph.replay()
         val french = shadow.spokenTextList
-        assertEquals(listOf("Kite Practice Bank", "marra-public:fr-money-in-$hash.wav", "8400.00 NGN",
-            "marra-public:fr-other-party-$hash.wav"), french)
+        assertEquals(listOf("Kite Practice Bank", "marra-public:fr-money-in-$hash.wav", "8400.00 NGN"), french)
 
         graph.setPreferences(false, "en")
         graph.state.first { !it.busy && it.preferences.language == "en" }
         graph.replay()
-        assertEquals(listOf("Kite Practice Bank", "Money came in.", "eight thousand four hundred Nigerian nairas", "The other party."),
+        assertEquals(listOf("Kite Practice Bank", "Money came in.", "eight thousand four hundred Nigerian nairas"),
             shadow.spokenTextList.drop(french.size))
         graph.speech.close()
     }
@@ -838,6 +842,18 @@ class AppGraphRevalidationTest {
         assertEquals("Kopa Bank credit NGN12 from Qelvorie", graph.state.value.original)
     }
 
+    @Test fun clearingDeviceDataClearsTheConnectedAccountState() = runTest(dispatcher) {
+        val (graph, _) = restored(emptyList(), Server(emptyList()))
+        val state = graph.state as kotlinx.coroutines.flow.MutableStateFlow<AppState>
+        state.value = state.value.copy(signedIn = true)
+        graph.clearLocalData(true)
+        runCurrent()
+        graph.state.first { !it.clearingLocalData }
+        assertFalse(graph.state.value.signedIn)
+        assertEquals(1, signOuts)
+        graph.speech.close()
+    }
+
     @Test fun failedHealthyClearKeepsOldIntakeClosedAndCanBeRetriedOffline() = runTest(dispatcher) {
         val store = MemoryStore().apply { resetFailure = java.io.IOException("fixture erase failure") }
         val server = Server(emptyList())
@@ -971,6 +987,8 @@ class AppGraphRevalidationTest {
         runCurrent()
         restarted.state.first { !it.busy }
         assertEquals("Sender paired only on this phone", restarted.state.value.status)
+        assertEquals(source, restarted.state.value.pairedObservedSource)
+        assertEquals(restarted.state.value.result?.hash, restarted.state.value.pairedResultHash)
         assertEquals(Json.parseToJsonElement(requireNotNull(expected)).jsonArray.toSet(),
             Json.parseToJsonElement(requireNotNull(store.values["pairings"])).jsonArray.toSet())
         assertEquals(1, restarted.state.value.library!!.array("localPairingApprovals").size)
@@ -986,6 +1004,34 @@ class AppGraphRevalidationTest {
         runCurrent()
         approved.state.first { it.reads == 2 }
         assertEquals("unknown", approved.state.value.result?.status)
+    }
+
+    @Test fun pairingRecordsOnlyTheSenderAndTemplateActuallyPaired() = runTest(dispatcher) {
+        val entry = entry(0)
+        val (graph, _) = restored(listOf(entry), Server(listOf(entry)), JsonArray(emptyList()))
+        val source = obj("kind" to "sms", "originatingAddress" to "+12025550123", "originProof" to "receiver")
+        val text = "Kite Bank fixtureaa transaction debit NGN10 to Cedar account XX12 balance NGN90 end"
+        graph.onAlert(DeviceAlert(text, "fixture.sms", source, 1000))
+        graph.state.first { it.reads == 1 }
+        graph.pairObserved(entry.hash, "F".repeat(64), "Kite Bank")
+        runCurrent()
+        graph.state.first { !it.busy }
+        assertNull(graph.state.value.pairedObservedSource)
+        assertNull(graph.state.value.pairedResultHash)
+        graph.pairObserved(entry.hash, entry.records.single().str("digest"), "Kite Bank")
+        runCurrent()
+        graph.state.first { !it.busy }
+        assertEquals(source, graph.state.value.pairedObservedSource)
+        assertEquals(entry.hash, graph.state.value.pairedResultHash)
+        val nextSource = JsonObject(source + obj("originatingAddress" to "+12025550124"))
+        graph.onAlert(DeviceAlert(text, "fixture.sms", nextSource, 2000))
+        graph.state.first { it.reads == 2 }
+        assertEquals("unknown", graph.state.value.result?.status)
+        assertEquals("Sender paired only on this phone", graph.state.value.status)
+        assertEquals(nextSource, graph.state.value.observedSource)
+        assertNull(graph.state.value.pairedObservedSource)
+        assertNull(graph.state.value.pairedResultHash)
+        graph.speech.close()
     }
 
     @Test fun dormantPairingNeedsTwoSenderVotesWithoutARivalQuorum() = runTest(dispatcher) {

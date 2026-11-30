@@ -2,6 +2,15 @@ import type { Locale } from './en';
 
 export const fr = {
   ui: {
+    getAndroidApp: "Obtenir l’application Android", // needs native check
+    downloadAndroid: "Télécharger pour Android", // needs native check
+    androidInstallNote: "Android 8 ou plus récent. Installation hors du Play Store.", // needs native check
+    releaseDetails: "Détails de la version et somme de contrôle", // needs native check
+    howItWorks: "Comment ça marche", // needs native check
+    howTeach: "Un téléphone avec Gemini Nano apprend la forme d’une alerte de paiement sur le téléphone. Le message n’en sort jamais.", // needs native check
+    howConfirm: "Un deuxième compte Google distinct confirme la même forme avant son partage.", // needs native check
+    howRead: "Une fois configuré, même un téléphone bon marché sans IA lit les alertes correspondantes à voix haute, hors ligne.", // needs native check
+    sourceCode: "Code source", // needs native check
     firstStepTitle: "Écoutez vos alertes de paiement", // needs native check
     firstStepIntro: "Marra lit à voix haute les messages des banques et des portefeuilles mobiles. Vos messages restent sur cet appareil.", // needs native check
     tryPracticeAlert: "Essayer une alerte fictive", // needs native check

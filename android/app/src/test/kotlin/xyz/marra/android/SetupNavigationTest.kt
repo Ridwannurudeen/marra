@@ -32,7 +32,7 @@ class SetupNavigationTest {
 
     @Test fun pasteRejectsInvalidCodesAndReturnsToReaderForAValidLinkWithoutCameraPermission() {
         compose.onNodeWithText("Setup").performClick()
-        compose.onNodeWithText("Scan or paste setup code").performClick()
+        compose.onNodeWithText("Scan or paste a helper's code").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         assertNull(shadowOf(compose.activity).lastRequestedPermission)
         val field = compose.onNode(hasSetTextAction() and hasText("Setup code or link"))
         val useCode = compose.onNodeWithText("Use setup code")

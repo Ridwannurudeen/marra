@@ -2,6 +2,15 @@ import type { Locale } from './en';
 
 export const ha = {
   ui: {
+    getAndroidApp: "Samu manhajar Android", // needs native check
+    downloadAndroid: "Sauke don Android", // needs native check
+    androidInstallNote: "Android 8 ko sabo. A girka daga wajen Play Store.", // needs native check
+    releaseDetails: "Bayanin sigar da lambar duba fayil", // needs native check
+    howItWorks: "Yadda take aiki", // needs native check
+    howTeach: "Waya mai Gemini Nano tana koyon tsarin saƙon kuɗi a kan wayar. Saƙon ba ya barin wayar.", // needs native check
+    howConfirm: "Wani asusun Google dabam na biyu yana tabbatar da tsarin kafin a raba shi.", // needs native check
+    howRead: "Bayan saitawa, ko waya mai arha ba tare da AI ba tana karanta saƙonnin da suka dace da murya, ba tare da intanet ba.", // needs native check
+    sourceCode: "Lambar tushe", // needs native check
     unknownReview: "Duba bayani", // needs native check
     unknownPreview: "Duba buƙatar bayani", // needs native check
     unknownGate: "Za a iya samun bayani bayan Marra ta ci gwajin sirri da daidaito.", // needs native check

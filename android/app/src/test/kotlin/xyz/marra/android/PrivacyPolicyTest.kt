@@ -39,7 +39,9 @@ class PrivacyPolicyTest {
         assertEquals(url, opened.dataString)
         compose.onNodeWithText("Close").performClick()
         policy.assertDoesNotExist()
-        compose.onNodeWithText("Allow speech and alerts").assertExists()
+        compose.onNodeWithText("1. Let Marra speak and show alerts").assertExists()
+        compose.onNodeWithText(if (BuildConfig.FLAVOR == "production") "Allow alerts and speech"
+            else "Allow alerts, SMS and speech").assertExists()
         assertNull(activity.lastRequestedPermission)
         assertNull(activity.nextStartedActivity)
     }

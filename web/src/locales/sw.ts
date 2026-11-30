@@ -2,6 +2,15 @@ import type { Locale } from './en';
 
 export const sw = {
   ui: {
+    getAndroidApp: "Pata programu ya Android", // needs native check
+    downloadAndroid: "Pakua kwa Android", // needs native check
+    androidInstallNote: "Android 8 au mpya zaidi. Sakinisha nje ya Play Store.", // needs native check
+    releaseDetails: "Maelezo ya toleo na checksum", // needs native check
+    howItWorks: "Jinsi inavyofanya kazi", // needs native check
+    howTeach: "Simu yenye Gemini Nano hujifunza muundo wa arifa ya pesa kwenye simu hiyo. Ujumbe hautoki kwenye simu.", // needs native check
+    howConfirm: "Akaunti ya pili, tofauti ya Google huthibitisha muundo huo kabla ya kushirikiwa.", // needs native check
+    howRead: "Baada ya kusanidiwa, hata simu ya bei nafuu isiyo na AI husoma arifa zinazolingana kwa sauti, bila intaneti.", // needs native check
+    sourceCode: "Msimbo chanzo", // needs native check
     unknownReview: "Angalia maelezo", // needs native check
     unknownPreview: "Hakiki ombi la maelezo", // needs native check
     unknownGate: "Maelezo yatapatikana baada ya Marra kupita ukaguzi wa faragha na usahihi.", // needs native check

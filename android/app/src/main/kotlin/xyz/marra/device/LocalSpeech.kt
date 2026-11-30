@@ -51,6 +51,7 @@ fun renderSpeech(result: ReaderResult, phrases: Map<String, String>, language: S
         val phrase = event.str("phrase")
         val slot = event.stringOrNull("slot")
         require(slot == null || slot in listOf("amount", "fee"))
+        if (phrase == "other-party") continue
         if (phrase == "sender") {
             event.stringOrNull("value")?.let { add(SpeechPart(it)) }
         } else if (phrase == "fee-mode-unconfirmed") {
@@ -69,7 +70,7 @@ fun renderSpeech(result: ReaderResult, phrases: Map<String, String>, language: S
 fun reviewedSpeech(result: ReaderResult, language: String, hasReviewedClip: (String) -> Boolean): List<SpeechPart>? {
     val reviewed = result.events.all { value ->
         when (val id = (value as JsonObject).str("phrase")) {
-            "sender" -> true
+            "sender", "other-party" -> true
             "fee-mode-unconfirmed" -> FEE_MODE_UNCONFIRMED.getValue(language).reviewed
             else -> language == "en" || hasReviewedClip(id)
         }
@@ -149,21 +150,28 @@ class ReviewedClipCache(private val directory: File) {
     }
 }
 
-class LocalSpeech(context: Context, private val onReady: (Boolean) -> Unit = {}) {
+class LocalSpeech(private val context: Context, private val onReady: (Boolean) -> Unit = {}) {
     private val clips = ReviewedClipCache(File(context.noBackupFilesDir, "public-audio"))
     private var ready = false
+    private var initializing = true
     private var player: MediaPlayer? = null
     private val main = Handler(Looper.getMainLooper())
     private var completion: ((Boolean) -> Unit)? = null
     private var sequence = 0L
     private var finalUtterance = ""
-    private val tts = TextToSpeech(context.applicationContext) { status ->
-        ready = status == TextToSpeech.SUCCESS
-        onReady(ready)
-    }
+    private var tts: TextToSpeech = createTextToSpeech()
 
-    init {
-        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+    private fun createTextToSpeech(): TextToSpeech {
+        var initializedEngine: TextToSpeech? = null
+        val engine = TextToSpeech(context.applicationContext) { status ->
+            initializing = false
+            ready = status == TextToSpeech.SUCCESS
+            val initialized = initializedEngine
+            if (initialized != null) onReady(ready && selectLocalVoice(initialized.voices.orEmpty(), "en") != null)
+            else main.post { onReady(ready && selectLocalVoice(tts.voices.orEmpty(), "en") != null) }
+        }
+        initializedEngine = engine
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) = Unit
             override fun onDone(utteranceId: String?) {
                 main.post { if (utteranceId == finalUtterance) complete(true) }
@@ -173,6 +181,7 @@ class LocalSpeech(context: Context, private val onReady: (Boolean) -> Unit = {})
                 main.post { if (utteranceId?.startsWith("marra-$sequence-") == true) complete(false) }
             }
         })
+        return engine
     }
 
     private fun complete(success: Boolean) {
@@ -189,6 +198,16 @@ class LocalSpeech(context: Context, private val onReady: (Boolean) -> Unit = {})
 
     fun voiceInventory(): List<Voice> = if (!ready) emptyList() else tts.voices.orEmpty()
         .sortedWith(compareBy<Voice> { it.locale.language }.thenBy { it.isNetworkConnectionRequired }.thenBy { it.name })
+
+    fun refresh() {
+        if (!initializing && (!ready || selectLocalVoice(tts.voices.orEmpty(), "en") == null)) {
+            stop()
+            ready = false
+            tts.shutdown()
+            initializing = true
+            tts = createTextToSpeech()
+        }
+    }
 
     private fun playClips(files: List<File>, index: Int = 0) {
         if (index >= files.size) { complete(true); return }

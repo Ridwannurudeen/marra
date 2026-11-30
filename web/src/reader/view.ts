@@ -53,7 +53,7 @@ export function readerSlip(result: ReaderResult | null, language: ReaderLanguage
         ${kind === 'secret' ? '<div class="sealed-dots" aria-hidden="true">••••••</div>' : ''}
         ${result && result.status !== 'suspended' && !['secret', 'empty', 'no-voice'].includes(kind) ? `<div class="reader-sender" data-speaking="sender"><span class="sender-seal${sender ? '' : ' unknown'}" aria-hidden="true">${sender ? escape(Array.from(sender)[0]) : '?'}</span><bdi dir="auto">${escape(sender ?? ui.unknown)}</bdi>${known ? icon('check') : ''}</div>` : ''}
         ${amount && kind !== 'no-voice' ? `<div class="reader-amount${kind === 'caution' || kind === 'pasted' ? ' unconfirmed' : ''}" dir="ltr" data-speaking="amount"><span class="amount-string">${amount}</span></div>` : ''}
-        ${party && kind !== 'no-voice' ? `<p class="reader-party${Array.from(party).length > 16 ? ' long' : ''}" data-speaking="party">${icon('person')}<bdi dir="auto">${escape(party)}</bdi></p>` : ''}
+        ${party && kind !== 'no-voice' ? `<p class="reader-party${Array.from(party).length > 16 ? ' long' : ''}">${icon('person')}<bdi dir="auto">${escape(party)}</bdi></p>` : ''}
         ${unconfirmedFee ? `<p class="reader-message fee-mode-unconfirmed">${escape(FEE_MODE_UNCONFIRMED[language].charged)} <bdi dir="ltr">${escape(feeShown ?? '')}</bdi><br>${escape(FEE_MODE_UNCONFIRMED[language].treatment)}</p>` : ''}
         ${kind === 'ready' ? `<p class="reader-message" data-speaking="band">${ui.readySpeech}</p>` : ''}
         ${kind === 'no-voice' ? `<p class="reader-message">${ui.speechUnavailable}</p>` : ''}

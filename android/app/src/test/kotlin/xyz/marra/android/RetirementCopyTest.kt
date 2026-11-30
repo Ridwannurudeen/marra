@@ -13,7 +13,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import xyz.marra.device.ENGLISH_PHRASES
 import xyz.marra.device.DeviceStateStore
+import xyz.marra.device.ReviewedClip
+import marra.sha256
 import xyz.marra.protocol.AdminRetirementRequired
 import xyz.marra.protocol.RetiredTemplateRequired
 import xyz.marra.protocol.SetupQr
@@ -52,6 +55,10 @@ class RetirementCopyTest {
         val graph = AppGraph(context, store, scope = backgroundScope)
         runCurrent()
         graph.state.first { it.restored && !it.busy }
+        val pcm = byteArrayOf(0, 0)
+        for (id in ENGLISH_PHRASES.keys) {
+            graph.speech.cacheReviewedClip(ReviewedClip("fr", id, pcm, sha256(pcm)))
+        }
         graph.setPreferences(true, "fr")
         runCurrent()
         graph.state.first { !it.busy }

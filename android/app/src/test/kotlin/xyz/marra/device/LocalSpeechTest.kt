@@ -54,6 +54,46 @@ class LocalSpeechTest {
         assertEquals(listOf(SpeechPart("A public tariff note is available.", "tariff-note")), renderSpeech(result, ENGLISH_PHRASES, "en"))
     }
 
+    @Test fun skippedOtherPartyDoesNotRequireAReviewedClip() {
+        val result = ReaderResult("matched", events = marra.array(listOf(obj("phrase" to "money-in"), obj("phrase" to "other-party"))))
+        val requested = mutableListOf<String>()
+        val parts = reviewedSpeech(result, "fr") { requested += it; it == "money-in" }
+        assertEquals(listOf("money-in"), requested)
+        assertEquals(listOf(SpeechPart("Money came in.", "money-in")), parts)
+    }
+
+    @Test fun refreshRecoversWhenTheSpeechEnginePreviouslyFailedToInitialize() {
+        val speech = LocalSpeech(RuntimeEnvironment.getApplication())
+        try {
+            val failed = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            Shadows.shadowOf(failed).onInitListener.onInit(TextToSpeech.ERROR)
+            assertTrue(speech.voiceInventory().isEmpty())
+            speech.refresh()
+            val restarted = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            assertNotSame(failed, restarted)
+            ShadowTextToSpeech.addVoice(Voice("installed-en", Locale.ENGLISH, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet()))
+            Shadows.shadowOf(restarted).onInitListener.onInit(TextToSpeech.SUCCESS)
+            assertNotNull(selectLocalVoice(speech.voiceInventory().toSet(), "en"))
+            assertTrue(speech.speak(listOf(SpeechPart("Marra is ready.")), "en"))
+        } finally { speech.close() }
+    }
+
+    @Test fun refreshRebindsASuccessfullyInitializedEngineWithNoOfflineEnglishVoice() {
+        val speech = LocalSpeech(RuntimeEnvironment.getApplication())
+        try {
+            val missing = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            Shadows.shadowOf(missing).onInitListener.onInit(TextToSpeech.SUCCESS)
+            assertNull(selectLocalVoice(speech.voiceInventory().toSet(), "en"))
+            speech.refresh()
+            val restarted = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            assertNotSame(missing, restarted)
+            assertTrue(speech.voiceInventory().isEmpty())
+            ShadowTextToSpeech.addVoice(Voice("installed-en", Locale.ENGLISH, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet()))
+            Shadows.shadowOf(restarted).onInitListener.onInit(TextToSpeech.SUCCESS)
+            assertTrue(speech.speak(listOf(SpeechPart("Marra is ready.")), "en"))
+        } finally { speech.close() }
+    }
+
     private fun creditWithFee(currency: String, amount: String, fee: String): ReaderResult {
         val fields = obj("currency" to currency, "amount" to amount, "fee" to fee, "balance" to "7498123", "availableBalance" to "7365612")
         val events = speechEvents(obj("kind" to "credit", "verified" to true, "fields" to fields, "action" to "replay"))

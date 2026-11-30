@@ -10,7 +10,7 @@ export interface SpeechPhrasebook {
   phrases: Readonly<Record<string, string>>;
   publicAudio?: Readonly<Record<string, string>>;
 }
-export interface SpeechPart { text: string; publicAudioUrl?: string; target?: 'sender' | 'amount' | 'party'; pauseBefore?: number }
+export interface SpeechPart { text: string; publicAudioUrl?: string; target?: 'sender' | 'amount'; pauseBefore?: number }
 
 export function formatMinorUnits(value: string, currency: string): string {
   const profile = Object.values(MONEY_PROFILES).find(item => item.currency === currency);
@@ -34,11 +34,12 @@ function spokenAmount(value: string, currency: string, language: ReaderLanguage)
   return formatMinorUnits(value, currency);
 }
 
-/** Fixed phrases and public sender names only; personal names use the engine's fixed substitute. */
+/** Fixed phrases and public sender names only; counterparty placeholders are silent. */
 export function renderSpeech(result: ReaderResult, book: SpeechPhrasebook): SpeechPart[] {
   const parts: SpeechPart[] = [];
   for (const event of result.events) {
     if (event.slot && !['amount', 'fee'].includes(event.slot)) throw new Error('Private speech event refused');
+    if (event.phrase === 'other-party') continue;
     if (event.phrase === 'sender') {
       if (event.value) parts.push({ text: event.value, target: 'sender' });
       continue;
@@ -56,7 +57,6 @@ export function renderSpeech(result: ReaderResult, book: SpeechPhrasebook): Spee
     if (!text) throw new Error(`Missing speech phrase: ${event.phrase}`);
     const part: SpeechPart = { text, publicAudioUrl: book.publicAudio?.[event.phrase] };
     if (event.slot === 'amount' || event.slot === 'fee') part.target = 'amount';
-    if (event.phrase === 'other-party') part.target = 'party';
     parts.push(part);
     if ((event.slot === 'amount' || event.slot === 'fee') && event.value) {
       if (!result.fields?.currency) throw new Error('Missing spoken currency');

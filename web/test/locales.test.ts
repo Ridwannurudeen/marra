@@ -11,6 +11,14 @@ const required = 'audioFallback badQr balanceWarning errorTitle importSetup inpu
 const added = 'moneyIn moneyOut fee failed reversal repeat pasted hearIt hearAgain readySpeech repeatSpeech pasteCaveat usePracticeAlert shownLocally soundEnabled cannotSpeak privacyLocal privacyShared privacyOffline showFullscreen fullscreenQrHint scanTitle previewTitle previewLanguage previewTemplates previewTest setupStepLanguage setupStepTemplates setupStepScan scanSetupHelp previewIntro modelPresent modelAbsent readHere modelCallsHere noLineage proof close privacyNever fullPolicy generateQr moreLanguages chooseLanguage englishIncluded savedCount balanceCaution setupIntro setupQr qrHint scanSetup qrTooLarge noTemplates chooseTemplates refresh openThisSetup moreTemplates connectionError devConnectionError sampleUnavailable emulatorEvidence resyncRequired templatesSuspended templatesQuarantined templatesUnchecked readingSuspended storageBlockedTitle storageBlocked'.split(' ');
 
 describe('reader locale coverage', () => {
+  it.each(Object.entries({ en, fr, ha, hi, sw }))('%s supplies the app download and explanation directly', (language, translation) => {
+    for (const key of ['getAndroidApp', 'downloadAndroid', 'androidInstallNote', 'releaseDetails', 'howItWorks', 'howTeach', 'howConfirm', 'howRead', 'sourceCode'] as const) {
+      expect(Object.hasOwn(translation.ui, key), key).toBe(true);
+      expect(translation.ui[key].trim(), key).not.toBe('');
+      expect(translation.ui[key], key).not.toMatch(/[\u2014\ufffd?]/);
+      if (language !== 'en') expect(translation.ui[key], key).not.toBe(en.ui[key]);
+    }
+  });
   it('explains client retirement and Admin restoration separately', () => {
     expect(en.ui).toMatchObject({
       templateRetired: 'Retired; needs Admin or quorum re-trust',

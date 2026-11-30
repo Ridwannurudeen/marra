@@ -446,16 +446,15 @@ describe('speech rendering', () => {
       .toEqual([{ text: 'Message coll\u00e9.', publicAudioUrl: undefined }, { text: 'Message privé.', publicAudioUrl: undefined }]);
   });
 
-  it('maps verified public speech to visible sender, amount and party targets without private names', async () => {
+  it.each(['en', 'fr', 'ha', 'hi', 'sw'] as const)('maps verified %s speech to sender and amount without the other-party placeholder or private names', async language => {
     const result = await (await installSyntheticReader(await syntheticSnapshot())).read(intake(message));
-    const parts = renderSpeech(result, { language: 'en', phrases: {
-      'money-left': 'Money left.', 'other-party': 'Another person.', 'private-message': 'Private message.',
-    } });
+    expect(result.events).toContainEqual(expect.objectContaining({ phrase: 'other-party' }));
+    const phrases = locale(language).speech;
+    const parts = renderSpeech(result, { language, phrases, publicAudio: { 'other-party': '/other-party.wav' } });
     expect(parts).toEqual([
       { text: 'Kite Bank', target: 'sender' },
-      { text: 'Money left.', target: 'amount', publicAudioUrl: undefined },
-      { text: 'ten Nigerian nairas', target: 'amount', pauseBefore: 250 },
-      { text: 'Another person.', target: 'party', publicAudioUrl: undefined },
+      { text: phrases['money-left'], target: 'amount', publicAudioUrl: undefined },
+      { text: language === 'en' ? 'ten Nigerian nairas' : '10.00 NGN', target: 'amount', pauseBefore: 250 },
     ]);
     expect(JSON.stringify(parts)).not.toContain('Example');
     expect(JSON.stringify(parts)).not.toContain('100.00');

@@ -203,7 +203,7 @@ class DeviceReaderTest {
         assertFalse(result.events.toString().contains("9000"))
         assertEquals("Public Bank", result.sender)
         assertEquals(listOf(SpeechPart("Public Bank"), SpeechPart("Money went out.", "money-left"),
-            SpeechPart("ten Nigerian nairas"), SpeechPart("The other party.", "other-party")), renderSpeech(result, ENGLISH_PHRASES, "en"))
+            SpeechPart("ten Nigerian nairas")), renderSpeech(result, ENGLISH_PHRASES, "en"))
     }
 
     @Test fun redactedConstantMatchesWithoutReturningSpeakingOrPersistingItsValue() {

@@ -85,10 +85,13 @@ test('actual offline playback follows the slip and Replay keeps the local read c
   await expect(page.locator('.reader-sender')).not.toHaveClass(/speaking-now/);
   await page.evaluate(() => Reflect.get(window, 'finishLocalSpeech')());
   await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'spokenParts') as string[]).length)).toBe(3);
-  await page.evaluate(() => Reflect.get(window, 'finishLocalSpeech')());
-  await expect(page.locator('.reader-party')).toHaveClass(/speaking-now/);
+  await expect(page.locator('.reader-amount')).toHaveClass(/speaking-now/);
   await page.evaluate(() => Reflect.get(window, 'finishLocalSpeech')());
   await expect(page.locator('.speaking-now')).toHaveCount(0);
+  await expect(page.locator('.reader-party')).not.toHaveClass(/speaking-now/);
+  expect(await page.evaluate(() => Reflect.get(window, 'spokenParts'))).toEqual([
+    'Marra Practice Bank', 'Money left your account.', 'ten Nigerian nairas',
+  ]);
   await expect(page.locator('.replay')).not.toHaveClass(/speaking/);
   await page.getByRole('button', { name: 'Hear it again', exact: true }).click();
   await expect(page.locator('.reader-sender')).toHaveClass(/speaking-now/);
@@ -163,12 +166,12 @@ for (const failure of ['constructor', 'resume', 'ended', 'close-reject', 'close-
     await page.goto('/reader/input');
     await page.getByLabel('Alert', { exact: true }).fill('Marra Practice Bank debit 10 to Kora balance 100 end');
     await page.getByRole('button', { name: 'Open reading' }).click();
-    await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'spokenParts') as string[]).length)).toBe(4);
+    await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'spokenParts') as string[]).length)).toBe(3);
     await expect(page.locator('.reader-amount')).toContainText('10');
     await expect(page.locator('.reader-party')).toContainText('Kora');
     await expect(page.locator('.reader-slip')).not.toHaveAttribute('data-reader-kind', 'no-voice');
     await page.getByRole('button', { name: 'Hear it again', exact: true }).click();
-    await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'spokenParts') as string[]).length)).toBe(8);
+    await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'spokenParts') as string[]).length)).toBe(6);
     await expect(page.locator('.reader-amount')).toContainText('10');
     await expect(page.locator('.reader-party')).toContainText('Kora');
   });

@@ -80,6 +80,7 @@ class ClearLocalDataTest {
         }
         assertFalse(graph.state.value.voiceReady)
         compose.onNodeWithText("Setup").performClick()
+        compose.onNodeWithText("Teach a new alert (needs a phone with Gemini Nano)").performScrollTo().performClick()
         compose.onNodeWithText("Institution verified by helper").performScrollTo().performTextInput("Qelvorie")
         compose.runOnUiThread { graph.clearLocalData(true) }
         compose.waitUntil(5_000) { !graph.state.value.clearingLocalData }
@@ -99,6 +100,7 @@ class ClearLocalDataTest {
         compose.onNodeWithText("Cancel").performClick()
         assertTrue(keys.containsAlias(alias))
         assertTrue(graph.state.value.practice)
+        compose.onNodeWithText("Teach a new alert (needs a phone with Gemini Nano)").performScrollTo().performClick()
         compose.onNodeWithText("Institution verified by helper").performScrollTo().performTextInput("Vezqari")
         clear.performScrollTo().performClick()
         compose.onNodeWithText("Clear data").assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()

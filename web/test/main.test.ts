@@ -468,6 +468,6 @@ it.each(['Marra Practice Bank', 'Kite Practice Bank', 'Cedar Practice Bank'])('p
   query('#replay')!.click();
   await vi.waitFor(() => expect(io.replay).toHaveBeenCalledOnce());
   const parts = io.replay.mock.calls[0][0] as { text: string }[];
-  expect(parts.map(part => part.text)).toEqual([bank, 'Money left your account.', 'ten Nigerian nairas', 'The other party.']);
+  expect(parts.map(part => part.text)).toEqual([bank, 'Money left your account.', 'ten Nigerian nairas']);
   expect(io.review).not.toHaveBeenCalled();
 });

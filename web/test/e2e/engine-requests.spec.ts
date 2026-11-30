@@ -27,7 +27,7 @@ test('ER3 credit practice reads and speaks offline through the engine', async ({
   await expect(page.getByRole('heading', { name: 'Money in', exact: true })).toBeVisible();
   await expect(page.locator('.reader-amount')).toContainText('12.50');
   await expect.poll(() => page.evaluate(() => Reflect.get(window, 'spokenParts'))).toEqual([
-    'Kite Practice Bank', 'Money came into your account.', 'twelve Nigerian nairas and fifty kobo', 'The other party.',
+    'Kite Practice Bank', 'Money came into your account.', 'twelve Nigerian nairas and fifty kobo',
   ]);
   await page.setViewportSize({ width: 375, height: 667 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

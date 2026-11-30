@@ -2,6 +2,15 @@ import type { Locale } from './en';
 
 export const hi = {
   ui: {
+    getAndroidApp: "Android ऐप पाएँ", // needs native check
+    downloadAndroid: "Android के लिए डाउनलोड करें", // needs native check
+    androidInstallNote: "Android 8 या नया। Play Store के बाहर से इंस्टॉल करें।", // needs native check
+    releaseDetails: "रिलीज़ की जानकारी और चेकसम", // needs native check
+    howItWorks: "यह कैसे काम करता है", // needs native check
+    howTeach: "Gemini Nano वाला फ़ोन पैसों के संदेश का ढाँचा उसी फ़ोन पर सीखता है। संदेश कभी फ़ोन से बाहर नहीं जाता।", // needs native check
+    howConfirm: "साझा करने से पहले एक दूसरा, अलग Google खाता उसी ढाँचे की पुष्टि करता है।", // needs native check
+    howRead: "सेटअप के बाद, AI के बिना सस्ता फ़ोन भी मेल खाने वाले संदेश बिना इंटरनेट के बोलकर सुनाता है।", // needs native check
+    sourceCode: "सोर्स कोड", // needs native check
     unknownReview: "व्याख्या देखें", // needs native check
     unknownPreview: "व्याख्या का पूर्वावलोकन", // needs native check
     unknownGate: "Marra की गोपनीयता और सटीकता की जाँच सफल होने के बाद ही व्याख्या उपलब्ध होगी।", // needs native check

@@ -192,6 +192,13 @@ legend { font-weight: 700; margin-block-end: 12px; }
 .first-step-choices { display: grid; gap: 8px; max-width: 420px; margin-block-start: 32px; }
 .first-step-choices p { font-size: 16px; }
 .first-step-choices .secondary { margin-block-start: 12px; }
+.first-step-about { margin-block-start: 32px; padding-block-start: 24px; border-block-start: 1.5px solid var(--edge); }
+.first-step-about h2 { margin-block-end: 16px; }
+.first-step-about .button { width: 100%; max-width: 420px; }
+.first-step-about p { margin-block-start: 12px; font-size: 16px; }
+.first-step-about ol { padding-inline-start: 28px; margin-block: 0 16px; }
+.first-step-about li + li { margin-block-start: 16px; }
+.first-step-detail { display: inline-flex; align-items: center; min-height: 48px; padding-block: 12px; font-size: 15px; }
 #save-setup { min-height: 64px; }
 .scan-page .language-tile { flex-wrap: wrap; }
 .privacy-rows { display: grid; gap: 24px; margin-block: 32px; }
