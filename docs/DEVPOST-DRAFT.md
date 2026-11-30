@@ -4,7 +4,7 @@ Platforms: **Android** and **Web (Chrome)**.
 
 **Hybrid as a routing policy you can inspect.** Marra enforces where each kind of data may go. Private alert text goes only to Gemini Nano on the device (`ONLY_ON_DEVICE`), or the request is refused. Shared structure, a wording with blanks and its hash, goes to Firebase in the cloud, and made-up public samples go to the cloud model (`PREFER_IN_CLOUD`). Reading needs no model at all. Every outbound request is shown before it leaves, byte for byte (**What leaves this phone**, **What the cloud received**), so the routing is something you can check, not a promise.
 
-**For judges, three things:** the hosted desk (https://marra-aad9c.web.app/teacher, one minute, below), the demo film (`[PENDING: film link]`), and this: The reader is deterministic code with 0 model calls, which is why a cheap Redmi with no AI reads alerts aloud offline. The Pixel teaches once; it is not the point.
+**For judges, three things:** the hosted desk (https://marra-aad9c.web.app/teacher, one minute, below), the demo film (https://youtu.be/YVc0eM-HqnE), and this: The reader is deterministic code with 0 model calls, which is why a cheap Redmi with no AI reads alerts aloud offline. The Pixel teaches once; it is not the point.
 
 Switched off, and why: the cloud step that would guess an untaught private alert from blank markers leaked nothing but scored 0 of 25, so it ships off. Field copy missed our own 90% bar on a sealed set, so we claim it for neither language.
 
@@ -23,7 +23,7 @@ Release line (edit this one line if the release changes): the signed Android rel
 - **Potential Impact (a real problem, a real audience).** 739 million adults lack basic literacy and there were 593 million active mobile-money accounts in 2025 (sources below). Every money alert is an SMS, and today a person who cannot read it must show the balance to someone else. The reader needs no model, so a cheap phone with no AI reads from a library that a capable phone taught once.
 - **Quality of the Idea.** Learn once on a capable phone, share only a hash and a wording with blanks, confirm with a second account, and let any phone read with plain code. A template's wording is revealed only after a second, separate Google account reaches the same hash, and Firestore Rules enforce it: on 29 Nov 2026 two accounts matched hash `D471ABB1…FCE4`, then proposed, blind-confirmed and revealed a reading (both accounts were the owner's, on one Pixel). Each part has prior art; we claim the combination, not any part. [Device record](https://github.com/Ridwannurudeen/marra/blob/main/android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026), [Rules tests](https://github.com/Ridwannurudeen/marra/blob/main/firebase/RESULTS.md), [related work](https://github.com/Ridwannurudeen/marra/blob/main/README.md#related-work).
 
-Demo film: `[PENDING: film link]`
+Demo film: https://youtu.be/YVc0eM-HqnE
 
 ---
 
@@ -117,7 +117,7 @@ No account, password or test credential is needed. All alert data is invented.
 2. **Android:** download the signed `sideloadRelease` APK from the [latest GitHub release](https://github.com/Ridwannurudeen/marra/releases/latest) and install it outside Play. It is a sideload build because Google Play restricts `RECEIVE_SMS`, and a real SMS keeps its originating address. In Setup, use **Allow alerts, SMS and speech** and **Open alert access**; notification access must be on. On a fresh install Marra speaks on arrival, including while locked. Open Practice to hear the practice alert. On many brands (Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei, Honor) follow Setup step 5, Keep Marra awake. Teaching needs a phone where Gemini Nano reports available, and a Google sign-in. Version line (edit if needed): v0.1.3, SHA-256 `fe4100f76e95ebb1d68a0a7be6a6d973e6c4a2f1cc2d8a05ec2ebab1339de68a`.
 3. **Switched off on purpose:** the cloud "explain an unknown alert" step (0/25 live). An unknown alert shows only its local marker preview.
 
-Source: https://github.com/Ridwannurudeen/marra. The full walk is in the [judge guide](https://github.com/Ridwannurudeen/marra/blob/main/docs/JUDGE-RUN.md). Demo film: `[PENDING: film link]`.
+Source: https://github.com/Ridwannurudeen/marra. The full walk is in the [judge guide](https://github.com/Ridwannurudeen/marra/blob/main/docs/JUDGE-RUN.md). Demo film: https://youtu.be/YVc0eM-HqnE.
 
 ## Limits
 

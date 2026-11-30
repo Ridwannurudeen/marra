@@ -24,7 +24,7 @@ This public-sample lane is not the old "cloud fallback for untaught alerts" expe
 | --- | --- |
 | Hosted reader and teaching desk | **https://marra-aad9c.web.app** |
 | Signed Android APK (`sideloadRelease`) | **[marra-v0.1.3-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.3/marra-v0.1.3-sideload.apk) (release [v0.1.3](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.3)) (SHA-256 `fe4100f76e95ebb1d68a0a7be6a6d973e6c4a2f1cc2d8a05ec2ebab1339de68a`, versionCode 4, same signer as 0.1.0; installs over it)** |
-| Demo film | **[PENDING: film link]** |
+| Demo film | **https://youtu.be/YVc0eM-HqnE** |
 
 This repository is a single snapshot of the private history, plus later documentation commits. Private development began on 21 Nov 2026 (92 commits); see [Development and third-party work](#development-and-third-party-work).
 
