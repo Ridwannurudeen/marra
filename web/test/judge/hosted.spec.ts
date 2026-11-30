@@ -338,9 +338,9 @@ test('signed-out judge walk with the deployed headers and native offline voice',
       await expect(page.getByRole('link', { name: 'Set up a reader' })).toBeVisible();
       const download = page.getByRole('link', { name: 'Download for Android', exact: true });
       await expect(download).toBeVisible();
-      await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.2/marra-v0.1.2-sideload.apk');
+      await expect(download).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/download/v0.1.3/marra-v0.1.3-sideload.apk');
       expect(await download.getAttribute('target')).toBeNull();
-      await expect(page.getByRole('link', { name: 'Release details and checksum' })).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.2');
+      await expect(page.getByRole('link', { name: 'Release details and checksum' })).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.3');
       await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute('href', 'https://github.com/Ridwannurudeen/marra');
       await expect(page.getByRole('heading', { name: 'How it works', level: 2 })).toBeVisible();
       await expect(page.locator('.first-step-about ol > li')).toHaveCount(3);
