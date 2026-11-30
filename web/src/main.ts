@@ -64,9 +64,9 @@ function showFirstStep(): void {
     <div class="first-step-choices"><a class="button" href="${practicePath}" aria-describedby="practice-note">${icon('speaker')}${ui.tryPracticeAlert}</a>
     <p id="practice-note" class="muted">${ui.firstStepPractice}</p><a class="button secondary" href="/setup">${icon('qr')}${ui.setUpReader}</a></div>
     <section class="first-step-about" aria-labelledby="android-title"><h2 id="android-title">${ui.getAndroidApp}</h2>
-    <a class="button secondary" href="${release}/download/v0.1.0/marra-v0.1.0-sideload.apk" aria-describedby="android-note">${icon('download')}${ui.downloadAndroid}</a>
+    <a class="button secondary" href="${release}/download/v0.1.1/marra-v0.1.1-sideload.apk" aria-describedby="android-note">${icon('download')}${ui.downloadAndroid}</a>
     <p id="android-note" class="muted">${ui.androidInstallNote}</p>
-    <a class="first-step-detail" href="${release}/tag/v0.1.0" rel="noopener noreferrer">${ui.releaseDetails}</a></section>
+    <a class="first-step-detail" href="${release}/tag/v0.1.1" rel="noopener noreferrer">${ui.releaseDetails}</a></section>
     <section class="first-step-about" aria-labelledby="how-title"><h2 id="how-title">${ui.howItWorks}</h2>
     <ol><li>${ui.howTeach}</li><li>${ui.howConfirm}</li><li>${ui.howRead}</li></ol></section>
     <a class="first-step-detail" href="https://github.com/Ridwannurudeen/marra" rel="noopener noreferrer">${ui.sourceCode}</a></main></div>`;
