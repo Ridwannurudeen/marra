@@ -224,6 +224,8 @@ class DeviceReader {
             }
             val entry = eligible.first { it.frame === match.frame }
             val fields = match.result.obj("fields")
+            // A number paired by hand on this phone is not a verified sender; never let it read like a bank.
+            val sender = if (source.str("status") == "local" && entry.name != null) "A number your helper named ${entry.name}" else entry.name
             if (coverageGap) tracker = BalanceTracker.restoreState(tracker.exportState(alert.receivedAt.toDouble()), alert.receivedAt.toDouble(), false)
             val balance = tracker.ingest(obj(
                 "sender" to entry.senderIdentity, "currency" to (fields.stringOrNull("currency") ?: ""), "account" to fields["account"],
@@ -237,7 +239,7 @@ class DeviceReader {
             val mismatch = balance.str("comparison") == "warning"
             val duplicate = balance.bool("duplicate")
             val replayEvents = speechEvents(obj(
-                "kind" to entry.reading.str("kind"), "fields" to fields, "verified" to true, "sender" to entry.name,
+                "kind" to entry.reading.str("kind"), "fields" to fields, "verified" to true, "sender" to sender,
                 "action" to "replay", "offlineNameVoice" to false, "reading" to entry.reading,
                 "balanceMismatch" to mismatch,
                 "tariffApplicable" to tariffApplies(obj("senderKey" to rawPublicKey, "tariffId" to entry.reading.str("tariffId"), "catalog" to entry.context["tariff"],
@@ -245,7 +247,7 @@ class DeviceReader {
             ))
             val events = if (duplicate) JsonArray(emptyList()) else replayEvents
             return ReaderResult(if (duplicate) "duplicate" else "matched", entry.reading.str("kind"), match.frame.hash, fields,
-                if (mismatch) listOf("balance-mismatch") else emptyList(), events, entry.name, replayEvents)
+                if (mismatch) listOf("balance-mismatch") else emptyList(), events, sender, replayEvents)
         } catch (error: EngineError) {
             return ReaderResult("unmatched", warnings = listOf(if (error.stage in listOf("no-match", "ambiguous-reading")) "no-match" else "invalid-message"),
                 events = array(listOf(obj("phrase" to "private-message"))))

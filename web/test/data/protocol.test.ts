@@ -4,6 +4,8 @@ import { accountTag, googleMember, senderPair, composeBlind, composeCommit, comp
 import { composePractice, createPracticeSession, validateClosedAnchors } from '../../src/data/practice';
 import { CLOSED_SPELLINGS } from '../../src/data/closed-spellings';
 import { proofSheet } from '../../src/data/proof';
+import { buildStructure } from '../../../engine/ts/src/index';
+import { PUBLIC_SAMPLE_SETS } from '../../src/data/public-samples';
 const anchors = ['Kite Bank posted debit ', ' to ', ' balance ', ' end'];
 const hash = await skeletonHash(anchors);
 const plan: TypingPlan = { version: 'TYPING-A', direction: 'debit', moneyProfile: 'NGN_DOT', slots: ['amount', 'counterparty', 'balance'] };
@@ -21,6 +23,30 @@ const proposerTag = await accountTag(hash, await googleMember('synthetic-teacher
 const tag = await accountTag(hash, member, salt);
 const record: ConfirmedDocument = { status: 'confirmed', digest, proposerTag, createdAt: 'proposal-time', canonical: 'fixture', payload: reading, confirmation: { accountTag: tag, digest, promptVersion: 'explain-a', modelKey: 'fixture-model', modelVersion: 'fixture-v-one', temperature: 0, confirmedAt: now } };
 describe('SPEC-firestore write composition', () => {
+  it.each(['on_device', 'in_cloud'] as const)('keeps public-library %s provenance through separate-account reveal', async inferenceSource => {
+    const set = PUBLIC_SAMPLE_SETS[0], provenance = { sampleSetId: 'zunvella-credit' as const, inferenceSource };
+    const a = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors, h = await skeletonHash(a);
+    const first = await composeCommit(h, 'public-library', a, false, state({ parent: null, teacher: null }), undefined, false, provenance);
+    expect(first[0].data).toEqual({ revealed: false, teacherCount: 1, trusted: false });
+    expect(first[1].data).toMatchObject({ source: 'public-library', onDeviceAudit: false, ...provenance, canonical: serialize(a), anchors: a });
+    const second = await composeCommit(h, 'public-library', a, false, state({ uid: await googleMember('separate-public-account'),
+      parent: first[0].data as unknown as TemplateDocument, teacher: null }), undefined, false, provenance);
+    expect(second[0].data).toMatchObject({ revealed: true, teacherCount: 2, trusted: true, canonical: serialize(a), anchors: a,
+      typing: null, typeSupport: {}, senderSupport: {}, senderPlans: {} });
+    await expect(composeCommit(h, 'public-library', a, false, state({ parent: first[0].data as unknown as TemplateDocument,
+      teacher: first[1].data as unknown as TeacherDocument }), undefined, false, provenance)).rejects.toThrow('already');
+    await expect(composeCommit(h, 'public-library', a, true, state({ parent: null, teacher: null }), undefined, false, provenance)).rejects.toThrow('provenance');
+    await expect(composeCommit(h, 'public-library', a, false, state({ parent: second[0].data as unknown as TemplateDocument, teacher: null }), undefined, false, provenance)).rejects.toThrow('unrevealed');
+  });
+  it('rejects public provenance on any other preimage, declared hash, source or sample ID', async () => {
+    const provenance = { sampleSetId: 'zunvella-credit' as const, inferenceSource: 'in_cloud' as const };
+    const empty = state({ parent: null, teacher: null });
+    await expect(composeCommit(hash, 'public-library', anchors, false, empty, undefined, false, provenance)).rejects.toThrow('preimage');
+    await expect(composeCommit(hash, 'public-library', anchors, false, empty)).rejects.toThrow('provenance');
+    await expect(composeCommit(hash, 'paste', anchors, true, empty, undefined, false, provenance)).rejects.toThrow('source');
+    await expect(composeCommit(hash, 'public-library', anchors, false, empty, undefined, false,
+      { ...provenance, sampleSetId: 'zunvella-debit' } as unknown as typeof provenance)).rejects.toThrow('provenance');
+  });
   it('first commitment contains no skeleton, sender, type or extracted values', async () => {
     const operations = await composeCommit(hash, 'listener', anchors, true, state({ parent: null, teacher: null, used: 0 }));
     expect(operations).toHaveLength(3);
@@ -86,6 +112,7 @@ describe('SPEC-firestore write composition', () => {
     const senderPlan = { readingDigest: digest, typingDigest: typing.digest, kind: reading.kind, effect: reading.effect, feeMode: reading.feeMode };
     expect((await composeSenderVote(hash, 'app:com.kite.bank', senderPlan, record, state()))[0].data.senderPlans).toEqual({ [await senderPair('app:com.kite.bank', digest)]: senderPlan });
     await expect(composeSenderVote(hash, 'app:com.kite.bank', senderPlan, record, state({ teacher: { ...teacher, source: 'paste' } }))).rejects.toThrow('Listener');
+    await expect(composeSenderVote(hash, 'app:com.kite.bank', senderPlan, record, state({ teacher: { ...teacher, source: 'public-library', onDeviceAudit: false, inferenceSource: 'in_cloud' } }))).rejects.toThrow('Listener');
   });
   it('rejects extra sender-plan fields before they can reach the outbound boundary', async () => {
     const senderPlan = { readingDigest: digest, typingDigest: typing.digest, kind: reading.kind, effect: reading.effect, feeMode: reading.feeMode, privateNote: 'synthetic-canary' };

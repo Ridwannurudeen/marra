@@ -54,4 +54,19 @@ class ReaderNoticesTest {
             if (language == "fr") assertTrue(body, body.contains("10,5"))
         }
     }
+
+    @Test fun localPairingTitleShowsTheHonestNumberPhrase() {
+        val local = ReaderResult("matched", "debit", fields = obj("amount" to "1000", "currency" to "NGN"),
+            sender = "A number your helper named Kopa Bank")
+        ReaderNotices(context).show(local)
+        val title = shadowOf(manager).getNotification(1).extras.getCharSequence(Notification.EXTRA_TITLE).toString()
+        assertEquals("A number your helper named Kopa Bank", title)
+    }
+
+    @Test fun publicBindingTitleKeepsThePlainBankName() {
+        val public = ReaderResult("matched", "debit", fields = obj("amount" to "1000", "currency" to "NGN"), sender = "Kopa Bank")
+        ReaderNotices(context).show(public)
+        val title = shadowOf(manager).getNotification(1).extras.getCharSequence(Notification.EXTRA_TITLE).toString()
+        assertEquals("Kopa Bank", title)
+    }
 }

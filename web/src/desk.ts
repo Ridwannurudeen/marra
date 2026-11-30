@@ -6,7 +6,10 @@ import { selectSenderPlans } from './data/bindings';
 import type { LibraryItem, OutboundAction } from './data';
 import type { ProofSheet } from './data/proof';
 import { languageNames, locale } from './locales';
-import { inferenceJobs } from './jobs';
+import { inferenceJobs, PUBLIC_TEACHING_ENABLED } from './jobs';
+import { PUBLIC_SAMPLE_SETS } from './data/public-samples';
+import { createPublicTeacher } from './teacher/public';
+import type { PublicTeachingCall } from './teacher/public';
 import { readCalls, recordCall } from './evidence';
 import type { ReaderLanguage, ReaderSnapshot } from './reader';
 import { READER_LANGUAGES } from './reader';
@@ -18,7 +21,7 @@ import type { IconName } from './ui';
 import { getTeacherAvailability, TeacherError } from './teacher/nano';
 import { TeachingService } from './teacher/teaching';
 import { createFirebaseTeacher, initializeTeacherDownload } from './teacher/firebase';
-import { prepareTeacherContribution } from './teacher/contribution';
+import { preparePublicLibraryContribution, prepareTeacherContribution } from './teacher/contribution';
 import type { ContributionState } from './teacher/contribution';
 import { displayMoney } from './reader/money';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -38,6 +41,10 @@ let privateValueCount = 0;
 let sentJsonBytes = 0;
 const samplePlayback = new OfflinePlayback();
 const hashInputPattern = '[0-9A-Fa-f]{64}';
+
+function rulesLiteral(value: string): string {
+  return "'" + value.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\u001f', '\\u001f').replaceAll('\u001e', '\\u001e') + "'";
+}
 
 function normalizeEnteredHash(value: string): string | null {
   const hash = value.replace(/[a-f]/g, digit => digit.toUpperCase());
@@ -231,14 +238,118 @@ async function renderLibrary(main: HTMLElement): Promise<void> {
   }
   required<HTMLButtonElement>('#refresh').click();
 }
+function showContribution(contribution: Awaited<ReturnType<typeof prepareTeacherContribution>>, result: Element,
+  current: () => boolean, publicSample = false, state?: ContributionState): void {
+  const prepared = contribution.prepared;
+  const released = publicSample && state?.phase === 'revealed';
+  const message = released ? 'This public template is already released. No further public-library commitment is needed.' : state ? { missing: publicSample ? ui.publicNotShared : ui.pasteNeedsListener, waiting: ui.waiting, revealed: ui.reveal,
+    committed: ui.committedShape, withdrawn: ui.contributionWithdrawn, voted: ui.typeVoteSaved, retired: ui.templateRetired }[state.phase] : ui.lookupBefore;
+  const canCommit = state?.canCommit && (!publicSample || state.phase === 'missing' || state.phase === 'waiting');
+  const action = canCommit ? 'commit' : state?.canVote ? 'vote' : 'inspect';
+  const label = released ? 'Already released' : action === 'commit' ? ui.commitPrepared : action === 'vote' ? ui.votePrepared : ui.reviewLookup;
+  const canStart = !publicSample && state?.phase === 'retired' && state.canCommit;
+  const prefix = publicSample ? 'public-' : '';
+  result.innerHTML = `<h2>${publicSample ? ui.publicDraft : ui.preparedReview}</h2>${publicSample ? `<p>${escape(contribution.inferenceSource === 'on_device' ? ui.publicOnDevice : ui.publicInCloud)}</p><p>${ui.publicAgreement}</p>` : `${stamp(contribution.inferenceSource)}<p class="muted">${ui.inferenceCaption}</p>`}
+    ${templateSentence(prepared.anchors, prepared.typing.slots)}${publicSample ? `<p class="hash">${escape(prepared.hash)}</p><button type="button" class="plain" id="copy-public-canonical">${icon('copy')}Copy canonical Rules literal</button><p>Typing digest (Rules literal)</p><pre>${escape(rulesLiteral(prepared.typingDigest))}</pre><button type="button" class="plain" id="copy-public-typing-digest">${icon('copy')}Copy typing digest Rules literal</button>` : `<div class="privacy-counters"><p><strong class="ledger-count">${privateValueCount}</strong> ${ui.keptValues}</p><p><strong class="ledger-count">1</strong> ${ui.hashLeaves}, 64 ${ui.characters}</p></div>`}<details><summary>${ui.inspectData}</summary>${publicSample ? '' : `<p class="hash">${escape(prepared.hash)}</p>`}<pre dir="auto">${escape(JSON.stringify({ canonical: prepared.canonical, typing: prepared.typing }, null, 2))}</pre></details>
+    <div id="${prefix}contribution-status" aria-live="polite">${status(message)}</div><button type="button" id="${prefix}contribute"${released ? ' disabled' : ''}>${icon(action === 'vote' ? 'check' : 'proof')}${label}</button>${canStart ? `<button type="button" class="secondary" id="start-retired-quorum">${ui.startRetiredQuorum}</button>` : ''}`;
+  if (publicSample) required('#copy-public-canonical').addEventListener('click', () => {
+    void navigator.clipboard.writeText(rulesLiteral(prepared.canonical)).catch(error => {
+      if (current() && result.isConnected) displayError(required('#public-contribution-status'), error);
+    });
+  });
+  if (publicSample) required('#copy-public-typing-digest').addEventListener('click', () => {
+    void navigator.clipboard.writeText(rulesLiteral(prepared.typingDigest)).catch(error => {
+      if (current() && result.isConnected) displayError(required('#public-contribution-status'), error);
+    });
+  });
+  if (released) return;
+  const buttons = [required<HTMLButtonElement>(`#${prefix}contribute`), ...(canStart ? [required<HTMLButtonElement>('#start-retired-quorum')] : [])];
+  for (const button of buttons) button.addEventListener('click', () => {
+    for (const control of buttons) control.disabled = true;
+    void authenticated().then(() => {
+      if (!current() || !result.isConnected) return;
+      return button === buttons[1] ? contribution.commit(true) : action === 'commit' ? contribution.commit() : action === 'vote' ? contribution.vote() : contribution.inspect();
+    }).then(next => { if (next && current() && result.isConnected) showContribution(contribution, result, current, publicSample, next); })
+      .catch(error => { if (current() && result.isConnected) displayError(required(`#${prefix}contribution-status`), error); })
+      .finally(() => { for (const control of buttons) control.disabled = false; });
+  });
+}
+function bindPublicTeacher(): void {
+  const section = document.querySelector('#public-teacher');
+  if (!section) return;
+  const select = required<HTMLSelectElement>('#public-sample-set');
+  const button = required<HTMLButtonElement>('#teach-public');
+  const result = required('#public-teacher-result');
+  const evidence = required('#public-teacher-evidence');
+  let controller: AbortController | undefined;
+  const calls: PublicTeachingCall[] = [];
+  const showCalls = (): void => {
+    const cloudCalls = calls.filter(call => call.inferenceSource === 'in_cloud');
+    const unconfirmed = calls.filter(call => call.inferenceSource === null);
+    evidence.innerHTML = `<h3>${ui.publicCallEvidence}</h3>${calls.map((call, index) => `<p>${ui.publicCall} ${index + 1}: ${escape(call.inferenceSource === 'on_device' ? ui.publicOnDevice : call.inferenceSource === 'in_cloud' ? ui.publicInCloud : ui.publicSourceUnconfirmed)}</p>`).join('')}
+      <details><summary>${ui.publicCloudReceived}</summary>${cloudCalls.length ? cloudCalls.map(call => `<pre dir="auto">${escape(call.prompt)}</pre>`).join('') : `<p>${ui.publicNoCloudCalls}</p>`}</details>
+      ${unconfirmed.length ? `<details><summary>${ui.publicUnconfirmedRequests}</summary><p>${ui.publicUnconfirmedHelp}</p>${unconfirmed.map(call => `<pre dir="auto">${escape(call.prompt)}</pre>`).join('')}</details>` : ''}`;
+  };
+  button.addEventListener('click', () => {
+    const sampleSetId = select.value;
+    if (!PUBLIC_SAMPLE_SETS.some(set => set.id === sampleSetId)) { result.innerHTML = status(ui.invalidInput, 'warning'); return; }
+    controller?.abort();
+    controller = new AbortController();
+    const active = controller;
+    calls.length = 0;
+    evidence.innerHTML = '';
+    result.innerHTML = status(ui.publicWorking);
+    button.disabled = true;
+    select.disabled = true;
+    void Promise.resolve().then(async () => {
+      const teacher = createPublicTeacher({ firebaseOptions: browserDataOptions.firebaseConfig ?? {}, expectedProjectId: browserProjectId,
+        appCheckSiteKey: browserDataOptions.appCheckSiteKey ?? '' }, call => {
+        if (controller !== active || active.signal.aborted || !section.isConnected) return;
+        calls.push(call);
+        showCalls();
+      });
+      return sampleSetId === 'zunvella-credit'
+        ? preparePublicLibraryContribution(firebase().client, teacher, sampleSetId, active.signal)
+        : teacher.prepare(sampleSetId, active.signal);
+    }).then(value => {
+      if (controller !== active || active.signal.aborted || !section.isConnected) return;
+      if ('inspect' in value) showContribution(value, result, () => controller === active && !active.signal.aborted, true);
+      else {
+        result.innerHTML = `<h3>${ui.publicDraft}</h3>${templateSentence(value.prepared.anchors, value.prepared.typing.slots)}
+          <p class="hash">${escape(value.prepared.hash)}</p><button type="button" class="plain" id="copy-public-canonical">${icon('copy')}Copy canonical Rules literal</button><p>Typing digest (Rules literal)</p><pre>${escape(rulesLiteral(value.prepared.typingDigest))}</pre><button type="button" class="plain" id="copy-public-typing-digest">${icon('copy')}Copy typing digest Rules literal</button>
+          <details><summary>${ui.inspectData}</summary><pre dir="auto">${escape(JSON.stringify({ canonical: value.prepared.canonical, typing: value.prepared.typing }, null, 2))}</pre></details>${status(ui.publicNotShared, 'warning')}`;
+        required('#copy-public-canonical').addEventListener('click', () => {
+          void navigator.clipboard.writeText(rulesLiteral(value.prepared.canonical)).catch(error => {
+            if (controller === active && !active.signal.aborted && section.isConnected) displayError(result, error);
+          });
+        });
+        required('#copy-public-typing-digest').addEventListener('click', () => {
+          void navigator.clipboard.writeText(rulesLiteral(value.prepared.typingDigest)).catch(error => {
+            if (controller === active && !active.signal.aborted && section.isConnected) displayError(result, error);
+          });
+        });
+      }
+      showCalls();
+    }).catch(() => {
+      if (controller === active && !active.signal.aborted && section.isConnected) result.innerHTML = status(ui.publicFailed, 'warning');
+    }).finally(() => {
+      if (controller === active) { button.disabled = false; select.disabled = false; }
+    });
+  });
+  window.addEventListener('pagehide', () => controller?.abort(), { once: true });
+}
 async function renderTeacher(main: HTMLElement): Promise<void> {
   main.innerHTML = `${heading(ui.teacherTitle, ui.teacherIntro)}
+    ${PUBLIC_TEACHING_ENABLED ? `<section id="public-teacher" class="teacher-step"><h2>${ui.publicTeacherTitle}</h2><p>${ui.publicTeacherIntro}</p><div class="capability-row">${stamp(inferenceJobs.teachPublic.mode)}</div>
+      <label for="public-sample-set">${ui.publicSampleSet}</label><select id="public-sample-set">${PUBLIC_SAMPLE_SETS.map(set => `<option value="${escape(set.id)}">${escape(set.label)}</option>`).join('')}</select><button type="button" id="teach-public">${ui.publicTeach}</button>
+      <div id="public-teacher-result" aria-live="polite"></div><div id="public-teacher-evidence" aria-live="polite"></div></section>` : ''}
     <div id="teacher-body" aria-live="polite">${status(ui.checking)}</div>`;
+  if (PUBLIC_TEACHING_ENABLED) bindPublicTeacher();
   const target = required('#teacher-body');
   let availability;
   try { availability = await getTeacherAvailability(); } catch (error) { displayError(target, error); return; }
   if (availability === 'unavailable') {
-    target.innerHTML = `<section class="nano-refusal"><h2>${ui.noNano}</h2><div class="capability-row">${stamp('GEMINI NANO: NOT ON THIS DEVICE')}${stamp('SENT: 0 BYTES')}</div><p>${ui.noNanoHelp}</p><a class="button" href="/reader/input">${icon('speaker')}${ui.openReader}</a><details><summary>${ui.nanoInstructions}</summary><p>In chrome://flags, enable “Gemma 4 for Built-in AI”, then restart Chrome.</p></details></section>`;
+    target.innerHTML = `<section class="nano-refusal"><h2>${ui.noNano}</h2><div class="capability-row">${stamp('GEMINI NANO: NOT ON THIS DEVICE')}${stamp('SENT: 0 BYTES')}</div><p>${PUBLIC_TEACHING_ENABLED ? ui.publicPrivateUnavailableHelp : ui.noNanoHelp}</p><a class="button" href="/reader/input">${icon('speaker')}${ui.openReader}</a><details><summary>${ui.nanoInstructions}</summary><p>In chrome://flags, enable “Gemma 4 for Built-in AI”, then restart Chrome.</p></details></section>`;
     return;
   }
   if (availability === 'downloadable' || availability === 'downloading') {
@@ -294,27 +405,6 @@ async function renderTeacher(main: HTMLElement): Promise<void> {
   let controller = new AbortController();
   window.addEventListener('pagehide', () => controller.abort(), { once: true });
   required('#cancel-nano').addEventListener('click', () => controller.abort());
-  const showContribution = (contribution: Awaited<ReturnType<typeof prepareTeacherContribution>>, state?: ContributionState): void => {
-    const result = required('#teacher-result');
-    const prepared = contribution.prepared;
-    const message = state ? { missing: ui.pasteNeedsListener, waiting: ui.waiting, revealed: ui.reveal,
-      committed: ui.committedShape, withdrawn: ui.contributionWithdrawn, voted: ui.typeVoteSaved, retired: ui.templateRetired }[state.phase] : ui.lookupBefore;
-    const action = state?.canCommit ? 'commit' : state?.canVote ? 'vote' : 'inspect';
-    const label = action === 'commit' ? ui.commitPrepared : action === 'vote' ? ui.votePrepared : ui.reviewLookup;
-    const canStart = state?.phase === 'retired' && state.canCommit;
-    result.innerHTML = `<h2>${ui.preparedReview}</h2>${stamp(contribution.inferenceSource)}<p class="muted">${ui.inferenceCaption}</p>
-      ${templateSentence(prepared.anchors, prepared.typing.slots)}<div class="privacy-counters"><p><strong class="ledger-count">${privateValueCount}</strong> ${ui.keptValues}</p><p><strong class="ledger-count">1</strong> ${ui.hashLeaves}, 64 ${ui.characters}</p></div><details><summary>${ui.inspectData}</summary><p class="hash">${escape(prepared.hash)}</p><pre dir="auto">${escape(JSON.stringify({ canonical: prepared.canonical, typing: prepared.typing }, null, 2))}</pre></details>
-      <div id="contribution-status" aria-live="polite">${status(message)}</div><button type="button" id="contribute">${icon(action === 'vote' ? 'check' : 'proof')}${label}</button>${canStart ? `<button type="button" class="secondary" id="start-retired-quorum">${ui.startRetiredQuorum}</button>` : ''}`;
-    const buttons = [required<HTMLButtonElement>('#contribute'), ...(canStart ? [required<HTMLButtonElement>('#start-retired-quorum')] : [])];
-    const activeController = controller;
-    for (const button of buttons) button.addEventListener('click', () => {
-      for (const control of buttons) control.disabled = true;
-      void authenticated().then(() => button === buttons[1] ? contribution.commit(true) : action === 'commit' ? contribution.commit() : action === 'vote' ? contribution.vote() : contribution.inspect())
-        .then(next => { if (activeController === controller && !activeController.signal.aborted && result.isConnected) showContribution(contribution, next); })
-        .catch(error => { if (activeController === controller && !activeController.signal.aborted && result.isConnected) displayError(required('#contribution-status'), error); })
-        .finally(() => { for (const control of buttons) control.disabled = false; });
-    });
-  };
   required<HTMLFormElement>('#teacher-form').addEventListener('submit', event => {
     event.preventDefault(); controller.abort(); controller = new AbortController();
     required<HTMLButtonElement>('#cancel-nano').disabled = false;
@@ -343,7 +433,7 @@ async function renderTeacher(main: HTMLElement): Promise<void> {
     const activeController = controller;
     privateAlerts = samples; required('#kept-alerts').textContent = String(samples.length);
     void prepareTeacherContribution(firebase().client, service, samples, existingHash, controller.signal)
-      .then(value => { if (activeController === controller && !activeController.signal.aborted && result.isConnected) { privateValueCount = value.copiedValueCount; required('#kept-values').textContent = String(privateValueCount); showContribution(value); } })
+      .then(value => { if (activeController === controller && !activeController.signal.aborted && result.isConnected) { privateValueCount = value.copiedValueCount; required('#kept-values').textContent = String(privateValueCount); showContribution(value, result, () => activeController === controller && !activeController.signal.aborted); } })
       .catch(error => { if (activeController === controller && result.isConnected) { displayError(result, error); result.insertAdjacentHTML('beforeend', status(ui.pasteNeedsListener)); } })
       .finally(() => { if (activeController === controller) required<HTMLButtonElement>('#cancel-nano').disabled = true; });
   });

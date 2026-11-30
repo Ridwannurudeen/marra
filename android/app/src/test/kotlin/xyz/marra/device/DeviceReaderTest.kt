@@ -326,4 +326,23 @@ class DeviceReaderTest {
         assertThrows(EngineError::class.java) { reader.installLocalPairings(array(listOf(wrong))) }
         assertFalse(snapshot.toString().contains(origin))
     }
+
+    @Test fun localPairingSpeaksAndShowsTheHonestNumberPhrase() {
+        val snapshot = snapshot()
+        val binding = snapshot.array("bindings").single().jsonObject
+        val origin = "+1 202 555 0100"
+        val source = obj("kind" to "sms", "originatingAddress" to origin, "originProof" to "receiver")
+        val pairing = obj("originatingAddress" to origin, "hash" to binding.str("hash"), "plan" to binding.obj("plan"),
+            "currency" to "NGN", "verifiedNames" to listOf("Kopa Bank"), "tariffId" to "none")
+        val reader = DeviceReader().apply {
+            installVerified(snapshot)
+            installLocalPairings(array(listOf(pairing)))
+        }
+        val result = reader.read(alert(source = source))
+        assertEquals("matched", result.status)
+        assertEquals("A number your helper named Kopa Bank", result.sender)
+        assertEquals("A number your helper named Kopa Bank", lockSlip(result).sender)
+        assertEquals(listOf(SpeechPart("A number your helper named Kopa Bank"), SpeechPart("Money went out.", "money-left"),
+            SpeechPart("ten Nigerian nairas")), renderSpeech(result, ENGLISH_PHRASES, "en"))
+    }
 }

@@ -1,10 +1,20 @@
 ﻿import {
-  admit, assertKindEvidence, assertSemanticEvidence, RS, sha256,
+  admit, assertKindEvidence, assertSemanticEvidence, buildStructure, RS, sha256,
   exactKeys, isHash, readingCanonical, readingDigest, serialize, skeletonHash, senderDigest,
   typingCanonical, typingDigest, validateSender, validateTyping,
   type Reading, type ReadingContext, type SenderPlan, type TypingPlan,
 } from '../../../engine/ts/src/index';
 import { TemplateRetiredError } from './errors';
+import { PUBLIC_SAMPLE_SETS } from './public-samples';
+
+export interface PublicLibraryProvenance {
+  sampleSetId: 'zunvella-credit';
+  inferenceSource: 'on_device' | 'in_cloud';
+}
+export type TemplateContributionInput = { hash: string; canaries?: readonly string[] } & (
+  { source: 'listener' | 'paste'; anchors?: readonly string[]; onDeviceAudit: true; startQuorum?: true } |
+  { source: 'public-library'; anchors: readonly string[]; onDeviceAudit: false; startQuorum?: never } & PublicLibraryProvenance
+);
 
 export type DataDocument = Record<string, unknown>;
 export class InvalidServerDocumentError extends Error {
@@ -27,7 +37,12 @@ export interface TemplateDocument {
 }
 export interface TeacherDocument {
   hash: string;
-  source: 'listener' | 'paste';
+  source: 'listener' | 'paste' | 'public-library';
+  onDeviceAudit?: false;
+  inferenceSource?: PublicLibraryProvenance['inferenceSource'];
+  sampleSetId?: PublicLibraryProvenance['sampleSetId'];
+  canonical?: string;
+  anchors?: string[];
   auditVersion: 'audit-a';
   createdAt: unknown;
   withdrawn: boolean;
@@ -110,14 +125,24 @@ export async function wireTyping(plan: TypingPlan, blankCount?: number): Promise
   return { ...plan, slots: [...plan.slots], canonical: typingCanonical(plan), digest: await typingDigest(plan) };
 }
 export async function composeCommit(hash: string, source: TeacherDocument['source'], anchors: readonly string[] | undefined,
-  audit: boolean, state: ProtocolState, retirement: RetirementProbe = { status: 'legacy' }, startQuorum = false): Promise<Operation[]> {
+  audit: boolean, state: ProtocolState, retirement: RetirementProbe = { status: 'legacy' }, startQuorum = false,
+  publicLibrary?: PublicLibraryProvenance): Promise<Operation[]> {
   const target = teacherPath(hash, state.uid);
   if (retirement.status === 'present') {
     if (retirement.marker.admin === true) throw new TemplateRetiredError(true);
     if (!exactKeys(retirement.marker, ['retiredAt'])) throw new Error('Invalid retirement marker');
   }
-  if (audit !== true) throw new Error('Verified on-device audit required');
-  if (source !== 'listener' && source !== 'paste') throw new Error('Invalid teacher source');
+  if (source === 'public-library') {
+    if (audit !== false || !publicLibrary || publicLibrary.sampleSetId !== 'zunvella-credit' ||
+        !['on_device', 'in_cloud'].includes(publicLibrary.inferenceSource)) throw new Error('Invalid public-library provenance');
+    const set = PUBLIC_SAMPLE_SETS.find(item => item.id === publicLibrary.sampleSetId)!;
+    const expected = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors;
+    if (!anchors || serialize(anchors) !== serialize(expected) || await skeletonHash(anchors) !== hash) throw new Error('Public-library preimage mismatch');
+    if (startQuorum || state.parentUnavailable || state.parent?.revealed || retirement.status === 'present') throw new Error('Public-library requires an unrevealed template');
+  } else {
+    if (audit !== true) throw new Error('Verified on-device audit required');
+    if (source !== 'listener' && source !== 'paste' || publicLibrary) throw new Error('Invalid teacher source');
+  }
   if (state.teacher) throw new Error('Account already contributed');
   const old = state.parent;
   if (startQuorum && (retirement.status !== 'present' || !state.parentUnavailable && (!old?.revealed || old.trusted || old.teacherCount !== 0))) throw new Error('First support requires a retired template');
@@ -126,7 +151,7 @@ export async function composeCommit(hash: string, source: TeacherDocument['sourc
     if (retirement.status !== 'present') throw new Error('Client retirement marker required');
     parent = null;
   } else if (!old || (!old.revealed && old.teacherCount === 0)) {
-    if (source !== 'listener') throw new Error('A paste cannot start a production template');
+    if (source !== 'listener' && source !== 'public-library') throw new Error('A paste cannot start a production template');
     parent = { revealed: false, teacherCount: 1, trusted: false };
   } else if (!old.revealed) {
     if (old.teacherCount !== 1 || !anchors) throw new Error('Second commitment requires the local preimage');
@@ -139,7 +164,8 @@ export async function composeCommit(hash: string, source: TeacherDocument['sourc
     parent = { ...old, teacherCount: old.teacherCount + 1, trusted: old.teacherCount + 1 >= 2 };
   }
   const teacher: TeacherDocument = { hash, source, auditVersion: 'audit-a', createdAt: state.now,
-    withdrawn: false, withdrawnAt: null, typeVote: null, senderVote: null };
+    withdrawn: false, withdrawnAt: null, typeVote: null, senderVote: null,
+    ...(source === 'public-library' ? { ...publicLibrary!, onDeviceAudit: false as const, canonical: serialize(anchors!), anchors: [...anchors!] } : {}) };
   return [ parent === null ? { path: `templates/${hash}`, data: { teacherCount: startQuorum ? 1 : 2, trusted: !startQuorum },
     fieldUpdates: [{ path: ['teacherCount'], value: startQuorum ? 1 : 2 }, { path: ['trusted'], value: !startQuorum }] } :
     old ? updateOperation(`templates/${hash}`, { ...old }, { ...parent }) : { path: `templates/${hash}`, data: { ...parent } },

@@ -222,14 +222,17 @@ export function judgeRequestOrigins(target: string, worker: string | undefined, 
 
 export function requestDecision(raw: string, method: string, kind: string, owner: string, companion: string, csp: string | null) {
   const url = new URL(raw);
-  if (/(?:^|[.])(?:firebasevertexai|aiplatform|generativelanguage)[.]googleapis[.]com$/i.test(url.hostname) ||
-      /:(?:streamGenerateContent|generateContent|predict)(?:$|\/)/i.test(url.pathname)) return 'modelRequests';
+  const publicTeacher = url.origin === 'https://firebasevertexai.googleapis.com' && method === 'POST' &&
+    ['fetch', 'xhr'].includes(kind) && owner !== companion && csp !== null &&
+    sources(csp, 'connect-src').includes('https://firebasevertexai.googleapis.com');
+  if (!publicTeacher && (/(?:^|[.])(?:firebasevertexai|aiplatform|generativelanguage)[.]googleapis[.]com$/i.test(url.hostname) ||
+      /:(?:streamGenerateContent|generateContent|predict)(?:$|\/)/i.test(url.pathname))) return 'modelRequests';
   if (/\/accounts:(?:signIn|signUp|link|update|delete|sendOobCode|resetPassword)|\/__\/auth\/(?:handler|action)|\/o\/oauth2/i.test(url.pathname))
     return 'signInAttempts';
   // Enterprise's own challenge frames post their attestation state before App Check exchanges the resulting token.
   const attestation = (url.origin === appCheckOrigin && enterpriseExchangePath.test(url.pathname)) ||
     (['https://www.google.com', 'https://recaptcha.google.com'].includes(url.origin) && url.pathname.startsWith('/recaptcha/enterprise/'));
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && !(attestation && method === 'POST')) return 'writeAttempts';
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && !(attestation && method === 'POST') && !publicTeacher) return 'writeAttempts';
   if (kind === 'navigation') return url.origin === owner || url.origin === companion ? 'allow' : 'outsidePolicy';
   // Chrome enforces an admitted foreign document's own policy and reports violations to the monitor.
   if (csp === null) return ['http:', 'https:', 'blob:', 'data:'].includes(url.protocol) ? 'allow' : 'outsidePolicy';

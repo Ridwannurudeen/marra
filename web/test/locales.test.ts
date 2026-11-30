@@ -11,6 +11,9 @@ const required = 'audioFallback badQr balanceWarning errorTitle importSetup inpu
 const added = 'moneyIn moneyOut fee failed reversal repeat pasted hearIt hearAgain readySpeech repeatSpeech pasteCaveat usePracticeAlert shownLocally soundEnabled cannotSpeak privacyLocal privacyShared privacyOffline showFullscreen fullscreenQrHint scanTitle previewTitle previewLanguage previewTemplates previewTest setupStepLanguage setupStepTemplates setupStepScan scanSetupHelp previewIntro modelPresent modelAbsent readHere modelCallsHere noLineage proof close privacyNever fullPolicy generateQr moreLanguages chooseLanguage englishIncluded savedCount balanceCaution setupIntro setupQr qrHint scanSetup qrTooLarge noTemplates chooseTemplates refresh openThisSetup moreTemplates connectionError devConnectionError sampleUnavailable emulatorEvidence resyncRequired templatesSuspended templatesQuarantined templatesUnchecked readingSuspended storageBlockedTitle storageBlocked'.split(' ');
 
 describe('reader locale coverage', () => {
+  it.each(['en', 'fr', 'ha', 'hi', 'sw'] as const)('%s plainly discloses observed public cloud calls with the existing fallback', language => {
+    expect(locale(language).ui.publicInCloud).toBe('Public sample sent to the cloud model');
+  });
   it.each(Object.entries({ en, fr, ha, hi, sw }))('%s supplies the app download and explanation directly', (language, translation) => {
     for (const key of ['getAndroidApp', 'downloadAndroid', 'androidInstallNote', 'releaseDetails', 'howItWorks', 'howTeach', 'howConfirm', 'howRead', 'sourceCode'] as const) {
       expect(Object.hasOwn(translation.ui, key), key).toBe(true);

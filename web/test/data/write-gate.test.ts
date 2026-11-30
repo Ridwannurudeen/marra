@@ -2,6 +2,8 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import type { Auth } from 'firebase/auth';
 import type { Firestore } from 'firebase/firestore';
 import { createDataClient } from '../../src/data';
+import { buildStructure, skeletonHash } from '../../../engine/ts/src/index';
+import { PUBLIC_SAMPLE_SETS } from '../../src/data/public-samples';
 const io = vi.hoisted(() => ({ get: vi.fn(), run: vi.fn(), token: vi.fn(), set: vi.fn(), update: vi.fn() }));
 vi.mock('firebase/auth', async original => ({ ...await original<typeof import('firebase/auth')>(), getIdTokenResult: io.token }));
 vi.mock('firebase/firestore', async original => ({ ...await original<typeof import('firebase/firestore')>(), doc: (_db: unknown, path: string) => ({ path }), getDocFromServer: io.get, runTransaction: io.run }));
@@ -56,6 +58,29 @@ it.each([
   const client = createDataClient({ db: {} as Firestore, auth: session() as unknown as Auth, approveOutbound: approve });
   await expect(client.commitTemplate({ hash, source: 'listener', onDeviceAudit: true, canaries: ['10'] })).rejects.toThrow('canary');
   expect(io.set).not.toHaveBeenCalled(); expect(approve).toHaveBeenCalledTimes(1);
+});
+it.each(['Zunvella', 'Bank', 'NGN', 'credit alert'])('allows public anchor canary %s from either canary source', async canary => {
+  const set = PUBLIC_SAMPLE_SETS[0], anchors = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors;
+  const publicHash = await skeletonHash(anchors), approve = vi.fn(async () => {});
+  const client = createDataClient({ db: {} as Firestore, auth: session() as unknown as Auth, approveOutbound: approve, canaries: [canary] });
+  await client.commitTemplate({ hash: publicHash, source: 'public-library', anchors, onDeviceAudit: false,
+    sampleSetId: 'zunvella-credit', inferenceSource: 'in_cloud', canaries: [canary, ...set.samples.map(sample => sample.text), 'Tovrali', '1,250.00'] });
+  expect(io.set).toHaveBeenCalledTimes(3); expect(approve).toHaveBeenCalledTimes(2);
+});
+it.each(['Zunvella', 'Bank'])('still rejects private content containing public word %s', async canary => {
+  const parent = { revealed: true, trusted: true, teacherCount: 2, anchors: [`${canary} transaction debit `, ' end'],
+    canonical: 'public', typeSupport: {}, senderSupport: {}, senderPlans: {} };
+  io.get.mockImplementation(async (ref: { path: string }) => ({ data: () => ref.path === 'settings/security' ? security : ref.path === 'settings/contracts' ? contracts : ref.path === `templates/${hash}` ? parent : undefined }));
+  const client = createDataClient({ db: {} as Firestore, auth: session() as unknown as Auth, canaries: [canary] });
+  await expect(client.commitTemplate({ hash, source: 'listener', onDeviceAudit: true })).rejects.toThrow('canary');
+  expect(io.set).not.toHaveBeenCalled();
+});
+it('keeps empty canaries fail closed for public-library commits', async () => {
+  const set = PUBLIC_SAMPLE_SETS[0], anchors = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors;
+  const client = createDataClient({ db: {} as Firestore, auth: session() as unknown as Auth });
+  await expect(client.commitTemplate({ hash: await skeletonHash(anchors), source: 'public-library', anchors, onDeviceAudit: false,
+    sampleSetId: 'zunvella-credit', inferenceSource: 'in_cloud', canaries: [''] })).rejects.toThrow('canary');
+  expect(io.set).not.toHaveBeenCalled();
 });
 it('checks quoted and escaped content without serializing canaries', async () => {
   const copied = 'copied "value"\\with\nnewline';

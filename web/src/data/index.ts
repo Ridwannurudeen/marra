@@ -4,20 +4,21 @@ import {
   serverTimestamp, startAfter, where, type Firestore, type QueryConstraint, type Transaction,
 } from 'firebase/firestore';
 import {
-  assertKindEvidence, exactKeys, readingCanonical, readingDigest, senderDigest, serialize, skeletonHash, typingDigest, validateSender,
+  assertKindEvidence, buildStructure, exactKeys, readingCanonical, readingDigest, senderDigest, serialize, skeletonHash, typingDigest, validateSender,
   validateTyping, type Reading, type ReadingContext, type SenderPlan, type TypingPlan,
 } from '../../../engine/ts/src/index';
 import {
   composeBlind, composeCommit, composeLock, composeProposal, composeReveal, composeSenderVote,
   composeTypeVote, composeWithdrawal, assertWithdrawalBatch, accountTag, behaviourDigest, createTagSalt, memberFromClaims, storedTagSalt, requireHash, requireSession, teacherPath, usageOperation,
   wireTyping, InvalidServerDocumentError, type ConfirmedDocument, type DataDocument, type Operation, type ProtocolState,
-  type RetirementProbe, type TeacherDocument, type TemplateDocument,
+  type RetirementProbe, type TeacherDocument, type TemplateDocument, type TemplateContributionInput,
 } from './protocol';
 import { composePractice, validateClosedAnchors } from './practice';
 import { proofSheet, verifyPublicTemplate } from './proof';
 import { checkConfirmed, modelContext, tariffContext } from './library';
 import { validateContributionSettings, type ContributionContracts } from './settings';
 import { TemplateRetiredError } from './errors';
+import { PUBLIC_SAMPLE_SETS } from './public-samples';
 export * from './protocol';
 export * from './practice';
 export * from './firebase';
@@ -72,8 +73,12 @@ function parentDocument(value: unknown): TemplateDocument | null {
 }
 function teacherDocument(value: unknown): TeacherDocument | null {
   if (value === undefined) return null;
-  if (!plain(value) || typeof value.hash !== 'string' || !['listener', 'paste'].includes(String(value.source)) ||
+  if (!plain(value) || typeof value.hash !== 'string' || !['listener', 'paste', 'public-library'].includes(String(value.source)) ||
       value.auditVersion !== 'audit-a' || typeof value.withdrawn !== 'boolean') throw new Error('Invalid teacher state');
+  if (value.source === 'public-library' && (value.onDeviceAudit !== false || value.sampleSetId !== 'zunvella-credit' ||
+      !['on_device', 'in_cloud'].includes(String(value.inferenceSource)) || typeof value.canonical !== 'string' ||
+      !Array.isArray(value.anchors) || !value.anchors.every(anchor => typeof anchor === 'string') ||
+      serialize(value.anchors) !== value.canonical)) throw new Error('Invalid public-library teacher state');
   return value as unknown as TeacherDocument;
 }
 function usedCount(value: unknown): number {
@@ -140,7 +145,14 @@ export function createDataClient(options: DataClientOptions) {
     assertWithdrawalBatch(prepared.operations);
     if (auth.currentUser?.uid !== sessionUid) throw new Error('Account changed during outbound review');
     const serialized = JSON.stringify({ phase: 'write', accountId, readPaths, operations: prepared.operations });
+    const publicTeacher = prepared.operations.find(operation => operation.path.startsWith('templates/')
+      && operation.path.includes('/teachers/') && operation.data.source === 'public-library');
+    const publicSet = PUBLIC_SAMPLE_SETS.find(set => set.id === 'zunvella-credit')!;
+    const publicAnchors = publicTeacher ? buildStructure(publicSet.samples.map(sample => sample.text), [publicSet.bankName]).anchors : [];
+    const vettedPublic = publicTeacher !== undefined && publicTeacher.data.canonical === serialize(publicAnchors)
+      && JSON.stringify(publicTeacher.data.anchors) === JSON.stringify(publicAnchors);
     for (const canary of [...options.canaries ?? [], ...canaries]) {
+      if (canary && vettedPublic && publicAnchors.some(anchor => anchor.includes(canary))) continue;
       if (!canary || prepared.operations.some(operation => containsCanary(operation.data, canary))) throw new Error('Outbound canary rejected');
     }
     const publicOperations = structuredClone(prepared.operations).map(operation => { if (operation.path.startsWith('usage/')) { delete operation.data.tagSalt; operation.fieldUpdates = operation.fieldUpdates?.filter(update => update.path[0] !== 'tagSalt'); } return operation; });
@@ -244,8 +256,9 @@ export function createDataClient(options: DataClientOptions) {
       const [parentState, teacher] = await Promise.all([contributionParent(hash, tx, retirement), get(teacherPath(hash, uid), 'server')]);
       return { parent: parentState.parent, teacher: teacherDocument(teacher), ...(parentState.unavailable ? { retirement: 'unreadable' as const } : {}) };
     },
-    commitTemplate: (input: { hash: string; source: 'listener' | 'paste'; anchors?: readonly string[]; onDeviceAudit: true; canaries?: readonly string[]; startQuorum?: true }) =>
-      contribute(input.hash, state => composeCommit(input.hash, input.source, input.anchors, input.onDeviceAudit, state, state.retirement, input.startQuorum), true, () => [`retired/${input.hash}`], 'commit', [...input.canaries ?? []]),
+    commitTemplate: (input: TemplateContributionInput) =>
+      contribute(input.hash, state => composeCommit(input.hash, input.source, input.anchors, input.onDeviceAudit, state, state.retirement, input.startQuorum,
+        input.source === 'public-library' ? { sampleSetId: input.sampleSetId, inferenceSource: input.inferenceSource } : undefined), true, () => [`retired/${input.hash}`], 'commit', [...input.canaries ?? []]),
     startTemplate: (input: { hash: string; source: 'listener'; onDeviceAudit: true; canaries?: readonly string[] }) =>
       contribute(input.hash, state => composeCommit(input.hash, input.source, undefined, input.onDeviceAudit, state, state.retirement), true, () => [`retired/${input.hash}`], 'commit', [...input.canaries ?? []], true),
     castTypeVote: (hash: string, plan: TypingPlan) => contribute(hash, state => composeTypeVote(hash, plan, state), true, () => [], 'type'),

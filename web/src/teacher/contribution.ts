@@ -1,5 +1,8 @@
 ﻿import { installFrame, isHash, serialize, skeletonHash, typingDigest, type PreparedTeaching } from '../../../engine/ts/src/index';
-import type { ContributionReceipt, DataClient, TeacherDocument, TemplateDocument } from '../data';
+import type { ContributionReceipt, DataClient, PublicLibraryProvenance, TeacherDocument, TemplateDocument } from '../data';
+import { buildStructure } from '../../../engine/ts/src/index';
+import { PUBLIC_SAMPLE_SETS } from '../data/public-samples';
+import type { createPublicTeacher } from './public';
 import type { TeachingService } from './teaching';
 import { TeacherError } from './nano';
 type ContributionClient = Pick<DataClient, 'inspectContribution' | 'commitTemplate' | 'castTypeVote'>;
@@ -11,9 +14,10 @@ export interface ContributionState {
 }
 class PreparedContribution {
   private busy = false;
-  constructor(private readonly client: ContributionClient, private readonly value: PreparedTeaching, private readonly canaries: readonly string[], readonly copiedValueCount: number) {}
+  constructor(private readonly client: ContributionClient, private readonly value: PreparedTeaching, private readonly canaries: readonly string[], readonly copiedValueCount: number,
+    private readonly publicLibrary?: PublicLibraryProvenance) {}
   get prepared(): PreparedTeaching { return structuredClone(this.value); }
-  readonly inferenceSource = 'on_device' as const;
+  get inferenceSource(): 'on_device' | 'in_cloud' { return this.publicLibrary?.inferenceSource ?? 'on_device'; }
   async inspect(): Promise<ContributionState> {
     const { parent, teacher, retirement } = await this.client.inspectContribution(this.value.hash);
     return this.state(parent, teacher, retirement);
@@ -25,7 +29,7 @@ class PreparedContribution {
     if (teacher?.typeVote) return { phase: 'voted', count, canCommit: false, canVote: false };
     if (retirement === 'unreadable') return { phase: 'retired', count, canCommit: !teacher, canVote: false };
     if (retirement === 'joined' || retirement === 'supported') return { phase: 'committed', count, canCommit: false, canVote: true };
-    if (!parent || (!parent.revealed && count === 0)) return { phase: 'missing', count, canCommit: false, canVote: false };
+    if (!parent || (!parent.revealed && count === 0)) return { phase: 'missing', count, canCommit: Boolean(this.publicLibrary) && !teacher, canVote: false };
     if (!parent.revealed) return { phase: 'waiting', count, canCommit: !teacher && count === 1, canVote: false };
     return { phase: teacher ? 'committed' : 'revealed', count, canCommit: !teacher, canVote: Boolean(teacher) };
   }
@@ -36,7 +40,10 @@ class PreparedContribution {
       const state = await this.inspect();
       if (startQuorum && state.phase !== 'retired') throw new Error('Only a retired template can start a new quorum');
       if (!state.canCommit) throw new Error('A paste cannot start or repeat a production commitment');
-      const receipt = await this.client.commitTemplate({ hash: this.value.hash, source: 'paste', anchors: [...this.value.anchors], onDeviceAudit: true, canaries: [...this.canaries], ...(startQuorum ? { startQuorum: true as const } : {}) });
+      if (this.publicLibrary && (startQuorum || state.phase === 'retired' || state.phase === 'revealed')) throw new Error('Public-library requires an unrevealed template');
+      const receipt = await this.client.commitTemplate(this.publicLibrary
+        ? { hash: this.value.hash, source: 'public-library', anchors: [...this.value.anchors], onDeviceAudit: false, canaries: [...this.canaries], ...this.publicLibrary }
+        : { hash: this.value.hash, source: 'paste', anchors: [...this.value.anchors], onDeviceAudit: true, canaries: [...this.canaries], ...(startQuorum ? { startQuorum: true as const } : {}) });
       return this.state(receipt.parent, receipt.teacher, receipt.retirement);
     } finally { this.busy = false; }
   }
@@ -49,6 +56,28 @@ class PreparedContribution {
       return this.state(receipt.parent, receipt.teacher);
     } finally { this.busy = false; }
   }
+}
+export async function preparePublicLibraryContribution(client: ContributionClient, teacher: Pick<ReturnType<typeof createPublicTeacher>, 'prepare'>,
+  sampleSetId: string, signal?: AbortSignal): Promise<PreparedContribution> {
+  if (signal?.aborted) throw new TeacherError('cancelled');
+  const set = typeof sampleSetId === 'string' && sampleSetId === 'zunvella-credit'
+    ? PUBLIC_SAMPLE_SETS.find(item => item.id === sampleSetId) : undefined;
+  if (!set) throw new TeacherError('source', undefined, 'SOURCE', 'public-library-id');
+  const result = await teacher.prepare(set.id, signal);
+  const origin = result.inferenceSource;
+  if (!['on_device', 'in_cloud'].includes(origin) || !result.calls.length ||
+      result.calls.some(call => call.inferenceSource !== 'on_device' && call.inferenceSource !== 'in_cloud') ||
+      origin !== (result.calls.some(call => call.inferenceSource === 'in_cloud') ? 'in_cloud' : 'on_device')) throw new TeacherError('source', origin);
+  const prepared = result.prepared;
+  const expected = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors;
+  if (!('source' in prepared) || prepared.source !== 'paste' || prepared.observedSource !== false ||
+      serialize(expected) !== prepared.canonical || serialize(prepared.anchors) !== prepared.canonical ||
+      result.commitDisclosure.hash !== prepared.hash || await skeletonHash(prepared.anchors) !== prepared.hash ||
+      await typingDigest(prepared.typing) !== prepared.typingDigest) throw new TeacherError('response');
+  await installFrame({ hash: prepared.hash, canonical: prepared.canonical, typing: prepared.typing });
+  if (signal?.aborted) throw new TeacherError('cancelled');
+  return new PreparedContribution(client, structuredClone(prepared), [...result.canaries], result.copiedValueCount,
+    { sampleSetId: 'zunvella-credit', inferenceSource: origin });
 }
 /** This entry point runs the teaching service; it never accepts an imported preparation or QR object. */
 export async function prepareTeacherContribution(client: ContributionClient, service: Pick<TeachingService, 'preparePublic'>,

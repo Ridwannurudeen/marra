@@ -10,6 +10,8 @@ import { syntheticSnapshot } from './reader/fixture';
 const source = vi.hoisted(() => ({
   listLibrary: vi.fn(), getContracts: vi.fn(), getProofSheet: vi.fn(), loadSetup: vi.fn(),
   getTemplate: vi.fn(), inspectContribution: vi.fn(), teacherAvailability: vi.fn(), prepareContribution: vi.fn(),
+  publicPrepare: vi.fn(), publicTeacher: vi.fn(), preparePublicContribution: vi.fn(),
+  publicInspect: vi.fn(), publicCommit: vi.fn(), publicVote: vi.fn(),
 }));
 vi.mock('../src/data', async () => ({
   ...await import('../src/data/errors'),
@@ -23,7 +25,10 @@ vi.mock('../src/teacher/nano', async original => ({
   ...await original<typeof import('../src/teacher/nano')>(), getTeacherAvailability: source.teacherAvailability,
 }));
 vi.mock('../src/teacher/firebase', () => ({ createFirebaseTeacher: vi.fn(), initializeTeacherDownload: vi.fn() }));
-vi.mock('../src/teacher/contribution', () => ({ prepareTeacherContribution: source.prepareContribution }));
+vi.mock('../src/teacher/contribution', () => ({
+  prepareTeacherContribution: source.prepareContribution, preparePublicLibraryContribution: source.preparePublicContribution,
+}));
+vi.mock('../src/teacher/public', () => ({ createPublicTeacher: source.publicTeacher }));
 
 class DeskElement extends EventTarget {
   innerHTML = '';
@@ -51,18 +56,250 @@ const cases: { state: string; support: Record<string, number>; plans: Record<str
   { state: 'active without a verified name', support: { [pair]: 2 }, plans: { [pair]: credit }, name: ui.pending, kind: ui.moneyIn, verifiedNames: {} },
 ];
 
-beforeEach(() => { vi.resetModules(); vi.clearAllMocks(); source.loadSetup.mockResolvedValue(null); });
+beforeEach(() => {
+  vi.resetModules(); vi.clearAllMocks(); source.loadSetup.mockResolvedValue(null);
+  source.publicTeacher.mockReturnValue({ prepare: source.publicPrepare });
+  source.publicInspect.mockResolvedValue({ phase: 'missing', count: 0, canCommit: true, canVote: false });
+  source.publicCommit.mockResolvedValue({ phase: 'committed', count: 1, canCommit: false, canVote: false });
+  source.publicVote.mockResolvedValue({ phase: 'voted', count: 2, canCommit: false, canVote: false });
+  source.preparePublicContribution.mockImplementation(async (_client, teacher, sampleSetId, signal) => ({
+    ...await teacher.prepare(sampleSetId, signal), inspect: source.publicInspect, commit: source.publicCommit, vote: source.publicVote,
+  }));
+});
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 function mockDeskNodes(): (selector: string) => DeskElement {
   const nodes = new Map<string, DeskElement>();
   const node = (selector: string): DeskElement => {
-    if (!nodes.has(selector)) nodes.set(selector, new DeskElement());
+    if (!nodes.has(selector)) {
+      const element = new DeskElement();
+      if (selector === '#public-teacher-result') {
+        let html = '';
+        Object.defineProperty(element, 'innerHTML', {
+          get: () => html,
+          set: (value: string) => {
+            html = value;
+            nodes.delete('#public-contribute');
+          },
+        });
+      }
+      nodes.set(selector, element);
+    }
     return nodes.get(selector)!;
   };
   vi.stubGlobal('document', { querySelector: node, querySelectorAll: () => [] });
   return node;
 }
+
+it.each(['available', 'unavailable', 'error'])('offers public samples when private teaching is %s', async availability => {
+  const node = mockDeskNodes();
+  if (availability === 'error') source.teacherAvailability.mockRejectedValue(new Error('Unavailable'));
+  else source.teacherAvailability.mockResolvedValue(availability);
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { showDesk } = await import('../src/desk');
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  const section = node('#main').innerHTML.match(/<section id="public-teacher"[\s\S]*?<\/section>/)?.[0];
+  expect(section).toContain(ui.publicTeacherTitle);
+  expect(section).toContain('PREFER_ON_DEVICE');
+  expect(section).toContain('<select id="public-sample-set">');
+  expect(section).not.toContain('<textarea');
+  if (availability === 'unavailable') {
+    expect(node('#teacher-body').innerHTML).toContain(ui.publicPrivateUnavailableHelp);
+    expect(node('#teacher-body').innerHTML).not.toContain(ui.noNanoHelp);
+  }
+  expect(source.publicTeacher).not.toHaveBeenCalled();
+});
+
+it.each(['on_device', 'in_cloud'] as const)('offers sharing only after a public draft from %s and copies escaped Rules literals', async origin => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { PUBLIC_SAMPLE_SETS } = await import('../src/data/public-samples');
+  const { showDesk } = await import('../src/desk');
+  const prompt = 'Fixed public prompt\n' + PUBLIC_SAMPLE_SETS[0].samples[0].text;
+  source.publicTeacher.mockImplementation((_config, onCall) => ({ prepare: source.publicPrepare.mockImplementation(async () => {
+    onCall({ prompt, inferenceSource: origin });
+    onCall({ prompt: 'Device public prompt', inferenceSource: 'on_device' });
+    return { inferenceSource: origin, prepared: { hash, canonical: "\u001fPublic <template>\\'\u001e", anchors: ['Public ', ' template'], typing: { slots: ['amount'] }, typingDigest: digest } };
+  }) }));
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  expect(node('#main').innerHTML).not.toContain('id="public-contribute"');
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="copy-public-canonical"');
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  node('#teacher-samples').value = 'Private pasted alert';
+  node('#public-sample-set').value = PUBLIC_SAMPLE_SETS[0].id;
+  node('#teach-public').click();
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="public-contribute"');
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain('id="public-contribute"'));
+  expect(source.preparePublicContribution).toHaveBeenCalledWith(source, expect.objectContaining({ prepare: source.publicPrepare }), 'zunvella-credit', expect.any(AbortSignal));
+  expect(source.publicPrepare.mock.calls[0]).toEqual([PUBLIC_SAMPLE_SETS[0].id, expect.any(AbortSignal)]);
+  expect(node('#public-teacher-result').innerHTML).toContain(hash);
+  expect(node('#public-teacher-result').innerHTML).toContain('Public ');
+  expect(node('#public-teacher-result').innerHTML).toContain(ui.publicAgreement);
+  expect(node('#public-teacher-result').innerHTML).toContain(origin === 'on_device' ? ui.publicOnDevice : ui.publicInCloud);
+  expect(node('#public-teacher-result').innerHTML).not.toContain('Private pasted alert');
+  node('#copy-public-canonical').click();
+  expect(writeText).toHaveBeenCalledWith(String.raw`'\u001fPublic <template>\\\'\u001e'`);
+  expect(node('#public-teacher-result').innerHTML).toContain('Copy canonical Rules literal');
+  expect(node('#public-teacher-result').innerHTML).toContain('Typing digest (Rules literal)');
+  expect(node('#public-teacher-result').innerHTML).toContain(digest);
+  node('#copy-public-typing-digest').click();
+  expect(writeText).toHaveBeenLastCalledWith(`'${digest}'`);
+  expect(node('#public-teacher-evidence').innerHTML.includes(ui.publicInCloud)).toBe(origin === 'in_cloud');
+  expect(node('#public-teacher-evidence').innerHTML).toContain(ui.publicOnDevice);
+  expect(node('#public-teacher-evidence').innerHTML).toContain(ui.publicCloudReceived);
+  expect(node('#public-teacher-evidence').innerHTML.includes(prompt)).toBe(origin === 'in_cloud');
+  expect(node('#public-teacher-evidence').innerHTML).not.toContain('Device public prompt');
+  expect(node('#public-teacher-evidence').innerHTML).not.toContain('Private pasted alert');
+  expect(source.prepareContribution).not.toHaveBeenCalled();
+  expect(source.inspectContribution).not.toHaveBeenCalled();
+  expect(source.publicInspect).not.toHaveBeenCalled();
+  node('#public-contribute').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain(ui.commitPrepared));
+  node('#public-contribute').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain(ui.committedShape));
+  expect(source.publicCommit).toHaveBeenCalledWith();
+  expect(node('#public-teacher-result').innerHTML).toContain(ui.publicAgreement);
+  node('#teach-public').click();
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="public-contribute"');
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain('id="public-contribute"'));
+  expect(node('#teach-public').disabled).toBe(false);
+});
+
+it('keeps debit public samples as drafts without a contribution action', async () => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  source.publicPrepare.mockResolvedValue({ prepared: { hash, canonical: "Public debit\\'\u001f\u001e", anchors: ['Public ', ' debit'], typing: { slots: ['amount'] }, typingDigest: digest } });
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { showDesk } = await import('../src/desk');
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  node('#public-sample-set').value = 'zunvella-debit';
+  node('#teach-public').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain(ui.publicDraft));
+  expect(node('#public-teacher-result').innerHTML).toContain('id="copy-public-canonical"');
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="public-contribute"');
+  expect(source.preparePublicContribution).not.toHaveBeenCalled();
+  expect(node('#public-teacher-result').innerHTML).toContain('Copy canonical Rules literal');
+  node('#copy-public-canonical').click();
+  expect(writeText).toHaveBeenCalledWith(String.raw`'Public debit\\\'\u001f\u001e'`);
+  node('#copy-public-typing-digest').click();
+  expect(writeText).toHaveBeenLastCalledWith(`'${digest}'`);
+});
+
+it('uses the existing sign-in refusal and receipt messages for public contributions', async () => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  source.publicPrepare.mockResolvedValue({ inferenceSource: 'in_cloud', prepared: { hash, canonical: 'Public credit', anchors: ['Public ', ' credit'], typing: { slots: ['amount'] }, typingDigest: digest } });
+  source.publicCommit.mockRejectedValueOnce(new Error('Verified Google sign-in required'));
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { showDesk } = await import('../src/desk');
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  node('#public-sample-set').value = 'zunvella-credit';
+  node('#teach-public').click();
+  await vi.waitFor(() => {
+    expect(node('#public-teacher-result').innerHTML).toMatch(new RegExp(`id="public-contribute">[\\s\\S]*?</svg>${ui.reviewLookup}</button>`));
+    expect(node('#public-contribute').disabled).toBe(false);
+  });
+  node('#public-contribute').click();
+  await vi.waitFor(() => {
+    expect(node('#public-teacher-result').innerHTML).toMatch(new RegExp(`id="public-contribute">[\\s\\S]*?</svg>${ui.commitPrepared}</button>`));
+    expect(node('#public-contribute').disabled).toBe(false);
+  });
+  expect(source.publicInspect).toHaveBeenCalledOnce();
+  expect(source.publicCommit).not.toHaveBeenCalled();
+  node('#public-contribute').click();
+  await vi.waitFor(() => {
+    expect(node('#public-contribution-status').innerHTML).toContain(ui.googleRequired);
+    expect(node('#public-contribute').disabled).toBe(false);
+  });
+  expect(source.publicCommit).toHaveBeenCalledOnce();
+  source.publicCommit.mockResolvedValueOnce({ phase: 'committed', count: 2, canCommit: false, canVote: true });
+  node('#public-contribute').click();
+  await vi.waitFor(() => {
+    expect(node('#public-teacher-result').innerHTML).toContain(ui.committedShape);
+    expect(node('#public-teacher-result').innerHTML).toMatch(new RegExp(`id="public-contribute">[\\s\\S]*?</svg>${ui.votePrepared}</button>`));
+    expect(node('#public-contribute').disabled).toBe(false);
+  });
+  expect(source.publicCommit).toHaveBeenCalledTimes(2);
+  node('#public-contribute').click();
+  await vi.waitFor(() => {
+    expect(node('#public-teacher-result').innerHTML).toContain(ui.typeVoteSaved);
+    expect(node('#public-contribute').disabled).toBe(false);
+  });
+  expect(source.publicVote).toHaveBeenCalledOnce();
+});
+
+it('shows a third public account that the template is already released without repeating lookup', async () => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  source.publicPrepare.mockResolvedValue({ inferenceSource: 'in_cloud', prepared: { hash, canonical: 'Public credit',
+    anchors: ['Public ', ' credit'], typing: { slots: ['amount'] }, typingDigest: digest } });
+  source.publicInspect.mockResolvedValue({ phase: 'revealed', count: 2, canCommit: true, canVote: false });
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { showDesk } = await import('../src/desk');
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  node('#public-sample-set').value = 'zunvella-credit';
+  node('#teach-public').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain('id="public-contribute"'));
+  node('#public-contribute').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain('id="public-contribute" disabled'));
+  expect(node('#public-teacher-result').innerHTML).toContain('This public template is already released.');
+  expect(node('#public-teacher-result').innerHTML).not.toContain(ui.reviewLookup);
+  node('#public-contribute').click();
+  expect(source.publicInspect).toHaveBeenCalledOnce();
+  expect(source.publicCommit).not.toHaveBeenCalled();
+  expect(source.publicVote).not.toHaveBeenCalled();
+});
+
+it('rejects a pasted value substituted for a public sample id before making a factory', async () => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { showDesk } = await import('../src/desk');
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  node('#public-sample-set').value = 'Private pasted alert';
+  node('#teach-public').click();
+  expect(node('#public-teacher-result').innerHTML).toContain(ui.invalidInput);
+  expect(source.publicTeacher).not.toHaveBeenCalled();
+  expect(source.publicPrepare).not.toHaveBeenCalled();
+});
+
+it('keeps an unconfirmed public request visible without claiming a cloud result', async () => {
+  const node = mockDeskNodes();
+  source.teacherAvailability.mockResolvedValue('unavailable');
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('location', { pathname: '/teacher', search: '' });
+  const { PUBLIC_SAMPLE_SETS } = await import('../src/data/public-samples');
+  const { showDesk } = await import('../src/desk');
+  const prompt = 'Public request <untrusted text>';
+  source.publicTeacher.mockImplementation((_config, onCall) => ({ prepare: source.publicPrepare.mockImplementation(async () => {
+    onCall({ prompt, inferenceSource: null });
+    throw new Error('Unconfirmed public call');
+  }) }));
+  await showDesk(new DeskElement() as unknown as HTMLElement);
+  node('#public-sample-set').value = PUBLIC_SAMPLE_SETS[0].id;
+  node('#teach-public').click();
+  await vi.waitFor(() => expect(node('#public-teacher-result').innerHTML).toContain(ui.publicFailed));
+  const evidence = node('#public-teacher-evidence').innerHTML;
+  expect(evidence).toContain(ui.publicSourceUnconfirmed);
+  expect(evidence).toContain(ui.publicNoCloudCalls);
+  expect(evidence).toContain(ui.publicUnconfirmedRequests);
+  expect(evidence).toContain('Public request &lt;untrusted text&gt;');
+  expect(evidence).not.toContain('<untrusted text>');
+  expect(source.prepareContribution).not.toHaveBeenCalled();
+  expect(source.publicCommit).not.toHaveBeenCalled();
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="public-contribute"');
+  expect(node('#public-teacher-result').innerHTML).not.toContain('id="copy-public-canonical"');
+});
 
 describe.each([
   { route: '/library', input: '#known-hash', control: '#hash-lookup', event: 'submit', request: source.getTemplate },
@@ -414,6 +651,10 @@ it.each([
     nodes.get('#prepare')!.click();
     await vi.waitFor(() => expect(nodes.get('#teacher-result')!.innerHTML).toContain(ui.reviewLookup));
     expect(source.prepareContribution.mock.calls[0][3]).toBe(hash);
+    expect(source.prepareContribution.mock.calls[0][2]).toEqual([]);
+    expect(source.preparePublicContribution).not.toHaveBeenCalled();
+    expect(nodes.get('#teacher-result')!.innerHTML).not.toContain('id="copy-public-canonical"');
+    expect(nodes.get('#teacher-result')!.innerHTML).not.toContain('id="public-contribute"');
     nodes.get('#contribute')!.click();
     await vi.waitFor(() => expect(nodes.get('#teacher-result')!.innerHTML).toContain(phase === 'retired' ? ui.templateRetired : phase === 'waiting' ? ui.waiting : ui.reveal));
     expect(nodes.get('#teacher-result')!.innerHTML).toContain(canCommit ? ui.commitPrepared : ui.reviewLookup);

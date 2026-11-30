@@ -3,7 +3,10 @@ import { serialize, skeletonHash, typingDigest, type PreparedTeaching, type Typi
 import { googleMember, composeCommit, composeTypeVote, type Operation, type ProtocolState, type TeacherDocument, type TemplateDocument } from '../../src/data/protocol';
 import { TemplateRetiredError } from '../../src/data/errors';
 import type { ContributionReceipt, DataClient } from '../../src/data';
-import { prepareTeacherContribution } from '../../src/teacher/contribution';
+import { preparePublicLibraryContribution, prepareTeacherContribution } from '../../src/teacher/contribution';
+import { buildStructure } from '../../../engine/ts/src/index';
+import { PUBLIC_SAMPLE_SETS } from '../../src/data/public-samples';
+import type { PublicTeachingResult } from '../../src/teacher/public';
 import type { TeachingService } from '../../src/teacher/teaching';
 const anchors = ['Kite Bank posted debit ', ' to ', ' balance ', ' end'];
 const typing: TypingPlan = { version: 'TYPING-A', direction: 'debit', moneyProfile: 'NGN_DOT', slots: ['amount','counterparty','balance'] };
@@ -23,8 +26,9 @@ function fixture(initialParent: TemplateDocument | null = { revealed: false, tru
   }
   const client = {
     inspectContribution: vi.fn(async (): Promise<Awaited<ReturnType<DataClient['inspectContribution']>>> => ({ parent, teacher })),
-    commitTemplate: vi.fn(async (input: { hash: string; source: 'listener'|'paste'; anchors?: readonly string[]; onDeviceAudit: true }): Promise<ContributionReceipt> => {
-      const operations = await composeCommit(input.hash,input.source,input.anchors,input.onDeviceAudit,state());
+    commitTemplate: vi.fn(async (input: Parameters<DataClient['commitTemplate']>[0]): Promise<ContributionReceipt> => {
+      const operations = await composeCommit(input.hash,input.source,input.anchors,input.onDeviceAudit,state(),undefined,input.startQuorum,
+        input.source === 'public-library' ? { sampleSetId: input.sampleSetId, inferenceSource: input.inferenceSource } : undefined);
       await disclosure(operations); return apply(operations);
     }),
     castTypeVote: vi.fn(async (hash: string, plan: TypingPlan) => {
@@ -37,6 +41,69 @@ function fixture(initialParent: TemplateDocument | null = { revealed: false, tru
   return { client, service, result, disclosure, disclosures, state, setTeacher(value: TeacherDocument) { teacher = value; }, setParent(value: TemplateDocument) { parent = value; } };
 }
 describe('explicit teacher contribution flow', () => {
+  async function publicFixture(origin: 'on_device' | 'in_cloud' = 'in_cloud') {
+    const flow = fixture(null), set = PUBLIC_SAMPLE_SETS[0];
+    const publicAnchors = buildStructure(set.samples.map(sample => sample.text), [set.bankName]).anchors;
+    const publicTyping: TypingPlan = { version: 'TYPING-A', direction: 'credit', moneyProfile: 'NGN_DOT', slots: publicAnchors.slice(1).map(() => 'other') };
+    const hash = await skeletonHash(publicAnchors);
+    const result: PublicTeachingResult = { prepared: { anchors: publicAnchors, canonical: serialize(publicAnchors), hash,
+      typing: publicTyping, typingDigest: await typingDigest(publicTyping), source: 'paste', observedSource: false },
+      inferenceSource: origin, commitDisclosure: { hash }, calls: [{ prompt: 'public-fixture', inferenceSource: origin }],
+      canaries: set.samples.map(sample => sample.text), copiedValueCount: 4 };
+    const teacher = { prepare: vi.fn(async () => result) };
+    return { flow, result, teacher, set };
+  }
+  it.each(['on_device', 'in_cloud'] as const)('contributes only the selected library draft with honest %s provenance', async origin => {
+    const { flow, result, teacher, set } = await publicFixture(origin);
+    const review = await preparePublicLibraryContribution(flow.client, teacher, set.id);
+    expect(teacher.prepare).toHaveBeenCalledWith(set.id, undefined);
+    expect(review.inferenceSource).toBe(origin);
+    expect(await review.inspect()).toMatchObject({ phase: 'missing', canCommit: true, canVote: false });
+    await expect(review.commit()).resolves.toMatchObject({ count: 1, canCommit: false, canVote: false });
+    expect(flow.client.commitTemplate).toHaveBeenCalledWith({ hash: result.prepared.hash, anchors: result.prepared.anchors,
+      source: 'public-library', onDeviceAudit: false, sampleSetId: set.id, inferenceSource: origin, canaries: result.canaries });
+    expect(flow.state().teacher).toMatchObject({ source: 'public-library', onDeviceAudit: false, inferenceSource: origin,
+      canonical: result.prepared.canonical, anchors: result.prepared.anchors });
+    await expect(review.commit()).rejects.toThrow('repeat');
+    await expect(review.vote()).rejects.toThrow('revealed');
+  });
+  it.each(['', 'private pasted alert', 'zunvella-debit'])('rejects non-vetted selection %s before drafting', async id => {
+    const { flow, teacher } = await publicFixture();
+    await expect(preparePublicLibraryContribution(flow.client, teacher, id)).rejects.toMatchObject({ validationCheck: 'public-library-id' });
+    expect(teacher.prepare).not.toHaveBeenCalled();
+    expect(flow.client.inspectContribution).not.toHaveBeenCalled();
+  });
+  it('rejects private content relabelled as a public-library result', async () => {
+    const { flow, teacher, result } = await publicFixture();
+    result.prepared = { ...structuredClone(prepared), source: 'paste', observedSource: false };
+    result.commitDisclosure.hash = prepared.hash;
+    await expect(preparePublicLibraryContribution(flow.client, teacher, 'zunvella-credit')).rejects.toThrow('response');
+    expect(flow.client.inspectContribution).not.toHaveBeenCalled();
+    expect(flow.client.commitTemplate).not.toHaveBeenCalled();
+  });
+  it('records mixed calls as cloud and rejects an on-device claim for them', async () => {
+    const { flow, teacher, result } = await publicFixture();
+    Object.assign(result, { calls: [...result.calls, { prompt: 'public-device-fixture', inferenceSource: 'on_device' }] });
+    expect((await preparePublicLibraryContribution(flow.client, teacher, 'zunvella-credit')).inferenceSource).toBe('in_cloud');
+    result.inferenceSource = 'on_device';
+    await expect(preparePublicLibraryContribution(flow.client, teacher, 'zunvella-credit')).rejects.toThrow('source');
+  });
+  it('cancels a public draft before any contribution becomes available', async () => {
+    const { flow, teacher } = await publicFixture(), controller = new AbortController();
+    controller.abort();
+    await expect(preparePublicLibraryContribution(flow.client, teacher, 'zunvella-credit', controller.signal)).rejects.toThrow('cancelled');
+    expect(teacher.prepare).not.toHaveBeenCalled();
+  });
+  it('refuses a cloud-drafted template without claiming an on-device audit or sending a contribution', async () => {
+    const flow = fixture();
+    Object.assign(flow.result, { inferenceSource: 'in_cloud' });
+    await expect(prepareTeacherContribution(flow.client, flow.service, [], prepared.hash)).rejects.toMatchObject({
+      reason: 'source', inferenceSource: 'in_cloud',
+    });
+    expect(flow.client.inspectContribution).not.toHaveBeenCalled();
+    expect(flow.client.commitTemplate).not.toHaveBeenCalled();
+    expect(flow.client.castTypeVote).not.toHaveBeenCalled();
+  });
   it('refuses a missing selected commitment before starting the teacher', async () => {
     const flow = fixture();
     await expect(prepareTeacherContribution(flow.client, flow.service, [], '')).rejects.toMatchObject({

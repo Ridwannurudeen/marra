@@ -69,7 +69,7 @@ describe('two separate production build roots', () => {
     expect(bytes).not.toMatch(/MARRA-READER-|MARRA-SETUP|firestore\.googleapis|identitytoolkit\.googleapis|securetoken\.googleapis|marra-reader|MARRA-B2-1|leakedNameTokens|kopa-1/i);
   });
 
-  it('delegates only the model to the named child and preserves the reader connection policy', () => {
+  it('delegates the unknown model to the named child and preserves the public teacher reader connection policy', () => {
     const raw = readFileSync(join(web, 'index.html'), 'utf8');
     const blocked = readerHosting(raw, null);
     const live = readerHosting(raw, synthetic);
@@ -77,7 +77,11 @@ describe('two separate production build roots', () => {
     expect(live.headers['Content-Security-Policy']).toBe(base.replace('frame-src ', 'frame-src https://companion.invalid '));
     expect(live.html).toBe(raw.replace('frame-src ', 'frame-src https://companion.invalid '));
     expect(live.headers['Permissions-Policy']).toMatch(/microphone=\(self\).*language-model=\(self "https:\/\/companion\.invalid"\)/);
-    expect(live.headers['Content-Security-Policy']).not.toContain('firebasevertexai.googleapis.com');
+    for (const policy of [base, live.headers['Content-Security-Policy']]) {
+      const connect = policy.split('; ').find(part => part.startsWith('connect-src'))!.split(' ').slice(1);
+      expect(connect.filter(source => /firebasevertexai|generativelanguage|aiplatform/.test(source))).toEqual(['https://firebasevertexai.googleapis.com']);
+      expect(connect.join(' ')).not.toMatch(/\*|generativelanguage|aiplatform/);
+    }
     const child = companionHeaders(parentOrigin);
     expect(child['Content-Security-Policy'].split('; ').find(part => part.startsWith('connect-src'))?.split(' ').slice(1)).toEqual([
       'https://content-firebaseappcheck.googleapis.com', 'https://recaptchaenterprise.googleapis.com', 'https://www.google.com/recaptcha/',

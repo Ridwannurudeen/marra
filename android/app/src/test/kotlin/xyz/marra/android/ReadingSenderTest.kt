@@ -458,4 +458,21 @@ class ReadingSenderTest {
             assertTrue(server.writes.isEmpty())
         } finally { graph.speech.close() }
     }
+
+    @Test fun aPublicSenderIdBindingKeepsThePlainBankNameInTheReadResult() = runTest(dispatcher) {
+        val library = LibraryDownload(read = { path, _ -> when (path) {
+            "settings/contracts" -> F.contracts
+            "models/${F.modelKey}" -> F.model
+            "templates/${F.hash}" -> F.parent(2)
+            "retired/${F.hash}" -> null
+            "readings/${F.hash}/confirmed/${F.digest}" -> F.record
+            else -> error("Unexpected fixture read: $path")
+        } }, page = { emptyList() }).load(listOf(F.hash), listOf("en"), emptySet()).snapshot
+        val server = Server()
+        val graph = observed(server, library = library)
+        try {
+            assertEquals("matched", graph.state.value.result?.status)
+            assertEquals("Kopa Bank", graph.state.value.result?.sender)
+        } finally { graph.speech.close() }
+    }
 }

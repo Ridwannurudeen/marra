@@ -19,6 +19,7 @@ import marra.*
 import xyz.marra.ai.*
 import xyz.marra.android.data.*
 import xyz.marra.device.*
+import xyz.marra.device.ArrivalSpeechQueue.Playback
 import xyz.marra.protocol.SetupQr
 import xyz.marra.protocol.UsageMigrationRequired
 import xyz.marra.protocol.AdminRetirementRequired
@@ -85,7 +86,7 @@ class AppGraph(
     private val restoreTime = System.currentTimeMillis()
     private val arrivalSpeech = ArrivalSpeechQueue(
         { context.getSystemService(KeyguardManager::class.java).isDeviceLocked },
-        { mutable.value.preferences }, ::speak,
+        { mutable.value.preferences }, { result, onComplete -> speak(result, onComplete) },
     )
     val speech = LocalSpeech(context) { ready ->
         mutable.update { it.copy(voiceReady = ready) }
@@ -318,17 +319,27 @@ class AppGraph(
     override fun onCoverageGap() { reader.markCoverageGap() }
     fun onUnlock() { if (notificationPackages.intake != null) arrivalSpeech.flush() }
 
-    private fun speak(result: ReaderResult): Boolean {
-        if (result.status in listOf("duplicate", "suspended")) return false
+    private fun speak(result: ReaderResult, onComplete: ((Boolean) -> Unit)? = null): Playback {
+        if (result.status in listOf("duplicate", "suspended")) return Playback.DROP
         val language = mutable.value.preferences.language
         val parts = reviewedSpeech(result, language) { speech.hasReviewedClip(language, it) }
-        if (parts == null) {
+        if (parts.isNullOrEmpty()) {
             mutable.update { it.copy(voiceReady = false, status = "Reviewed speech is unavailable for this language.") }
-            return false
+            return Playback.DROP
         }
-        val started = speech.speak(parts, language)
+        if (onComplete == null) arrivalSpeech.onInterrupted()
+        var starting = true
+        var completed = false
+        val started = speech.speak(parts, language, onComplete ?: {
+            if (starting) completed = true else arrivalSpeech.flush()
+        })
+        starting = false
         mutable.update { it.copy(voiceReady = started) }
-        return started
+        if (onComplete == null) {
+            if (started) arrivalSpeech.remove(result)
+            if (!started || completed) arrivalSpeech.flush()
+        }
+        return if (started) Playback.STARTED else Playback.RETRY
     }
 
     fun replay() {
@@ -339,6 +350,7 @@ class AppGraph(
         }
         val result = mutable.value.result
         if (result == null) {
+            arrivalSpeech.onInterrupted()
             val started = speech.speak(listOf(SpeechPart("Marra is ready. Ask a helper to set up your language and alerts.")), "en")
             mutable.update { it.copy(voiceReady = started) }
         } else if (result.status == "duplicate") {
@@ -399,6 +411,7 @@ class AppGraph(
             message("Download reviewed $language audio before choosing this voice.")
             return
         }
+        arrivalSpeech.onInterrupted()
         val started = speech.speak(listOf(SpeechPart(ENGLISH_PHRASES.getValue("private-message"), "private-message")), language)
         mutable.update { it.copy(voiceReady = started) }
     }
@@ -540,7 +553,7 @@ class AppGraph(
                 "language" to preferences.language, "packages" to mutable.value.enabledPackages.sorted()).toString()) }
             mutable.update { it.copy(result = practice.result, original = practice.originalText, practice = true,
                 preferences = preferences, source = "NO MODEL", status = "Practice session ${practice.sessionId}") }
-            arrivalSpeech.enqueue(practice.result)
+            speak(practice.result)
         }
     }
 

@@ -77,6 +77,29 @@ it('applies the correct CSP directives to static resources and connections and r
   expect(decision('https://content-firebaseappcheck.googleapis.com/v1/projects/demo/apps/app:exchangeRecaptchaEnterpriseToken', 'POST', 'fetch')).toBe('allow');
 });
 
+it('admits only CSP-listed public teacher POST connections from the reader', () => {
+  const reader = 'https://reader.invalid', companion = 'https://companion.invalid';
+  const model = 'https://firebasevertexai.googleapis.com';
+  const endpoint = model + '/v1/models/example:generateContent';
+  const csp = "default-src 'none'; connect-src " + model;
+  for (const kind of ['fetch', 'xhr']) {
+    expect(requestDecision(endpoint, 'POST', kind, reader, companion, csp)).toBe('allow');
+    for (const method of ['GET', 'HEAD', 'OPTIONS', 'PUT', 'PATCH', 'DELETE'])
+      expect(requestDecision(endpoint, method, kind, reader, companion, csp)).toBe('modelRequests');
+  }
+  for (const kind of ['script', 'document', 'navigation', 'worker', 'websocket', 'other'])
+    expect(requestDecision(endpoint, 'POST', kind, reader, companion, csp)).toBe('modelRequests');
+  for (const policy of [null, "default-src 'none'; connect-src 'self'", 'connect-src *', 'connect-src https://*.googleapis.com'])
+    expect(requestDecision(endpoint, 'POST', 'fetch', reader, companion, policy)).toBe('modelRequests');
+  expect(requestDecision(endpoint, 'POST', 'fetch', companion, companion, csp)).toBe('modelRequests');
+  for (const origin of ['https://generativelanguage.googleapis.com', 'https://aiplatform.googleapis.com',
+    'https://us-central1-aiplatform.googleapis.com', 'https://firebasevertexai.googleapis.com.invalid',
+    'https://child.firebasevertexai.googleapis.com', 'https://firebasevertexai.googleapis.com:8443',
+    'http://firebasevertexai.googleapis.com', 'https://unlisted.invalid'])
+    expect(requestDecision(origin + '/v1/models/example:generateContent', 'POST', 'fetch', reader, companion,
+      csp + ' ' + origin)).toBe('modelRequests');
+});
+
 it('checks each external host against the directive for its own resource type', () => {
   const reader = 'https://reader.invalid', gstatic = 'https://www.gstatic.com/recaptcha/releases/fixture/recaptcha__en.js';
   const csp = "default-src 'none'; script-src 'self' https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self'; " +

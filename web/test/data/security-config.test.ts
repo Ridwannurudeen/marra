@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 const read = (path: string) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-const endpoints = ['https://identitytoolkit.googleapis.com', 'https://securetoken.googleapis.com', 'https://firestore.googleapis.com', 'https://content-firebaseappcheck.googleapis.com', 'https://www.google.com/recaptcha/', 'https://recaptchaenterprise.googleapis.com'];
+const endpoints = ['https://identitytoolkit.googleapis.com', 'https://securetoken.googleapis.com', 'https://firestore.googleapis.com', 'https://content-firebaseappcheck.googleapis.com', 'https://www.google.com/recaptcha/', 'https://firebasevertexai.googleapis.com', 'https://recaptchaenterprise.googleapis.com'];
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const productionConfig = {
   NODE_ENV: 'production',
@@ -28,7 +28,7 @@ describe('network disclosure boundary', () => {
     expect(JSON.parse(read('public/manifest.webmanifest'))).not.toHaveProperty('share_target');
     expect(read('service-worker.js')).not.toContain('/reader/share');
   });
-  it('ships only production Auth, Firestore and App Check connections in production HTML and Hosting CSP', () => {
+  it('ships only production Auth, Firestore, App Check and the exact public teacher model origin in HTML and Hosting CSP', () => {
     const meta = csp(buildHtml({}));
     const hosting = JSON.parse(read('hosting-headers.json')).headers[0].headers.find((header: { key: string }) => header.key === 'Content-Security-Policy').value;
     expect(meta).toBe(hosting.split('; frame-ancestors ')[0].replace('__FIREBASE_AUTH_DOMAIN__', productionConfig.VITE_FIREBASE_AUTH_DOMAIN));
@@ -37,15 +37,19 @@ describe('network disclosure boundary', () => {
     expect(hosting).toContain('https://__FIREBASE_AUTH_DOMAIN__');
     for (const policy of [meta, hosting, csp(read('index.html'))]) expect(policy).not.toMatch(/127\.0\.0\.1|localhost|demo-/);
     expect(meta).toContain('https://marra-placeholder.firebaseapp.com');
-    const connect = meta?.split(';').map(part => part.trim()).find(part => part.startsWith('connect-src '))?.split(/\s+/).slice(1);
-    expect(connect).toEqual(endpoints);
-    expect(connect?.join(' ')).not.toMatch(/\*|generativelanguage|firebasevertexai|aiplatform|https?:\/\/$/);
+    for (const policy of [meta, hosting, csp(read('index.html'))]) {
+      const connect = policy?.split(';').map((part: string) => part.trim()).find((part: string) => part.startsWith('connect-src '))?.split(/\s+/).slice(1);
+      expect(connect).toEqual(endpoints);
+      expect(connect?.filter((source: string) => /firebasevertexai|generativelanguage|aiplatform/.test(source))).toEqual(['https://firebasevertexai.googleapis.com']);
+      expect(connect?.join(' ')).not.toMatch(/\*|generativelanguage|aiplatform|https?:\/\/$/);
+    }
   }, 60_000);
   it('adds emulator connections and frames only with an explicit emulator build', () => {
     const meta = csp(buildHtml({ VITE_FIREBASE_MODE: 'emulator', VITE_FIREBASE_API_KEY: '', VITE_FIREBASE_AUTH_DOMAIN: '', VITE_FIREBASE_APP_ID: '', VITE_APP_CHECK_SITE_KEY: '' }));
     expect(meta).toContain('http://127.0.0.1:9099 http://127.0.0.1:8080');
     expect(meta).toContain('frame-src http://127.0.0.1:9099 https://demo-marra-web.firebaseapp.com');
-    expect(meta).not.toMatch(/__FIREBASE_AUTH_DOMAIN__|generativelanguage|firebasevertexai|aiplatform/);
+    expect(meta).toContain('https://firebasevertexai.googleapis.com');
+    expect(meta).not.toMatch(/__FIREBASE_AUTH_DOMAIN__|generativelanguage|aiplatform|\*/);
   }, 60_000);
   it.each(['', 'production', 'emualtor'])('refuses a build with mode %j and missing production config', mode => {
     expect(() => buildHtml({ VITE_FIREBASE_MODE: mode, VITE_FIREBASE_API_KEY: '', VITE_FIREBASE_AUTH_DOMAIN: '', VITE_FIREBASE_APP_ID: '', VITE_APP_CHECK_SITE_KEY: '' })).toThrow('Production Firebase configuration required');

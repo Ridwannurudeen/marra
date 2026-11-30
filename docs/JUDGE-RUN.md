@@ -6,7 +6,7 @@ Hosting was redeployed from public commit `71257d4` at about 15:45 UTC with anti
 
 ## Judge quick start
 
-Reader: https://marra-aad9c.web.app. Android APK: [marra-v0.1.2-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.2/marra-v0.1.2-sideload.apk) (release [v0.1.2](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.2)), SHA-256 `c11420e8743a844681e16286f2d2b2ba94bc7c2c50e3d44519cdc288a975ec6a`, versionCode 3, same signer as 0.1.0; installs over it.
+Reader: https://marra-aad9c.web.app. Android APK: [marra-v0.1.3-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.3/marra-v0.1.3-sideload.apk) (release [v0.1.3](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.3)), SHA-256 `fe4100f76e95ebb1d68a0a7be6a6d973e6c4a2f1cc2d8a05ec2ebab1339de68a`, versionCode 4, same signer as 0.1.0; installs over it.
 
 For Android, install the signed `sideloadRelease` APK outside Play. In Setup, use **Allow alerts, SMS and speech** and **Open alert access**; notification access must be on. Check both again after replacing an earlier APK. On a fresh install, **Only after I unlock** is off: Marra speaks on arrival, including while locked. The speaker button replays. Open Practice to hear the invented alert. On many brands the system stops closed apps, so Setup adds a step **5. Keep Marra awake** (Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei or Honor). Follow it: tap **Open Marra's app page** and, on Xiaomi, Redmi or Poco, also **Open the autostart list**, then turn on Autostart (or Background autostart) for Marra and set its Battery saver to No restrictions. Without it, the system will not start Marra for an SMS that arrives while the app is closed. Teaching needs available Gemini Nano and Google sign-in. Android will ask you to allow installs from your browser, and Play Protect may offer a scan; both are expected for an app installed outside Play. On Android 13 and later, a browser-installed APK can also show a **Restricted setting** warning; open Marra's App info, tap the three dots, then choose **Allow restricted settings**. A bank that sends from a sender ID or short code is bound for everyone once two accounts confirm it, so readers pair nothing; only a sender that is a phone number has to be paired on the phone, because a phone number cannot vouch for a bank.
 
@@ -18,11 +18,11 @@ Try these three web checks in under two minutes:
 
 Ordinary Chrome without Nano can run the reader, local preview and practice with a working local voice. Teaching requires Nano-capable Chrome with its on-device model ready. A phone without Nano remains a reader; it does not become a cloud teacher. Use canonical routes such as `/teacher`, without a trailing slash.
 
-### Hear a real SMS read aloud (two Android phones, about five minutes) `[PENDING: owner dry run]`
+### Hear a real SMS read aloud (two Android phones, about five minutes) (tested 30 Nov 2026 on v0.1.3: an SMS from a second phone, paired as the sender, was read aloud on a locked phone with Wi-Fi and mobile data off)
 
 No account needed.
 
-No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. `[PENDING: v0.1.2 dry run]`
+No second phone? Send the sample text to your own number from the same phone; the steps below are otherwise the same. `[PENDING: single-phone dry run]`
 
 1. On the reader phone, install the APK and open Marra. In Setup choose **Allow alerts, SMS and speech**, then **Open alert access** and turn Marra on. On Xiaomi, Redmi, Poco, Tecno, Infinix, itel, Oppo, realme, OnePlus, vivo, iQOO, Huawei or Honor phones, also complete Setup step **5. Keep Marra awake**: tap **Open Marra's app page** and, on Xiaomi, Redmi or Poco, also **Open the autostart list**, then turn on Autostart (or Background autostart) for Marra and set its Battery saver to No restrictions.
 2. In Setup choose **Get the alert library** and wait for a 'Library saved' message.

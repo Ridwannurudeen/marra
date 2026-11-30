@@ -4,6 +4,7 @@ const sdk = vi.hoisted(() => ({ getAI: vi.fn(), getGenerativeModel: vi.fn() }));
 vi.mock('firebase/ai', () => ({ ...sdk, InferenceMode: { ONLY_ON_DEVICE: 'only_on_device' }, InferenceSource: { ON_DEVICE: 'on_device' } }));
 import { createFirebaseTeacher, initializeTeacherDownload } from '../../src/teacher/firebase';
 import { TEXT_OPTIONS } from '../../src/teacher/nano';
+import { TeachingService } from '../../src/teacher/teaching';
 const app = {} as FirebaseApp;
 function browser(state = 'available') {
   const window = { LanguageModel: { availability: vi.fn().mockResolvedValue(state) }, top: {} };
@@ -11,8 +12,44 @@ function browser(state = 'available') {
   vi.stubGlobal('window', window);
   return window;
 }
-afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); vi.useRealTimers(); });
+afterEach(() => {
+  for (const [, options] of sdk.getGenerativeModel.mock.calls) {
+    expect(options.mode).toBe('only_on_device');
+    expect(options).not.toHaveProperty('inCloudParams');
+  }
+  vi.unstubAllGlobals(); vi.clearAllMocks(); vi.useRealTimers();
+});
 describe('pinned Firebase adapter', () => {
+  it('makes zero model calls for pasted private text when the browser has no LanguageModel API', async () => {
+    const host = { top: {} };
+    host.top = host;
+    vi.stubGlobal('window', host);
+    const generateContent = vi.fn();
+    sdk.getGenerativeModel.mockReturnValue({ generateContent });
+    const service = new TeachingService(createFirebaseTeacher(app));
+    await expect(service.extractPrivate('Private pasted alert: debit NGN 731.00')).rejects.toMatchObject({ reason: 'unavailable' });
+    expect(sdk.getAI).not.toHaveBeenCalled();
+    expect(sdk.getGenerativeModel).not.toHaveBeenCalled();
+    expect(generateContent).not.toHaveBeenCalled();
+  });
+  it('stops before generation if LanguageModel disappears after the availability check', async () => {
+    const host = { top: {} };
+    host.top = host;
+    const availability = vi.fn(async () => {
+      vi.stubGlobal('window', host);
+      return 'available';
+    });
+    vi.stubGlobal('window', { top: host, LanguageModel: { availability } });
+    const page = window as unknown as { top: unknown };
+    page.top = window;
+    const initializeDeviceModel = vi.fn();
+    const generateContent = vi.fn();
+    sdk.getGenerativeModel.mockReturnValue({ initializeDeviceModel, generateContent });
+    await expect(createFirebaseTeacher(app).complete('Private pasted alert', {})).rejects.toMatchObject({ reason: 'unavailable' });
+    expect(sdk.getGenerativeModel).toHaveBeenCalledOnce();
+    expect(initializeDeviceModel).not.toHaveBeenCalled();
+    expect(generateContent).not.toHaveBeenCalled();
+  });
   it('refuses a missing pinned adapter before initialization or generation', async () => {
     browser();
     const initializeDeviceModel = vi.fn();
@@ -149,7 +186,7 @@ describe('pinned Firebase adapter', () => {
     const model = { initializeDeviceModel: vi.fn().mockResolvedValue(undefined), generateContent: vi.fn().mockResolvedValue({ response: { inferenceSource: 'on_device', text: () => '{}' } }), chromeAdapter: { mode: 'only_on_device', oldSession: { destroy } } };
     sdk.getGenerativeModel.mockImplementation((_ai: unknown, options: unknown) => {
       expect(window.LanguageModel.availability).toHaveBeenCalledWith(TEXT_OPTIONS);
-      expect(options).toMatchObject({ mode: 'only_on_device', onDeviceParams: { createOptions: TEXT_OPTIONS, promptOptions: { responseConstraint: { type: 'object' } } } });
+      expect(options).toEqual({ mode: 'only_on_device', onDeviceParams: { createOptions: { ...TEXT_OPTIONS, signal: expect.any(AbortSignal) }, promptOptions: { responseConstraint: { type: 'object' } } } });
       return model;
     });
     const evidence = vi.fn();

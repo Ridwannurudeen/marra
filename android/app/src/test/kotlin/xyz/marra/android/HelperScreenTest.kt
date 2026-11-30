@@ -103,12 +103,12 @@ class HelperScreenTest {
 
     @Test fun unapprovedPreviewReleaseShowsSwitchedOffInsteadOfAnAction() { render(ModelRelease.PREVIEW) }
 
-    @Test fun releaseVersionAndFooterIdentify012() {
-        assertEquals(3, BuildConfig.VERSION_CODE)
-        assertEquals("0.1.2", BuildConfig.VERSION_NAME)
+    @Test fun releaseVersionAndFooterIdentify013() {
+        assertEquals(4, BuildConfig.VERSION_CODE)
+        assertEquals("0.1.3", BuildConfig.VERSION_NAME)
         renderReading(AppState(), expandTeaching = false)
         compose.onNodeWithText(if (BuildConfig.USE_EMULATORS) "Firebase emulators · demo-marra-android"
-            else "Marra 0.1.2").performScrollTo().assertIsDisplayed()
+            else "Marra 0.1.3").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun xiaomiKeepAwakeFollowsPracticeWithoutPushingPracticeOffscreen() {
