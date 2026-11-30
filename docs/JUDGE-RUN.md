@@ -6,9 +6,9 @@ Hosting was redeployed from public commit `71257d4` at about 15:45 UTC with anti
 
 ## Judge quick start
 
-Reader: https://marra-aad9c.web.app. Android APK: [marra-v0.1.0-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.0/marra-v0.1.0-sideload.apk) (release [v0.1.0](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.0)), SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`.
+Reader: https://marra-aad9c.web.app. Android APK: [marra-v0.1.1-sideload.apk](https://github.com/Ridwannurudeen/marra/releases/download/v0.1.1/marra-v0.1.1-sideload.apk) (release [v0.1.1](https://github.com/Ridwannurudeen/marra/releases/tag/v0.1.1)), SHA-256 `f128ee106b831f0b6383fa22b9a68ef65eb0590e845c06f2e0456007da03ab42`, versionCode 2, same signer as 0.1.0; installs over it.
 
-For Android, install the signed `sideloadRelease` APK outside Play. In Setup, enable **Allow speech and alerts** and **Open notification access**; notification access must be on. Check both again after replacing an earlier APK. On a fresh install, **Only after unlock** is off: Marra speaks on arrival, including while locked. The speaker button replays. Open Practice to hear the invented alert. Teaching needs available Gemini Nano and Google sign-in.
+For Android, install the signed `sideloadRelease` APK outside Play. In Setup, use **Allow alerts, SMS and speech** and **Open alert access**; notification access must be on. Check both again after replacing an earlier APK. On a fresh install, **Only after unlock** is off: Marra speaks on arrival, including while locked. The speaker button replays. Open Practice to hear the invented alert. On Xiaomi or HyperOS phones, allow Background autostart for Marra (Security app, Background autostart) and set its Battery saver to No restrictions. Without it, the system will not start Marra for an SMS that arrives while the app is closed. Teaching needs available Gemini Nano and Google sign-in.
 
 Try these three web checks in under two minutes:
 
@@ -17,6 +17,19 @@ Try these three web checks in under two minutes:
 3. On a Chrome build and device that support the built-in model, enable **Gemma 4 for Built-in AI** in `chrome://flags`, restart Chrome and open `/teacher`. Download the model if prompted. Under **Read one**, paste `Kopa Bank debit NGN 8400 to Qelvorie balance NGN 24000 end`, choose **Analyze**, and inspect the observed inference source and outbound byte ledger. Private field copy needs no sign-in; sharing a template requires Google sign-in. Then open `/privacy#clear-local-data`, choose **Clear local data** and confirm. The automated walk stays signed out and makes no model request.
 
 Ordinary Chrome without Nano can run the reader, local preview and practice with a working local voice. Teaching requires Nano-capable Chrome with its on-device model ready. A phone without Nano remains a reader; it does not become a cloud teacher. Use canonical routes such as `/teacher`, without a trailing slash.
+
+### Hear a real SMS read aloud (two Android phones, about five minutes) `[PENDING: owner dry run]`
+
+No account needed.
+
+1. On the reader phone, install the APK and open Marra. In Setup choose **Allow alerts, SMS and speech**, then **Open alert access** and turn Marra on.
+2. In Setup choose **Get the alert library** and wait for a 'Library saved' message.
+3. From the other phone, send this as an SMS: `Kopa Bank Alert: Acct: XX4821 | Amt: NGN8,400.00 | CR | Desc: TRF FROM TEMPERANCE ADU-WREN | Bal: NGN193,660.55 | Date: 16-11-2026 | Ref: KP88790`. Marra shows "Check this alert. Sender not checked." and does not read it as a bank alert. That is correct for a number it does not know.
+4. In Setup the **New sender** card appears. Type `Kopa Bank`, and choose **Pair on this phone**.
+5. Turn off Wi-Fi and mobile data and lock the phone. Send: `Kopa Bank Alert: Acct: XX4821 | Amt: NGN62,300.00 | CR | Desc: TRF FROM ZELDEN QUILL-MORROW | Bal: NGN255,960.55 | Date: 17-11-2026 | Ref: KP88923`. Marra speaks the amount.
+6. Send each text once. The same text sent again within a day is treated as a duplicate and stays silent.
+
+Keep the language on English; other languages are not spoken yet. These texts are from the public test fixture. All of it is invented.
 
 The [Hosting deployment plan](DEPLOY-PLAN-hosting.md) gives the owner commands. From `web/`, `npm run test:judge` builds a private demo copy and runs Hosting, Auth and Firestore emulators. Set `JUDGE_REPORT` to a new JSON path outside the repository. Installed Chrome, JDK 21 and the pinned cached Firestore emulator are required. With both `JUDGE_BASE_URL` and `JUDGE_COMPANION_URL` set to the reviewed HTTPS origins, the same command checks their served headers and runs a fresh, signed-out browser walk. It makes no sign-in, application write or model request. Required provider attestation is checked separately from application writes.
 
@@ -35,9 +48,9 @@ A passing emulator walk establishes the local judge flow. The earlier `7336731` 
 
 The signed `sideloadRelease` APK above was installed on the Pixel and Redmi, targeting `marra-aad9c`. Pixel STABLE Nano prepared four labelled synthetic `kopa-credit` notifications. Two owner-held accounts on that Pixel matched the same hash, completed typing vote 2 of 2, proposed and blind-confirmed a reading, revealed it and cast accepted sender ballots. Every write was reviewed on **What leaves this phone** and sent by the owner's tap.
 
-The Redmi saved the public library, received a real SMS with synthetic sample 2 and showed **Sender not checked**. The owner paired that originating number locally as **Kopa Bank** with the confirmed credit reading. At 17:01 UTC, with data and Wi-Fi off, no active network and the screen locked, sample 3 arrived as a real SMS. Marra spoke the NGN 62,300.00 received and counterparty only, withholding balance, account and reference. No model ran on the Redmi.
+The Redmi saved the public library, received a real SMS with synthetic sample 2 and showed **Sender not checked**. The owner paired that originating number locally as **Kopa Bank** with the confirmed credit reading. At 17:01 UTC, with data and Wi-Fi off, no active network and the screen locked, sample 3 arrived as a real SMS. Marra spoke on arrival: the sender name paired on that phone, "Money came in", and the amount in words. As of v0.1.1 the fixed phrase "The other party." is no longer spoken; the counterparty's name is not spoken. Balance, account and reference are never spoken. The slip on screen shows the amount and the counterparty. No model ran on the Redmi. (Evidence ran on v0.1.0, SHA-256 `66d6d580ca312579137f2b26697c590148b20422914a96491362a931c74cd0e0`.)
 
-Teaching used test notifications, not bank messages. Both Google accounts belong to the owner and ran on one Pixel. The SMS came from the owner's own second phone and its number was paired by hand. The owner observed the locked read; recording that segment failed, and screen recordings carry no audio. This completes the P4 teaching-to-real-SMS chain on real hardware; it does not show a real bank's sender or two independent people. Offline reboot, production Android App Check and full P5 remain unverified. [Detailed P4 record](../android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026).
+Teaching used test notifications, not bank messages. Both Google accounts belong to the owner and ran on one Pixel. The SMS came from the owner's own second phone and its number was paired by hand. The owner observed the locked read; recording that segment failed, and screen recordings carry no audio. This completes the P4 teaching-to-real-SMS chain on real hardware; it does not show a real bank's sender or two independent people. Offline reboot, production Android App Check and full P5 remain unverified. A v0.1.1 re-proof on 30 Nov 2026 confirmed the same offline locked-speech behaviour on the same Redmi, with the counterparty phrase dropped; the lock-screen notification title shows the internal format id ("kopa") rather than the display name. [Detailed P4 record](../android/DEVICE-GATES.md#p4-teaching-to-real-sms-chain-29-nov-2026) and [re-proof record](../android/DEVICE-GATES.md#v011-re-proof-30-nov-2026).
 
 ## Known issues
 
